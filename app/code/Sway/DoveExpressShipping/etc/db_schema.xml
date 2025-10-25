@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sway_dove_express_pickup_location" resource="default" engine="innodb" comment="sway_pickuplocation_store Table">
+        <column xsi:type="int" name="pickup_location_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Entity Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="pickup_location_id"/>
+        </constraint>
+        <column name="parent_id" nullable="false" xsi:type="int" comment="parent_id" default="0" identity="false" unsigned="true"/>
+        <column name="code" nullable="false" xsi:type="int" comment="code" default="0" identity="false"/>
+        <column name="tt_id" nullable="false" xsi:type="int" comment="tt_id" default="0" identity="false"/>
+        <column name="name" nullable="false" xsi:type="varchar" comment="name" length="255"/>
+        <column name="codename" nullable="true" xsi:type="varchar" comment="codename" length="255"/>
+        <column name="type" nullable="true" xsi:type="varchar" comment="type" length="255"/>
+        <column name="region_code" nullable="true" xsi:type="varchar" comment="region_code" length="255"/>
+        <column name="province_code" nullable="true" xsi:type="varchar" comment="province_code" length="255"/>
+        <column name="created_at" nullable="true" xsi:type="timestamp" comment="created_at" default="CURRENT_TIMESTAMP"/>
+        <column name="updated_at" nullable="true" xsi:type="timestamp" comment="updated_at" default="CURRENT_TIMESTAMP" on_update="true"/>
+    </table>
+    <table name="quote_item">
+        <column name="sway_allow_shipping_methods" nullable="true" xsi:type="text" comment="Sway Allow Shipping Methods"/>
+        <column name="sway_allow_shipping_methods_rates" nullable="true" xsi:type="text" comment="Sway Allow Shipping Methods"/>
+        <column name="sway_dove_express_pickup_store" nullable="false" xsi:type="int" default="0" identity="false" comment="Sway Dove Express Pickup Store" />
+    </table>
+    <table name="sales_order" resource="sales" engine="innodb" comment="Sales Flat Order">
+        <column xsi:type="int" name="sway_dove_max_retry_times" nullable="true"  comment="Sway Dove Max Retry Times" default="0" identity="false"/>
+        <column name="is_created_ship" nullable="true" xsi:type="boolean" default="false" comment="is_created_ship"/>
+        <column name="is_canceled_ship" nullable="true" xsi:type="boolean" default="false" comment="is_canceled_ship"/>
+        <column name="is_refunded_ship" nullable="true" xsi:type="boolean" default="false" comment="is_refunded_ship"/>
+        <column name="is_reviewed_ship" nullable="true" xsi:type="boolean" default="false" comment="is_reviewed_ship"/>
+        <column name="is_completed_ship" nullable="true" xsi:type="boolean" default="false" comment="is_completed_ship"/>
+        <column name="is_customer_received" nullable="true" xsi:type="boolean" default="false" comment="is_customer_received"/>
+        <column xsi:type="timestamp" name="customer_confirm_expire_date" nullable="true" default="NULL" comment="customer_confirm_expire_date"/>
+    </table>
+    <table name="sway_dove_express_shipping_history" resource="default" engine="innodb" comment="sway_dove_express_shipping_history Table">
+        <column xsi:type="int" name="history_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Entity Id"/>
+        <column xsi:type="int" name="order_id" padding="10" unsigned="true" nullable="false" identity="false" default="0" comment="Order id"/>
+        <column name="status" nullable="true" xsi:type="int" comment="status" identity="false"/>
+        <column name="c_bill" nullable="true" xsi:type="varchar" comment="c_bill" length="255"/>
+        <column name="c_tienhangvat" nullable="true" xsi:type="float" comment="c_tienhangvat"/>
+        <column name="message" nullable="true" xsi:type="text" comment="message"/>
+        <column name="request_data" nullable="true" xsi:type="text" comment="request_data"/>
+        <column name="tracking_data" nullable="true" xsi:type="text" comment="tracking_data"/>
+        <column name="is_created_ship" nullable="true" xsi:type="boolean" default="false" comment="is_created_ship"/>
+        <column name="is_canceled_ship" nullable="true" xsi:type="boolean" default="false" comment="is_canceled_ship"/>
+        <column name="is_refunded_ship" nullable="true" xsi:type="boolean" default="false" comment="is_refunded_ship"/>
+        <column name="is_reviewed_ship" nullable="true" xsi:type="boolean" default="false" comment="is_reviewed_ship"/>
+        <column name="is_completed_ship" nullable="true" xsi:type="boolean" default="false" comment="is_completed_ship"/>
+        <column name="is_customer_received" nullable="true" xsi:type="boolean" default="false" comment="is_customer_received"/>
+        <column name="created_at" nullable="true" xsi:type="timestamp" comment="created_at" default="CURRENT_TIMESTAMP"/>
+        <column name="update_at" nullable="true" xsi:type="timestamp" comment="update_at" default="CURRENT_TIMESTAMP" on_update="true"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="history_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SWAY_DOVE_EXPRESS_SHIPPING_HISTORY_ORDER_ID_SALES_ORDER_ENTITY_ID"
+                    table="sway_dove_express_shipping_history"
+                    column="order_id"
+                    referenceTable="sales_order"
+                    referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+    </table>
+    <table name="sway_shipping_rates" comment="Sway Shipping rate" resource="default">
+        <column name="rate_id" identity="true" nullable="false" padding="10" unsigned="true" xsi:type="int"
+                comment="Primary key"/>
+        <constraint referenceId="PRIMARY" xsi:type="primary">
+            <column name="rate_id"/>
+        </constraint>
+        <column name="region_from_code" xsi:type="varchar" nullable="false" length="255" default="0"
+                comment="Region From Code"/>
+        <column name="region_to_code" xsi:type="varchar" nullable="false" length="255" default="0"
+                comment="Region To Code"/>
+        <column name="weight_recede" xsi:type="varchar" nullable="false" length="255" default="0" comment="Weight recede value"/>
+        <column name="coefficient" xsi:type="decimal" nullable="false" scale="4" precision="12" default="0.0000"
+                comment="Coefficient value"/>
+        <column name="first_price" xsi:type="decimal" nullable="false" scale="4" precision="12" default="0.0000"
+                comment="First price"/>
+        <column name="shipping_method" xsi:type="varchar" nullable="false" length="255" comment="Shipping Method"/>
+        <constraint xsi:type="unique" referenceId="SWAY_REGION_FROM_CODE_REGION_TO_CODE_SHIPPING_METHOD">
+            <column name="region_from_code"/>
+            <column name="region_to_code"/>
+            <column name="shipping_method"/>
+        </constraint>
+    </table>
+</schema>

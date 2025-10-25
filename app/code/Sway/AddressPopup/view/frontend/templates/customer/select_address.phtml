@@ -1,0 +1,31 @@
+<?php
+/* @var \Sway\AddressPopup\Block\Customer\Address $block   */
+$addressCustomer = json_encode($block->getAddress());
+$productId = $block->getCurrentProduct()->getId();
+?>
+<div id="modal-address-content" class="modal-address-content" style="display: none">
+    <div class="list-address" id="list-address" data-bind="scope:'list-form-address'">
+        <!-- ko template: getTemplate() -->
+        <!-- /ko -->
+    </div>
+    <input type="hidden" class="product_id" name="product" value="<?= $productId?>">
+    <div class="new_address">
+        <a id="add_new_address" class="add_new_address"><?= __("Thêm địa chỉ mới") ?></a>
+    </div>
+</div>
+
+<script type="text/x-magento-init"> {
+                "#list-address": {
+                    "Magento_Ui/js/core/app": {
+                        "components": {
+                            "list-form-address": {
+                                "component": "Sway_AddressPopup/js/list_address",
+                                "address" :<?= /* @noEscape */ $addressCustomer ?>,
+                                "selected" :<?= /* @noEscape */ json_encode($block->getDefaultAddress()) ?>
+
+                            }
+                        }
+                    }
+                }
+            }
+</script>

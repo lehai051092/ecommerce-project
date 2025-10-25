@@ -1,0 +1,40 @@
+<?php
+/**
+ * @var Wishlist $block
+ * @var AjaxWishlistStatus $viewModel
+ * @var Escaper $escaper
+ */
+
+use Magento\Framework\Escaper;
+use Magento\Wishlist\Block\Catalog\Product\ProductList\Item\AddTo\Wishlist;
+use Sway\AjaxWishlist\ViewModel\AjaxWishlistStatus;
+
+?>
+<?php if ($block->getWishlistHelper()->isAllow()): ?>
+    <?php $viewModel = $block->getData('moduleStatusViewModel'); ?>
+    <?php if ($viewModel->moduleStatus()): ?>
+        <!-- ko scope: 'ajaxwishlist' -->
+        <a
+            class="action towishlist"
+            data-bind="css:{wishlisticon : wishlistitem().all_product_id.includes(<?= /* @noEscape */$block->getProduct()->getId() ?>)}"
+            title="<?= $escaper->escapeHtmlAttr(__('Add to Wish List')) ?>"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Add to Wish List')) ?>"
+            data-action="wishlist-actions"
+            data-product-id='<?= /* @noEscape */$block->getProduct()->getId() ?>'
+            role="button">
+            <span><?= $escaper->escapeHtml(__('Add to Wish List')) ?></span>
+
+        </a>
+        <!-- /ko -->
+    <?php else: ?>
+        <a href="#"
+           class="action towishlist"
+           title="<?= $escaper->escapeHtmlAttr(__('Add to Wish List')) ?>"
+           aria-label="<?= $escaper->escapeHtmlAttr(__('Add to Wish List')) ?>"
+           data-post='<?= /* @noEscape */$block->getAddToWishlistParams($block->getProduct()) ?>'
+           data-action="add-to-wishlist"
+           role="button">
+            <span><?= $escaper->escapeHtml(__('Add to Wish List')) ?></span>
+        </a>
+    <?php endif; ?>
+<?php endif; ?>

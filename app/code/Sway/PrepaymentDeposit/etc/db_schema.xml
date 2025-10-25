@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote">
+        <column name="use_prepayment_deposit" nullable="true" xsi:type="int" comment="Is Using prepayment Deposit"/>
+        <column name="total_deposit_amount" nullable="true" xsi:type="int" comment="Total Deposit Amount"/>
+    </table>
+    <table name="sales_order">
+        <column name="use_prepayment_deposit" nullable="true" xsi:type="int" comment="Is Using prepayment Deposit"/>
+        <column name="total_deposit_amount" nullable="true" xsi:type="int" comment="Total Deposit Amount"/>
+    </table>
+    <table name="quote_item">
+        <column name="deposit_amount" nullable="true" xsi:type="int" comment="Deposit Amount"/>
+    </table>
+</schema>

@@ -1,0 +1,14 @@
+title,identifier,content
+"Footer Customer Service Block",sway_footer_customer_service,"<ul class='footer links'><li class='nav item'><a href='/help/'>Help Center</a></li><li class='nav item'><a href='/blog/'>Blog</a></li><li class='nav item'><a href='/guide/'>Guide</a></li><li class='nav item'><a href='/payments'>Payments</a></li><li class='nav item'><a href='/promotion/'>Promotions</a></li><li class='nav item'><a href='/regular/'>Operating Regulations</a></li><li class='nav item'><a href='/shipping-policy/'>Shipping Policy</a></li><li class='nav item'><a href='/returns/'>Refund and return policy</a></li></ul>"
+"Footer Information",sway_footer_information,"<ul class='footer links'><li class='nav item'><a href='/contact/'>Contact us</a></li><li class='nav item'><a href='/temp/'>Terms & Conditions</a></li><li class='nav item'><a href='/privacy-policy-cookie-restriction-mode/'>Privacy and Cookie Policy</a></li></ul>"
+"Footer Payment",sway_footer_payment,"<ul class='footer links'><li class='nav item'><a href='#'>COD</a></li><li class='nav item'><a href='#'>VNPay</a></li></ul>"
+"Footer Delivery",sway_footer_delivery,"<ul class='footer links'><li class='nav item'><a href='#'>Bồ câu Express</a></li><li class='nav item'><a href='#'>GrabExpress</a></li><li class='nav item'><a href='#'>GHN</a></li></ul>"
+"Footer Social",sway_footer_social,"<ul class='footer links'><li class='nav item'><a href='https://www.facebook.com/'>Facebook</a></li><li class='nav item'><a href='https://www.youtube.com/'>Youtube</a></li><li class='nav item'><a href='https://www.tiktok.com/'>Tiktok</a></li><li class='nav item'><a href='https://www.instagram.com/'>Instagram</a></li></ul>"
+"Footer Apps",sway_footer_apps,"<ul class='footer links'><li class='nav item'><a href='#'>Appstore</a></li><li class='nav item'><a href='#'>Google Play</a></li></ul>"
+"Checkout Notice Block	",checkout-notice-block,"<p>Đơn hàng của bạn sẽ được giao theo địa chỉ đã điền ở phía trên.</p>
+                <p>Quý khách vui lòng tham khảo thêm về:</p>
+                <ul>
+                    <li><a href=""/chinh-sach-van-chuyen"">Chính sách vận chuyển</a></li>
+                    <li><a href=""/chinh-sach-doi-tra-hanh"">Chính sách đổi - trả hàng</a></li>
+                    <li><a href=""/quy-dnh-va-hinh-thuc-thanh-toan"">Quy định và hình thức thanh toán</a></li>
+                </ul>"

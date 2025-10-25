@@ -1,0 +1,11 @@
+<!-- ko if: isDisplayed() -->
+<tr class="prepayment-deposit">
+    <th class="mark" scope="row">
+        <span data-bind="text: title"></span>
+    </th>
+    <td class="amount">
+        <span class="price" data-bind ="html: getValue(), attr:{'data-label': title}"></span>
+    </td>
+</tr>
+<!-- /ko -->
+

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <referenceBlock name="product.info.addtocart">
+        <block class="Sway\DoveExpressShipping\Block\Catalog\Product\Location" name="location_pickup_addtocart"
+               template="Sway_DoveExpressShipping::product/view/location_pickup.phtml" >
+            <arguments>
+                <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>
+            </arguments>
+        </block>
+    </referenceBlock>
+    <referenceBlock name="product.info.addtocart.additional">
+        <block class="Sway\DoveExpressShipping\Block\Catalog\Product\Location" name="location_pickup_addtocart_additional"
+               template="Sway_DoveExpressShipping::product/view/location_pickup.phtml" >
+            <arguments>
+                <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>
+            </arguments>
+        </block>
+    </referenceBlock>
+</page>

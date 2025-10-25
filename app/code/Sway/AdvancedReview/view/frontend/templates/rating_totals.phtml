@@ -1,0 +1,41 @@
+<?php
+/**
+ * @var \Sway\AdvancedReview\Block\Summary $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$count = $block->getReviewsCount();
+$active = $block->activeFilterReview();
+?>
+
+<div class="amreview-summary-details pages" data-amreview-js="summary-details">
+    <?php foreach ($block->getDetailedSummary() as $key => $detail): ?>
+        <?php if ($key == "all"): ?>
+            <a class="amreview-label <?= $active == "all" ? 'active':'' ?>" rel="nofollow" href="<?= $escaper->escapeUrl($block->getProductReviewUrl()) ?>">
+                <p class="amreview-stars">
+                    <?= __("All Reviews")?>
+                </p>
+                <p class="amreview-text">
+                    (<?= /* @noEscape */ $detail?>)
+                </p>
+            </a>
+        <?php elseif ( $key == 'image'): ?>
+            <a class="amreview-label <?= $active == "image" ? 'active':'' ?>" rel="nofollow" href="<?= $escaper->escapeUrl($block->getProductReviewUrl('image')) ?>">
+                <p class="amreview-stars">
+                    <?= __("Has image")?>
+                </p>
+                <p class="amreview-text">
+                    (<?= /* @noEscape */ $detail?>)
+                </p>
+            </a>
+        <?php else :?>
+            <a class="amreview-label <?= $active ==$key ? 'active':'' ?>" rel="nofollow" href="<?= $escaper->escapeUrl($block->getProductReviewUrl($key)) ?>">
+                <p class="amreview-stars">
+                    <?= /* @noEscape */ $key ?><?= /* @noEscape */ __(' Sao'); ?>
+                </p>
+                <p class="amreview-text">
+                    (<?= /* @noEscape */ $detail?>)           </p>
+            </a>
+        <?php endif; ?>
+    <?php endforeach; ?>
+</div>

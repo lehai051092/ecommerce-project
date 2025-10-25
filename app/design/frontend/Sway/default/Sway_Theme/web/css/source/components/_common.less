@@ -1,0 +1,26 @@
+.lib-title-sway() {
+    color: @color-green-sway1;
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 80px;
+    font-family: 'Seagull';
+}
+
+& when (@media-common = true) {
+    * {
+        .lib-css(box-sizing, border-box, 1);
+    }
+
+    .title-sway-product-list {
+        .lib-title-sway();
+    }
+}
+
+//
+//  Desktop
+//  _____________________________________________
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+    .page-main {
+        max-width: 1440px;
+    }
+}

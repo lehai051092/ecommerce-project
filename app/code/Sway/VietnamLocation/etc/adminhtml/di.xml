@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Magento\Catalog\Ui\DataProvider\Product\Form\Modifier\Pool" type="Magento\Ui\DataProvider\Modifier\Pool">
+        <arguments>
+            <argument name="modifiers" xsi:type="array">
+                <item name="sway_vietnam_location" xsi:type="array">
+                    <item name="class" xsi:type="string">Sway\VietnamLocation\Ui\DataProvider\Product\Form\Modifier\Location</item>
+                    <item name="sortOrder" xsi:type="number">63</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Catalog\Block\Adminhtml\Product\Edit\Action\Attribute\Tab\Attributes">
+        <arguments>
+            <argument name="excludeFields" xsi:type="array">
+                <item name="6" xsi:type="string">sway_vietnam_location</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Save Product Form Sway Location Data -->
+    <type name="Magento\Catalog\Controller\Adminhtml\Product\Initialization\Helper">
+        <plugin name="save_sway_vietnam_location_in_product" type="Sway\VietnamLocation\Plugin\Catalog\Controller\Adminhtml\Product\InitializationPlugin" sortOrder="9" />
+    </type>
+</config>

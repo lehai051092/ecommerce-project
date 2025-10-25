@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Login</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="Login" />
+    <meta name="keywords" content="Login" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script>
+      (function(d)
+      {
+        var config = {
+            kitId: 'nxp0vhb',
+            scriptTimeout: 3000,
+            async: true,
+          },
+          h = d.documentElement,
+          t = setTimeout(function()
+          {
+            h.className = h.className.replace(/\\bwf-loading\b/g, '') + ' wf-inactive';
+          }, config.scriptTimeout),
+          tk = d.createElement('script'),
+          f = false,
+          s = d.getElementsByTagName('script')[0],
+          a;
+        h.className += ' wf-loading';
+        tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+        tk.async = true;
+        tk.onload = tk.onreadystatechange = function()
+        {
+          a = this.readyState;
+          if (f || (a && a != 'complete' && a != 'loaded')) return;
+          f = true;
+          clearTimeout(t);
+          try
+          {
+            Typekit.load(config);
+          }
+          catch (e)
+          {}
+        };
+        s.parentNode.insertBefore(tk, s);
+      })(document);
+
+    </script>
+  </head>
+  <body>
+    <div class="auth d-flex flex-column">
+      <div class="content m-auto text-center"><img src="images/logo.png">
+        <div class="d-flex flex-column">
+          <form>
+            <div class="form-floating mb-3">
+              <input class="input form-control" type="email" placeholder="sssss">
+              <label>Email</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input class="input form-control error" type="email" placeholder="sssss">
+              <label>Email</label>
+              <p class="error-message">Error</p>
+            </div>
+            <div class="form-floating mb-3">
+              <input class="input form-control" type="email" placeholder="sssss" disabled>
+              <label>Email</label>
+            </div>
+            <div class="form-floating mb-3 js-password-input">
+              <input class="input form-control error" placeholder="Mật khẩu" type="password" />
+              <div class="icon eye eye--open"></div>
+              <label>Mật khẩu</label>
+            </div>
+            <p class="text-left">Quên mật khẩu?<a href="">Lấy lại mật khẩu</a></p>
+            <button class="btn btn-active" type="submit">Đăng nhập</button>
+            <p>Bạn chưa có tài khoản?<a href="">Đăng kí ngay</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/input-password.js"></script>
+  </body>
+</html>

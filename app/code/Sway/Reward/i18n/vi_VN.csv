@@ -1,0 +1,330 @@
+"Reward Points","Điểm Thưởng"
+"Rewards Information","Thôn Tin Điểm Thưởng"
+"Available Points Balance","Điểm Thưởng Hiện Tại"
+"Change Balance","Thay đổi Số dư"
+"Enter positive or negative number of points. E.g. 10 or -10","Nhập điểm thưởng là số dương hoặc số âm. VD: 10 hoặc -10"
+Message in the rewards history,Thông điệp trong lịch sử phần thưởng
+Customer will see this in his account,Khách hàng sẽ thấy điều này trong tài khoản của mình
+No Records Found,Không có dữ liệu được tìm thấy
+ID,ID
+Balance Change,Số Dư Thay Đổi
+Comment,Bình luận
+Created At,Tạo lúc
+Expires At,Hết hạn lúc
+"Apply the rule only to cart items matching the following conditions (leave blank for all items)","Chỉ áp dụng quy tắc cho các vật phẩm phù hợp với các điều kiện sau (để trống nếu áp dụng cho tất cả các mục)"
+Apply To,Áp dụng Cho
+Apply the rule only if the following conditions are met (leave blank for all products),Chỉ áp dụng quy tắc nếu các điều kiện sau được đáp ứng (để trống nếu áp dụng cho tất cả các sản phẩm)
+Conditions,Điều kiện
+Earning Rules,Quy tắc Nhận điểm thưởng
+Spending Rules,Quy tắc Sử Dụng điểm thưởng
+Notification Rules,Quy tắc thông báo
+Tiers,Hạng
+Transactions,Giao dịch
+Customer Referrals,Giới thiệu khách hàng
+Reports,Báo cáo
+Refresh Statistics,Làm mới số liệu thống kê
+Settings,Cài đặt
+Save,Lưu
+Delete,Xóa bỏ
+Save And Continue Edit,Lưu và tiếp tục chỉnh sửa
+"Edit Referral '%1'","Chỉnh sửa giới thiệu '%1'"
+"Create New Referral","Tạo Giới thiệu Mới"
+"%1 %2 Refunded","%1 %2 Đã Được Hoàn"
+"%1 %2 Spent","%1 %2 Đã Dùng"
+"%1 Earned","%1 Đã Kiếm Được"
+"%1 Spent","%1 Đã Dùng"
+"'%1 Earned' .","'%1 Đã Kiếm Được' ."
+Add New,Thêm mới
+Delete items,Xóa mục
+Delete selected items?,Xóa các mục đã chọn?
+Change status,Thay đổi trạng thái
+Enable,Cho phép
+Disable,Vô hiệu hóa
+Number of points to earn,Số điểm để kiếm được
+Website,Trang mạng
+Show message on,Hiển thị tin nhắn trên
+Affiliate Customer,Khách hàng liên kết
+Referral Customer,Khách hàng giới thiệu
+Referee's Email,Email của trọng tài
+Referee's name,Tên của trọng tài
+Status,Trạng thái
+Store,Cửa hàng
+Discount,Giảm giá
+you can switch to reward points or base currency in the extension settings,Bạn có thể chuyển sang điểm thưởng hoặc tiền tệ cơ sở trong cài đặt mở rộng
+Email Template,Mẫu email
+"Email template chosen based on theme fallback, when the ""Default"" option is selected.","Mẫu email được chọn dựa trên chủ đề dự phòng, Khi ""Mặc Định"" được lựa chọn."
+Logo,Logo
+Description,Sự miêu tả
+Minimum points number to reach each tier,Số điểm tối thiểu để đạt được mỗi tầng
+Points Balance Change,Thay đổi số dư điểm
+Save And Continue Edit,Lưu và tiếp tục chỉnh sửa
+Customer Name,tên khách hàng
+Customer Email,Email của khách hàng
+Customer Group,Nhóm khách hàng
+Action,Hoạt động
+Code,Mã số
+Is expired,Hết hạn
+Is sent,Đã được gửi
+Amount Used,Số lượng được sử dụng
+New Earning Rule,Quy tắc kiếm điểm thưởng mới
+Earning Rule was successfully deleted,Quy tắc kiếm điểm thưởng đã bị xóa thành công
+"Edit Earning Rule '%1'","Chỉnh sửa quy tắc kiếm điểm thưởng '%1'"
+"The Earning Rule does not exist.","Quy tắc kiếm điểm thưởng không tồn tại"
+"Total of %1 record(s) were successfully updated","Tổng %1 bản ghi đã được cập nhật"
+"Please select Earning Rule(s)","Xin Hãy chọn quy tắc nhận điểm thưởng"
+"Total of %1 record(s) were successfully deleted","Tổng %1 bản ghi đã được xóa thành công"
+"Earning Rule was successfully saved","Quy tắc nhận điểm thưởng đã được lưu thành công"
+"Unable to find Earning Rule to save","Không thể tìm thấy quy tắc nhận điểm thưởng để lưu"
+"Number of Points (X)","Só điểm thưởng nhất định (X)"
+"Quantity Step (Z)","Bước Số lượng (Z)"
+"Step (Y)","Bước (Y)"
+"Field ""%1"" should be valid number, i.e. 5 or 7.5","Trường ""%1"" là một số VD: 5 hoặc 7.5"
+"Field ""%1"" should be valid number and percent should be equal or less then 100","Trường ""%1"" là một số biểu thị phần trăm nhỏ hơn 100"
+"New Notification Rule","Thêm Quy Tắc Thông Báo Mới"
+"Notification Rule was successfully deleted","Quy tắc thông báo được xóa thành công"
+"Edit Notification Rule '%1'","Chỉnh Sửa Quy tắc thông báo '%1'"
+"The Notification Rule does not exist.","Quy tắc thông báo không tồn tại"
+"Please select Notification Rule(s)","Xin hãy chọn một quy tắc thông báo"
+"Notification Rule was successfully saved","Quy tắc thông báo được lưu thành công"
+"Unable to find Notification Rule to save","Không thể tìm thấy quy tắc thông báo để lưu"
+"Please select Referral(s)","Vui lòng chọn người giới thiệu"
+"Statistics was successfully updated","Thống kê đã được cập nhật thành công"
+"Database error. Please contact developers.","Lỗi cơ sở dữ liệu. Vui lòng liên hệ với nhà phát triển."
+Rewards,Phần Thưởng
+"You have not any statistic. Please refresh statistic.","Bạn chưa có số liệu thống kê nào Vui lòng làm mới số liệu thống kê."
+"New Spending Rule","Quy tắc dùng điểm thưởng mới"
+"Spending Rule was successfully deleted","Quy tắc dùng điểm thưởng được xóa thành công"
+"Edit Spending Rule '%1'","Chỉnh sửa quy tắc dùng điểm thưởng '%1'"
+"The Spending Rule does not exist.","Quy tắc dùng điểm thưởng không tồn tại."
+"Please select Spending Rule(s)","Xin hãy chọn quy tắc dùng điểm thưởng."
+"Spending Rule was successfully saved","Quy tắc dùng điểm thưởng được lưu thành công"
+"Unable to find Spending Rule to save","Không thể tìm thấy quy tắc dùng điểm thưởng"
+"Customer receive Y discount","Khách hàng nhận Y giảm giá"
+"Spend minimum","Sử dụng ít nhất"
+"Spend maximum","Sử dụng nhiều nhất"
+"New Tier","xếp hạng mới"
+"Tier was successfully deleted","xếp hạng được xóa thành công"
+"Edit Tier '%1'","Chỉnh sửa xếp hạng '%1'"
+"The Tier does not exist.","xếp hạng không tồn tại"
+"Please select Tier(s)","Hãy chọn một xếp hạng"
+"Unable to find Tier to save","Không thể tìm thấy xếp hạng để lưu"
+"New Transaction","Giao dịch mới"
+"Transaction was successfully deleted","Giao dịch đã được xóa thành công"
+"Total of %1 record(s) were successfully activated","Tổng số %1 bản ghi đã được kích hoạt thành công"
+"Please select Transaction(s)","Vui lòng chọn Giao dịch"
+"Transaction was successfully saved","Giao dịch đã được lưu thành công"
+"Unable to find Transaction to save","Không thể tìm thấy Giao dịch để lưu"
+"Please specify a website.","Vui lòng chỉ định một trang web."
+"Please specify a customer email.","Vui lòng chỉ định email của khách hàng."
+"We found an invalid value in a website column.","Chúng tôi tìm thấy một giá trị không hợp lệ trong cột trang web."
+"Please enter a valid email.","Vui lòng nhập email hợp lệ."
+"Please make sure attribute ""%1"" is not empty.","chắc chắn rằng trường ""%1"" không để trống."
+"We can't find a customer who matches this email and website code.","Chúng tôi không thể tìm thấy khách hàng khớp với email và mã trang web này."
+"- Disable these emails -","- Vô hiệu hóa những email này -"
+"Apply to items","Áp dụng cho các mục"
+"Apply to totals","Áp dụng cho tổng số"
+"Give X points to customer","Tặng X điểm thưởng cho khách hàng"
+"Give X points for every spent Y","Tặng X điểm thưởng khi sử dụng Y"
+"Give X points for every Z quantity","Tặng X điểm thưởng cho mỗi số lương Z"
+"For every Y, give X points","Với mỗi Y, tặng X điểm thưởng"
+Pending,Chờ xử lý
+Approved,Chấp nhận
+Discarded,Bị loại bỏ
+"You do not have permissions to create transactions. Please contact your site administrator.","Bạn không có quyền tạo giao dịch. Vui lòng liên hệ với quản trị viên trang web của bạn."
+"%1 has been added.","%1 đã được thêm."
+"%1 has been deducted.","%1 đã được khấu trừ."
+"Customer Earning Style","Cách nhận điểm thưởng của khách hàng"
+"In base currency","Bằng đơn bị tiền tệ cơ bản"
+"Maximum number of earned points for one customer per day","Số điểm tích lũy tối đa cho một khách hàng mỗi ngày"
+"Set 0 to disable limit","Đặt 0 để tắt giới hạn"
+"Do not change","Không thay đổi"
+"Assign customer to Group","Gán khách hàng vào nhóm"
+"Earn Maximum","Nhận tối đa"
+"Maximum Distributed Points","điểm thưởng được nhận tối đa"
+"%1 for each $%2","%1 cho mỗi %2đ"
+Edit,Chỉnh Sửa
+Back,Quay lại
+"Are you sure you want to do this?","Bạn có chắc muốn thực hiện điều này"
+Reset,Cài lại
+"Save and Continue Edit","Lưu và tiếp tục Chỉnh sửa"
+"All Groups","Tất cả các nhóm"
+Actions,Hành động
+"Points spending style","Cách sử dụng điểm thưởng"
+"For each spent X points","Đổi với x điểm thưởng chi tiêu"
+"Number of points.","Số lượng điểm thưởng"
+"You can enter amount in base currency or percent. e.g. 100 or 5%.","Bạn có thể nhập số tiền theo đơn vị tiền tệ cơ bản hoặc phần trăm. VD: 100 hoặc 5%"
+"You can enter amount of points or percent. e.g. 100 or 5%. Leave empty to disable.","Bạn có thể nhập số điểm thưởng hoặc phần trăm VD: 100 hoặc 5%. Để trống nếu không sử dụng"
+"Minimum sum of spent %1","Sử dụng tối thiểu %1"
+"Minimum points number to reach the tier","Số điểm thưởng tối thiểu để đạt đến hạng"
+"Delete the record with ID ""%1""","Xóa bản ghi với ID ""%1"""
+"Are you sure you want to delete the record with ID ""%1""?","Bạn có chắc muốn xóa bản ghi với ID ""%1""?"
+"Refund amount of applied %1","Số tiền hoàn lại khi sử dụng %1"
+"Money equivalent, (%1)","Tiền tương ứng, (%1)"
+"Use Reward Points","Sử dụng điểm thưởng"
+"%1 have <b>%2</b> available.","%1 có <b>%2</b> khả dụng."
+"Enter amount of points to spend:","Nhập số lượng điểm thưởng để sử dụng:"
+"Apply Points","Sử dụng điểm thưởng"
+"Cancel Points","Hủy sử dụng điểm thưởng"
+"Use maximum %1","Sử dụng tối đa %1"
+"Rewards Earn","Điểm thưởng Kiếm được"
+"Rewards Spend","Điểm thưởng sử dụng"
+"Rewards Discount","Được giảm khi sử dụng điểm thưởng"
+"Point Unit Name","Đơn vị điểm"
+"Reward points expire after, days","điểm thưởng hết hạn sau, ngày"
+"Approve earned points on invoice","Xác nhận nhận điểm thưởng trong hóa đơn"
+"Approve earned points on shipment","Xác nhận nhận điểm thưởng trong vận đơn"
+"Approve earned points if order has status","Xác nhận nhận điểm thưởng nếu đơn hàng có trạng thái"
+"Delay usage of rewards points for, days","Hoãn việc sử dụng điểm thưởng trong, ngày"
+"After login to account redirect a customer to My Reward Points section","Sau khi đăng nhập vào tài khoản, chuyển hướng khách hàng đến phần Điểm thưởng của tôi"
+"Cancel the earned points after the order has been refunded","Hủy điểm tích lũy sau khi đơn hàng đã được hoàn tiền"
+"Restore the points spent after the order has been refunded","Khôi phục số điểm đã bỏ ra sau khi đơn hàng được hoàn trả"
+"Include discount for Earning rules","Bao gồm giảm giá cho quy tắc Nhận điểm thưởng"
+"Include tax for Earning rules","Cộng cả thuế cho quy tắc nhận điểm thưởng"
+"Include tax for Spending rules","Cộng cả thuế cho quy tắc sử dụng điểm thưởng"
+"Apply Spending Points Discount After Tax","Áp dụng giảm giá sử dụng điểm thưởng sau thuế"
+"Allow to earn points from shipping charges","Cho phép kiếm điểm thưởng từ phí vận chuyển"
+"Allow to spend points for shipping charges","Cho phép dùng điểm thưởng cho phí vận chuyển"
+"Allow to display product points as currency equivalent","Cho phép hiển thị điểm thưởng của sản phẩm dưới dạng tiền tệ tương đương"
+"Allow to display maximum number of possible points for configurable products.","Cho phép hiển thị số điểm thưởng tối đa có thể có cho các sản phẩm có thể thiết lập cấu hình."
+"Email Sender","Email người gửi"
+"Balance update Email","Email cập nhât số dư"
+"Transaction inactive Email","Email giao dịch không hoạt động"
+"Points expire Email","Email điểm thưởng hết hạn"
+"Send notification before points expires(in days)","Gửi thông báo trước khi điểm thưởng hết hạn (theo ngày)"
+"Switch between tiers based on","Chuyển đổi giữa các hạng dựa trên"
+"Use orders in status","Sử dụng đơn hàng ở trạng thái"
+"Include Tax","Bao gồm thuế"
+"Include Discount","Bao gồm giảm giá"
+"Include Shipping","Bao gồm vận chuyển"
+"In determining tiers, take into account, it only lasts for N days","Mỗi hạng nhất định, có hiệu lực trong N ngày"
+"Automatically move customer to a lower tier if he does not meet minimum tier requirements","Tự động chuyển khách hàng điểm thưởngống hạng thấp hơn nếu không đáp ứng yêu cầu tối thiểu về hạng"
+"Enable Referral System","Kích hoạt hệ thống giới thiệu"
+"Invitation Email Template","Mẫu Email Mời"
+"Show rewards points menu on frontend","Hiển thị menu điểm thưởng trên giao diện người dùng"
+"Show rewards points on category page","Hiển thị điểm thưởng trên trang danh mục"
+"Show number of points on the product page","Hiển thị số điểm thưởng trên trang sản phẩm"
+"Show pending transactions in the customer's account","Hiển thị các giao dịch đang chờ xử lý trong tài khoản của khách hàng"
+"Checkout Notification","Thông báo thanh toán"
+"Spending discount calculation method","Tính giảm giá bằng điểm thưởng"
+"Round earning points down","Làm tròn xuống số điểm thưởng được nhận"
+"Custom Behavior Events","Tùy chỉnh sự kiện hành vi"
+"Force to apply styles","Buộc phải áp dụng phong cách"
+"Social Networks Settings","Cài đặt mạng xã hội"
+"Facebook App ID","ID ứng dụng Facebook"
+"Facebook API Version","Phiên bản API Facebook"
+"Show Facebook Like button","Hiển thị nút Thích trên Facebook"
+"Show Facebook Share button","Hiển thị nút Chia sẻ Facebook"
+"Show Twitter Follow button","Hiển thị nút Theo dõi Twitter"
+"Show Pinterest pin button","Hiển thị nút ghim Pinterest"
+"Show Social Buttons block on category page","Hiển thị khối chia sẻ lên mạng xã hội trên trang danh mục"
+Tier,Xếp hạng
+"Rewards Balance","Số điểm thưởng được tặng"
+Name,Tên
+Email,Email
+Group,Nhóm
+Phone,Điện thoại
+ZIP,Mã bưu chính
+Country,Quốc gia
+"State/Province","Tỉnh / Thành phố"
+"Customer Since","Khách hàng kể từ"
+"Web Site","Web Site"
+"General Information","Thông tin chung"
+"Rule Name","Tên Quy tắc"
+"Display Name","Tên hiển thị"
+Type,Loại
+"Is Active","Đang hoạt động"
+"Active From","Hoạt động đến"
+"Active To","Hoạt động từ"
+Websites,Websites
+"Stop further rules processing","Ngừng quy trình theo quy tắc"
+Priority,Độ ưu tiên
+"Arranged in the ascending order. 0 is the highest.","Sắp xếp theo thứ tự tăng dần. 0 là cao nhất."
+"Number of Inactive Days","Số ngày không hoạt động"
+Notification,Thông báo
+"Message for customer notification email","Tin nhắn email thông báo của khách hàng"
+"You can use the following variables:<br/>
+                        {{var customer.name}} - customer name<br/>
+                        {{store url=""""}} - store URL<br/>
+                        {{var store.getFrontendName()}} - store name<br/>
+                        {{var transaction_amount}} - formatted amount of current transaction (e.g 10 Rewards Points)<br/>
+                        {{var balance_total}} - formatted balance of customer account (e.g. 100 Rewards Points)<br/>
+                        Leave empty to use default notification email.<br/>
+                        
+                    ","Bạn có thể sử dụng các biến sau:<br/>
+                        {{var customer.name}} - tên của khách hàng<br>
+                        {{store url=""""}} - đường dẫn cửa hàng<br>
+                        {{var store.getFrontendName()}} - tên cửa hàng<br>
+                        {{var transaction_amount}} - số lượng giao dịch hiện tại được định dạng (VD: 10 điểm thưởng)<br>
+                        {{var balance_total}} - số dư được định dạng của tài khoản khách hàng (VD: 100 điểm thưởng)<br>
+                        Để trống để sử dụng email thông báo mặc định.<br>
+                        
+                    "
+"Is show on the product page","Hiển thị trên trang sản phẩm"
+Message,Tin nhắn
+"You can use the following variables:<br/>
+                        {{var customer.name}} - customer name<br/>
+                        {{store url=""""}} - store URL<br/>
+                        {{var store.getFrontendName()}} - store name<br/>
+                        {{var balance_total}} - formatted balance of customer account (e.g. 100 Rewards Points)<br/>
+                        
+                    ","Bạn có thể sử dụng các biến sau:<br/>
+                        {{var customer.name}} - tên của khách hàng<br>
+                        {{store url=""""}} - đường dẫn cửa hàng<br>
+                        {{var store.getFrontendName()}} - tên cửa hàng<br>
+                        {{var balance_total}} - số dư được định dạng của tài khoản khách hàng (VD: 100 điểm thưởng)<br/>
+                        
+                    "
+
+"You can use the following variables:<br>
+                        {{var customer.name}} - customer name<br>
+                        {{store url=""""}} - store URL<br>
+                        {{var store.getFrontendName()}} - store name<br>
+                        {{var transaction_amount}} - formatted amount of current transaction (e.g 10 Rewards Points)<br>
+                        {{var balance_total}} - formatted balance of customer account (e.g. 100 Rewards Points)<br>
+                        Leave empty to use default notification email.<br>
+                        
+                    ","Bạn có thể sử dụng các biến sau:<br>
+                        {{var customer.name}} - tên của khách hàng<br>
+                        {{store url=""""}} - đường dẫn cửa hàng<br>
+                        {{var store.getFrontendName()}} - tên cửa hàng<br>
+                        {{var transaction_amount}} - số lượng giao dịch hiện tại được định dạng (VD: 10 điểm thưởng)<br>
+                        {{var balance_total}} - số dư được định dạng của tài khoản khách hàng (VD: 100 điểm thưởng)<br>
+                        Để trống để sử dụng email thông báo mặc định.<br>
+                        
+                    "
+"Activate items","Kích hoạt"
+"Activate selected items?","Bạn Có Chắc Muốn Kích hoạt những mục đã chọn?"
+Activate,Kích Hoạt
+CSV,CSV
+"Excel XML","Excel XML"
+"Activated At","Đã Kích Hoạt Lúc"
+"Is Activated","Đã Được Kích Hoạt"
+"You can enter amount of points. Leave empty to disable.","Nhập số lượng điểm thưởng. Để trống để vô hiệu hóa "
+Spent Points,điểm thưởng Đã Dùng
+Earned Points,điểm thưởng đã Kiếm
+Points On Hand,điểm thưởng Về Tay
+Expired Points,điểm thưởng hết hạn
+Today,Hôm Nay
+"Last 7 Days","7 Ngày trở lại đây"
+"Last 30 Days","30 Ngày trở lại đây"
+"Last 365 Days","365 Ngày trở lại đây"
+Show expiration points in the customer account,Hiển thị điểm thưởng hết hạn trong tài khoản của khách hàng
+Show rewards points to expire in the customer account for last N days,Hiển thị điểm thưởng sẽ hết hạn trong tài khoản của khách hàng N ngày qua
+"                    This message will be added as a text message for the Referral invitation in the customer account "My Referrals" section<br>
+                    You can use the following variables:<br>
+                        <b>{{var customer.getName()}}</b> - customer name<br>
+                        <b>{{var invitation_url}}</b> - referral link<br>
+","Tin nhắn này sẽ được thêm dưới dạng tin nhắn văn bản cho Lời mời giới thiệu trong phần "Giới thiệu" tài khoản khách hàng<br>
+                    Bạn có thể sử dụng những giá trị sau: <br>
+                        <b>{{var customer.getName()}}</b> - tên khách hàng<br>
+                        <br>{{var invitation_url}}</b> - link giới thiệu<br>"
+Referral Invitation Message,Tin nhắn mời giới thiệu
+"You can delay the usage of points that are earned by the Cart earning rules. Set 0 to disable this option.","Bạn có thể hoãn việc sử dụng điểm thưởng bằng các quy tắc kiếm điểm thưởng trong giỏ hàng. Chọn 0 để không sử dụng."
+Enable Rewards Logo,Sử dụng logo cho điểm thưởng
+Reward Logo,Logo của điểm thưởng
+Widget display options,Tùy chọn hiển thị tiện ích
+"<b>%1 %2</b> expire today!","<b>%1 %2 sẽ hết hạn trong hôm nay!</b>"
+"Only <b>%3 days</b> left until your <b>%1 %2</b> expire!","<b>%1 %2</b> của bạn sẽ hết hạn trong <b>%3 ngày</b> nữa!"
+"Tomorrow, your <b>%1 %2</b> will expire!","<b>%1 %2</b> sẽ hết hạn vào ngày mai!"
+Rewards Referral System,Thưởng giới thiệu hệ thống
+"You Earn","Bạn sẽ nhận"

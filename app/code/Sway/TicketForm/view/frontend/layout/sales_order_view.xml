@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Sway\TicketForm\Block\Customer\Sales\Order\View" name="customer_order_view_ticket" after="-"
+                   template="Sway_TicketForm::customer/order/view.phtml" before="sales.order.info.links"/>
+        </referenceContainer>
+    </body>
+</page>

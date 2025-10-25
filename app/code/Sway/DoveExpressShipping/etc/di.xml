@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Sway\DoveExpressShipping\Api\PickupLocationRepositoryInterface" type="Sway\DoveExpressShipping\Model\PickupLocationRepository"/>
+    <preference for="Sway\DoveExpressShipping\Api\Data\PickupLocationInterface" type="Sway\DoveExpressShipping\Model\PickupLocation"/>
+    <preference for="Sway\DoveExpressShipping\Api\Data\PickupLocationSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+    <preference for="Sway\DoveExpressShipping\Api\HistoryRepositoryInterface" type="Sway\DoveExpressShipping\Model\HistoryRepository"/>
+    <preference for="Sway\DoveExpressShipping\Api\Data\HistoryInterface" type="Sway\DoveExpressShipping\Model\History"/>
+    <preference for="Sway\DoveExpressShipping\Api\Data\HistorySearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+    <preference for="Sway\DoveExpressShipping\Api\Action\DoveBillInterface" type="Sway\DoveExpressShipping\Model\Action\Bill\Create" />
+    <preference for="Sway\DoveExpressShipping\Api\Action\DoveBillInterface" type="Sway\DoveExpressShipping\Model\Action\Bill\Tracking" />
+    <type name="Magento\Eav\Model\TypeLocator\ComplexType">
+        <arguments>
+            <argument name="backendModelToAttributeTypeMap" xsi:type="array">
+                <item name="Sway\DoveExpressShipping\Model\Product\Attribute\Backend\PickupLocation" xsi:type="string">int</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Catalog\Helper\Product">
+        <arguments>
+            <argument name="catalogSession" xsi:type="object">Magento\Catalog\Model\Session\Proxy</argument>
+            <argument name="reindexProductCategoryIndexerData" xsi:type="array">
+                <item name="byDataChange" xsi:type="array">
+                    <item name="sway_dove_express_pickup_store" xsi:type="string">sway_dove_express_pickup_store</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Eav\Model\Config">
+        <arguments>
+            <argument name="attributesForPreload" xsi:type="array">
+                <item name="catalog_product" xsi:type="array">
+                    <item name="sway_dove_express_pickup_store" xsi:type="string">catalog_product</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Sway\DoveExpressShipping\Model\ResourceModel\History\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">sway_dove_express_shipping_history</argument>
+            <argument name="resourceModel" xsi:type="string">Sway\DoveExpressShipping\Model\ResourceModel\History\Collection</argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="sway_dove_express_shipping_history_listing_data_source" xsi:type="string">Sway\DoveExpressShipping\Model\ResourceModel\History\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="marketplace">
+            <group id="product_settings">
+                <field id="sku_prefix">
+                    <comment><![CDATA[Can use {{agency_code}}, {{seller_id}} placeholder.]]></comment>
+                </field>
+                <field id="agency_code_mapping" translate="label comment" sortOrder="10" type="text" showInDefault="1">
+                    <label>Agency code mapping</label>
+                    <frontend_model>Sway\Marketplace\Block\Adminhtml\Form\Field\AgencyCodeMapping</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <depends>
+                        <field id="sku_type">dynamic</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

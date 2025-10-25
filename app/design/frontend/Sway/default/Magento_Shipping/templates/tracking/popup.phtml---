@@ -1,0 +1,164 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+use Magento\Framework\View\Element\Template;
+
+/**
+ * @var $block \Magento\Shipping\Block\Tracking\Popup
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ * @var $viewModel \Sway\DoveExpressShipping\ViewModel\Tracking\Popup
+ */
+
+$viewModel = $block->getViewModel();
+$results = $block->getTrackingInfo();
+?>
+<div class="page tracking">
+    <?php if (!empty($results)): ?>
+        <?php foreach ($results as $shipId => $result): ?>
+            <?php if (!empty($result)): ?>
+                <?php foreach ($result as $counter => $track): ?>
+                    <?php if (is_object($track) && $viewModel->isAllowCarrierMethod($track->getCarrier())): ?>
+                        <div class="sway-dove-wrapper">
+                            <?php $history = $viewModel->getHistoryByCBill($track->getTracking()); ?>
+                            <?php $trackingData = $viewModel->getTrackingInformation($track->getTracking()); ?>
+                            <?php if ($history && $trackingData): ?>
+                                <?php $requestData = json_decode($history->getData('request_data')); ?>
+                                <?php $c_code = end($trackingData)->c_code; ?>
+                                <?php if (!empty($c_code)): ?>
+                                    <div class="sway-dove-progress-track">
+                                        <?php $imageName = $viewModel->getImageNameByStatusId($c_code); ?>
+                                        <?php if ($imageName): ?>
+                                            <div class="sway-dove-progress-image">
+                                                <img src="<?= $block->getViewFileUrl('images/icons/' . $imageName) ?>" alt="">
+                                            </div>
+                                        <?php endif; ?>
+                                        <?php $resultProgressBar = $viewModel->getResultProgressBarByStatusId($c_code); ?>
+                                        <?php if ($resultProgressBar): ?>
+                                            <?php if ($resultProgressBar === 'new' || $resultProgressBar === 'progress' || $resultProgressBar === 'success'): ?>
+                                                <ul id="progressbar" class="progress-bar">
+                                                    <li class="step0 step1 active" id="step1">
+                                                        <?= __('Chờ lấy hàng') ?>
+                                                    </li>
+                                                    <li class="step0 step2 <?= ($resultProgressBar === 'progress' || $resultProgressBar === 'success') ? 'active' : '' ?>" id="step2">
+                                                        <?= __('Đang giao hàng') ?>
+                                                    </li>
+                                                    <li class="step0 step3 <?= ($resultProgressBar === 'success') ? 'active' : '' ?>" id="step3">
+                                                        <?= __('Đã giao hàng') ?>
+                                                    </li>
+                                                </ul>
+                                            <?php else: ?>
+                                                <!--https://docs.google.com/document/d/1kb7f5PQeRb4rOm9-TtAXUEWKNsiu3TbL/edit-->
+                                                <?php if ($c_code == '14'): ?>
+                                                    <p><?= __('Đơn hàng đã huỷ, vui lòng liên hệ với quản trị viên!') ?></p>
+                                                <?php elseif ($c_code == '5'): ?>
+                                                    <p><?= __('Đơn hàng đã hoàn, vui lòng liên hệ với quản trị viên!') ?></p>
+                                                <?php elseif ($c_code == '4'): ?>
+                                                    <p><?= __('Đơn hàng không phát được, vui lòng liên hệ với quản trị viên!') ?></p>
+                                                <?php elseif ($c_code == '16'): ?>
+                                                    <p><?= __('Đơn hàng lấy không thành công, vui lòng liên hệ với quản trị viên!') ?></p>
+                                                <?php endif; ?>
+                                            <?php endif; ?>
+                                        <?php else: ?>
+                                            <p><?= __('Chưa có dữ liệu đơn hàng, vui lòng quay lại sau!') ?></p>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endif; ?>
+                                <div class="sway-dove-customer-info">
+                                    <p class="sway-dove-customer-info-title">
+                                        <strong>
+                                            <?= __('Người nhận') ?>
+                                        </strong>
+                                    </p>
+                                    <p class="sway-dove-customer-info-name">
+                                        <strong>
+                                            <?= $requestData->C_NGUOINHAN . ' - ' . $requestData->C_TELNHAN ?>
+                                        </strong>
+                                    </p>
+                                    <?php $storePickup = $viewModel->getStorePickupByCode($requestData->FK_QUANHUYEN); ?>
+                                    <?php if ($storePickup): ?>
+                                        <p class="sway-dove-customer-info-address">
+                                            <?= $requestData->C_DIACHINHAN . ', ' . $storePickup->getData('name') . ', ' . $viewModel->getNameStorePickupByCode($storePickup->getData('tt_id')) ?>
+                                        </p>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="sway-dove-ship-info">
+                                    <p class="sway-dove-ship-info-title">
+                                        <strong>
+                                            <?= $track->getCarrierTitle() ?>
+                                        </strong>
+                                    </p>
+                                    <p>
+                                        <strong>
+                                            <?= number_format($history->getData('c_tienhangvat'), 0, '', ',') . 'đ' ?>
+                                        </strong>
+                                    </p>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    <?php else: ?>
+                        <div class="table-wrapper">
+                            <?php
+                            $shipmentBlockIdentifier = $shipId . '.' . $counter;
+                            $block->addChild('shipping.tracking.details.' . $shipmentBlockIdentifier, Template::class, [
+                                'track' => $track,
+                                'template' => 'Magento_Shipping::tracking/details.phtml',
+                                'storeSupportEmail' => $block->getStoreSupportEmail()
+                            ]);
+                            ?>
+                            <?= /* @noEscape */ $block->getChildHtml('shipping.tracking.details.' .
+                                $shipmentBlockIdentifier) ?>
+                        </div>
+                        <?php if (is_object($track) && !empty($track->getProgressdetail())): ?>
+                            <?php
+                            $block->addChild(
+                                'shipping.tracking.progress.' . $shipmentBlockIdentifier,
+                                Template::class,
+                                ['track' => $track, 'template' => 'Magento_Shipping::tracking/progress.phtml']
+                            );
+                            ?>
+                            <?= /* @noEscape */ $block->getChildHtml('shipping.tracking.progress.' .
+                                $shipmentBlockIdentifier) ?>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="message info empty">
+                    <div><?= $block->escapeHtml(__('There is no tracking available for this shipment.')) ?></div>
+                </div>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <div class="message info empty">
+            <div><?= $block->escapeHtml(__('There is no tracking available.')) ?></div>
+        </div>
+    <?php endif; ?>
+    <div class="actions">
+        <button type="button"
+                title="<?= $block->escapeHtml(__('Close Window')) ?>"
+                class="action close">
+            <span><?= $block->escapeHtml(__('Close Window')) ?></span>
+        </button>
+        <?= /* @noEscape */ $secureRenderer->renderEventListenerAsTag(
+            'onclick',
+            "window.close(); window.opener.focus();",
+            'button.action.close'
+        ) ?>
+    </div>
+</div>
+<?php $scriptString = <<<script
+
+    require([
+        'jquery'
+    ], function (jQuery) {
+        /* hide the close button when the content doesn't open in a modal window */
+        if (window.opener === null || typeof window.opener === "undefined") {
+            jQuery('.actions button.close').hide();
+        }
+    });
+
+script;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false) ?>

@@ -1,0 +1,38 @@
+& when (@media-common = true) {
+    .password-wrapper {
+        position: relative;
+    }
+
+    .icon-eye-password {
+        position: absolute;
+        top: 24%;
+        right: 2%;
+        width: 20px;
+        height: 20px;
+        z-index: 20;
+        cursor: pointer;
+        animation: keyframes-fill .5s;
+    }
+
+    .icon-hide-password {
+        display: none;
+    }
+
+    .input-password {
+        &.mage-error ~ .icon-eye-password {
+            top: 10%;
+        }
+    }
+
+    /* ------ Animation ------ */
+    @keyframes keyframes-fill {
+        0% {
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        50% {
+            transform: scale(1.2);
+        }
+    }
+}

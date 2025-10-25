@@ -1,0 +1,12 @@
+{
+    "quote": {
+        "column": {
+            "sway_order_comments": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "sway_order_comments": true
+        }
+    }
+}

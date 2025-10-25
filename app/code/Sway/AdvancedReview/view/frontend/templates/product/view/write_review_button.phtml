@@ -1,0 +1,19 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Sway\AdvancedReview\ViewModel\Reviews\Product\View\ListView\WriteReviewButton $viewModel
+ */
+
+$viewModel = $block->getViewModel();
+?>
+
+<script>
+    require(['jquery', 'jquery/ui'], function($){
+        $(document).ready( function() {
+            $(".amreview-add-new .amreview-button").click( function () {
+                    $(".amreview-submit-form").addClass('active');
+            })
+        });
+    })
+</script>

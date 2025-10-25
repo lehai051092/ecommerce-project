@@ -1,0 +1,123 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// phpcs:disable Magento2.Templates.ThisInTemplate
+// @codingStandardsIgnoreFile
+
+/** @var \Magento\Sales\Block\Order\History $block */
+?>
+<?php
+    $_orders = $block->getOrders();
+    $swayCheckoutHelper = $block->getSwayCheckoutHelper();
+    $marketPlaceHelper = $block->getMarketPlaceHelper();
+    $magentoImageHelper = $block->getMagentoImageHelper();
+    $orderStatus = $block->getAllOrderStatus();
+?>
+<?= $block->getChildHtml('info') ?>
+<div class="limiter">
+    <strong class="limiter-label">Trạng thái đơn hàng</strong>
+    <select name="status" title="Order Status" class="limiter-options" onchange="location = this.value;">
+        <option value="<?= $block->escapeUrl($block->getHistoryPageURL()) ?>">Tất cả</option>
+        <?php foreach ($orderStatus as $orderStatusVal) : ?>
+            <?php if ($orderStatusVal['value']) : ?>
+                <?php
+                $selectedVal = '';
+                if ($block->getCurrentURL() == $block->getOrderStatusURL($orderStatusVal['value'])) {
+                    $selectedVal = "selected='selected'";
+                }
+                ?>
+                <option value="<?= $block->escapeUrl($block->getOrderStatusURL($orderStatusVal['value'])) ?>"
+                    <?= /* @noEscape */$selectedVal ?>>
+                    <span><?= $block->escapeHtml(__($orderStatusVal['label'])) ?></span>
+                </option>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    </select>
+</div>
+<?php if ($_orders && count($_orders)) : ?>
+    <div class="sway-orders-history">
+        <?php foreach ($_orders as $_order) : ?>
+            <?php
+            $items = $_order->getAllItems();
+            $firstItem = $items[0];
+//                $productId = $firstItem->getProductId();
+            $seller = $swayCheckoutHelper->getSellerByProductId($firstItem->getProductId());
+            $sellerInfor = $seller ? $marketPlaceHelper->getSellerInfo($seller->getId()) : [];
+            $totalQty = 0;
+            ?>
+            <div class="sway-order-wrap">
+                <div class="order-header">
+                    <div class="order-shop-title"><?= __("Mã đơn hàng: #%1",$_order->getIncrementId()) ?></div>
+                    <div class="order-shop-title"><?= $block->escapeHtml($sellerInfor['shop_title'] ?? 'Sway') ?></div>
+                    <div class="order-status"><?= $block->escapeHtml( $_order->getStatusLabel()) ?></div>
+                </div>
+                <?php foreach ($items as $item) : ?>
+                    <?php
+                    $product = $item->getProduct();
+                    $totalQty += $item->getQtyOrdered();
+                    ?>
+                    <?php if($product):?>
+                        <div class="order-item-wrap">
+                            <div class="order-item-image">
+                                <img src="<?= $magentoImageHelper->init($product, 'small_image',['type'=>'small_image'])->keepAspectRatio(true)->resize('80', '80')->getUrl(); ?>" />
+                            </div>
+                            <div class="order-item-detail">
+                                <div class="order-item-title <?= $firstItem->getProductId()?>">
+                                    <span><?= $product->getName() ?></span>
+                                </div>
+                                <div class="order-item-type">
+                                    <?php
+                                    $options = '';
+                                    $selectedOptions = $item->getProductOptions();
+                                    foreach ($product->getOptions() as $option) {
+                                        foreach($option->getValues() as $value) {
+                                            if (in_array($value['option_id'], array_keys($selectedOptions))) {
+                                                if ($value['option_type_id'] == $selectedOptions[$value['option_id']]) {
+                                                    $options .= $value['title'];
+                                                }
+                                            }
+                                        }
+                                    }
+                                    ?>
+                                    <?php if ($options) : ?>
+                                        <span>Phân loại: <?= $options ?></span>
+                                    <?php else: ?>
+                                        <span></span>
+                                    <?php endif; ?>
+                                    <span><?= 'x' . (int) $item->getQtyOrdered() ?></span>
+                                </div>
+                                <div class="order-item-price">
+                                    <span><?= $_order->formatPrice($item->getPrice()) ?></span>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endif;?>
+                <?php endforeach; ?>
+                <div class="break-line"></div>
+                <div class="order-total-wrap">
+                    <div class="order-total-item">Tổng: <?= $totalQty ?> sản phẩm</div>
+                    <div class="order-total-price">Thành tiền: <span><?= $_order->formatPrice($_order->getGrandTotal()) ?><span></div>
+                </div>
+                <div class="break-line"></div>
+                <div class="order-action-wrap">
+                    <div class="order-action-status "><?= $block->escapeHtml($_order->getStatusLabel())?></div>
+                    <?php if ($block->canShowReview($_order)): ?>
+                        <a class="action order" href="/accounttab/product/review/"><?= __("Đánh giá sản phẩm")?></a>
+                    <?php endif; ?>
+                    <?= $block->getChildBlock('vnpay.order.payment.btn')->setOrder($_order)->toHtml() ?>
+                    <a href="<?= $block->escapeUrl($block->getViewUrl($_order)) ?>" class="action view">
+                        <span><?= $block->escapeHtml(__('View Order')) ?></span>
+                    </a>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <?php if ($block->getPagerHtml()) : ?>
+        <div class="order-products-toolbar toolbar bottom"><?= $block->getPagerHtml() ?></div>
+    <?php endif ?>
+<?php else : ?>
+    <div class="message info empty"><span><?= $block->escapeHtml($block->getEmptyOrdersMessage()) ?></span></div>
+<?php endif ?>

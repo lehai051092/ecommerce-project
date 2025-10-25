@@ -1,0 +1,61 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+/** @var \Magento\Sales\Block\Order\Info\Buttons $block */
+
+// phpcs:disable Magento2.Templates.ThisInTemplate
+use Magento\Sales\Model\Order;
+use \Sway\Checkout\Const\OrderStatus as ConstOrderStatus;
+
+$_order = $block->getOrder();
+$isDisplayRefundCustom = false;
+$isDisplayCustomerReceivedCustom = false;
+$url = $text = $actionType = '';
+if ($_order->canCancel()) {
+    $url = $block->getUrl('sway_sales/order/cancel', ['order_id' => $_order->getId()]);
+    $actionType = "cancel";
+    $text = __("Huỷ Đơn");
+    $isDisplayRefundCustom = true;
+} else if ($_order->canCreditmemo() && $_order->getState() === Order::STATE_COMPLETE && $_order->getStatus() === Order::STATE_COMPLETE) {
+    $url = $block->getUrl('sway_sales/order/refund', ['order_id' => $_order->getId()]);
+    $actionType = "refund";
+    $text = __("Hoàn tiền");
+    $isDisplayRefundCustom = true;
+}
+if ($_order->getState() === ConstOrderStatus::STATES_COMPLETE && $_order->getStatus() === ConstOrderStatus::STATUS_SUCCESSFUL_DELIVERY) {
+    if (!$_order->getData('is_customer_received')) {
+        $isDisplayCustomerReceivedCustom = true;
+        $isDisplayRefundCustom = false;
+
+    }
+}
+?>
+<div id="sway-actions" class="actions">
+    <?php if ($isDisplayRefundCustom): ?>
+        <input id="sway-actions-url" type="hidden" value="<?= $block->escapeUrl($url); ?>"/>
+        <a href="javascript:void(0)" class="action order sway-action-order <?= $actionType ?>"
+           data-mage-init='{"swayConfirmActionOrder": {}}'>
+            <span>
+                <?= $block->escapeHtml($text) ?>
+            </span>
+        </a>
+    <?php endif; ?>
+    <?php if ($isDisplayCustomerReceivedCustom): ?>
+        <a href="<?= $block->escapeUrl($block->getUrl('sway_sales/order/received', ['order_id' => $_order->getId()])) ?>"
+           class="action order customer-received">
+            <span>
+                <?= $block->escapeHtml('Đã nhận hàng') ?>
+            </span>
+        </a>
+    <?php endif; ?>
+    <a href="<?= $block->escapeUrl($block->getPrintUrl($_order)) ?>"
+       class="action print"
+       target="_blank"
+       rel="noopener">
+        <span><?= $block->escapeHtml(__('Print Order')) ?></span>
+    </a>
+    <?= $block->getChildHtml() ?>
+</div>
+

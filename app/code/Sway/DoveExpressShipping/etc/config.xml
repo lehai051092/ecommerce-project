@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <carriers>
+            <dove_express_config>
+                <active_dove_express>1</active_dove_express>
+                <token>p72cjacgq57yhxtb</token>
+                <api_url>https://khachhang.dovevn.com/api</api_url>
+                <disable_ssl_verification>1</disable_ssl_verification>
+            </dove_express_config>
+            <dove_express_delivery_shipping>
+                <active>0</active>
+                <title>Chuyển phát nhanh</title>
+                <name>Nhận hàng vào 12 Th09 - 14 Th09</name>
+                <shipping_cost>30000</shipping_cost>
+                <sallowspecific>0</sallowspecific>
+                <sort_order>1</sort_order>
+                <model>Sway\DoveExpressShipping\Model\Carrier\DoveExpressDeliveryShipping</model>
+            </dove_express_delivery_shipping>
+            <dove_express_shipping>
+                <active_express_shipping>0</active_express_shipping>
+                <title>Hỏa tốc</title>
+                <name>Nhận hàng vào 12 Th09 - 14 Th09</name>
+                <shipping_cost>50000</shipping_cost>
+                <sallowspecific>0</sallowspecific>
+                <sort_order>5</sort_order>
+                <model>Sway\DoveExpressShipping\Model\Carrier\DoveExpressShipping</model>
+                <active_rates>1</active_rates>
+            </dove_express_shipping>
+            <dove_land_transport_shipping>
+                <active>0</active>
+                <title>Đường bộ</title>
+                <name>Nhận hàng vào 12 Th09 - 14 Th09</name>
+                <shipping_cost>35000</shipping_cost>
+                <sallowspecific>0</sallowspecific>
+                <sort_order>9</sort_order>
+                <model>Sway\DoveExpressShipping\Model\Carrier\DoveLandTransportShipping</model>
+            </dove_land_transport_shipping>
+            <dove_express_check_price>
+                <active>0</active>
+                <api_endpoint>/price</api_endpoint>
+                <work_area>1</work_area>
+                <payment_method>1</payment_method>
+            </dove_express_check_price>
+            <dove_express_create_bill>
+                <active>0</active>
+                <api_endpoint>/bill/create</api_endpoint>
+                <interval_create_bill>*/5 * * * *</interval_create_bill>
+                <number_of_executable_objects>10</number_of_executable_objects>
+                <max_retry_times>3</max_retry_times>
+                <c_bill_check>0</c_bill_check>
+                <c_ghi_chu_bat_buoc>1</c_ghi_chu_bat_buoc>
+                <c_noi_dung>Sản phẩm của SWAY!</c_noi_dung>
+                <c_hinh_thuc_thanh_toan>1</c_hinh_thuc_thanh_toan>
+            </dove_express_create_bill>
+            <dove_express_cancel_bill>
+                <active>0</active>
+                <api_endpoint>/bill/cancel</api_endpoint>
+            </dove_express_cancel_bill>
+            <dove_express_edit_bill>
+                <active>0</active>
+                <api_endpoint>/bill/update</api_endpoint>
+            </dove_express_edit_bill>
+            <dove_express_tracking_bill>
+                <active>0</active>
+                <api_endpoint>/tracking/list</api_endpoint>
+                <interval_tracking_bill>*/5 * * * *</interval_tracking_bill>
+                <number_of_executable_objects>10</number_of_executable_objects>
+            </dove_express_tracking_bill>
+            <dove_express_customer_received>
+                <active>0</active>
+                <expire_period>3</expire_period>
+                <interval_customer_received>*/15 * * * *</interval_customer_received>
+            </dove_express_customer_received>
+        </carriers>
+    </default>
+</config>

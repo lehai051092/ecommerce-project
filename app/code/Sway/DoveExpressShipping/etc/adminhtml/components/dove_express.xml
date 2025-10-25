@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="dove_express_shipping" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="30">
+        <label>Hỏa Tốc</label>
+        <depends>
+            <field id="active_dove_express">1</field>
+        </depends>
+        <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Bật/Tắt</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <config_path>carriers/dove_express_shipping/active</config_path>
+        </field>
+        <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Tiêu đề</label>
+            <depends>
+                <field id="active">1</field>
+            </depends>
+            <config_path>carriers/dove_express_shipping/title</config_path>
+        </field>
+        <field id="name" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Tên phương thức</label>
+            <depends>
+                <field id="active">1</field>
+            </depends>
+            <config_path>carriers/dove_express_shipping/name</config_path>
+        </field>
+        <field id="shipping_cost" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Giá vận chuyển</label>
+            <validate>validate-number validate-zero-or-greater</validate>
+            <depends>
+                <field id="active">1</field>
+            </depends>
+            <config_path>carriers/dove_express_shipping/shipping_cost</config_path>
+        </field>
+        <field id="sallowspecific" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Gửi hàng đến các quốc gia áp dụng</label>
+            <frontend_class>shipping-applicable-country</frontend_class>
+            <source_model>Magento\Shipping\Model\Config\Source\Allspecificcountries</source_model>
+            <depends>
+                <field id="active">1</field>
+            </depends>
+            <config_path>carriers/dove_express_shipping/sallowspecific</config_path>
+        </field>
+        <field id="specificcountry" translate="label" type="multiselect" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Gửi hàng đến các quốc gia cụ thể</label>
+            <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+            <can_be_empty>1</can_be_empty>
+            <depends>
+                <field id="active">1</field>
+            </depends>
+            <config_path>carriers/dove_express_shipping/specificcountry</config_path>
+        </field>
+        <field id="showmethod" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Hiển thị phương thức nếu không áp dụng</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <frontend_class>shipping-skip-hide</frontend_class>
+            <depends>
+                <field id="active">1</field>
+            </depends>
+            <config_path>carriers/dove_express_shipping/showmethod</config_path>
+        </field>
+        <field id="sort_order" translate="label" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Thứ tự sắp xếp</label>
+            <depends>
+                <field id="active">1</field>
+            </depends>
+            <config_path>carriers/dove_express_shipping/sort_order</config_path>
+        </field>
+        <field id="active_rates" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Bật/Tắt</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <config_path>carriers/dove_express_shipping/active_rates</config_path>
+            <comment>Config này chỉ để phục vụ cho logic tự điều chỉnh gía cho phương thức vận chuyển này hoặc lấy theo giá mặc định ở trên</comment>
+        </field>
+    </group>
+</include>

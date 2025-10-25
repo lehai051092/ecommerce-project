@@ -1,0 +1,63 @@
+
+& when (@media-common = true) {
+    .payment-method-column {
+
+        .prepayment-deposit {
+            position: relative;
+        }
+
+        [name="use_prepayment_deposit"] {
+            position: absolute;
+            clip: rect(0, 0, 0, 0);
+            pointer-events: none;
+        }
+
+        label[for="prepayment-deposit"] {
+            display: inline-flex;
+            &:before {
+                margin-right: 1rem;
+                border: 1px solid @color-green-sway1;
+                content: '';
+                display: inline-block;
+                height: 16px;
+                width: 16px;
+            }
+        }
+
+        [name="use_prepayment_deposit"]:checked ~ label {
+            &:before {
+                background: @color-green-sway1;
+                background-image: url(../images/check-small.svg);
+            }
+        }
+    }
+
+    .block-payment-detail {
+        .prepayment-deposit {
+            margin-bottom: 15px;
+            font-weight: @font-weight__semibold;
+            .lib-font-size(16);
+
+            label {
+                cursor: pointer;
+            }
+        }
+    }
+
+    .opc-checkout-footer-container {
+        .prepayment-deposit .mark span {
+            font-weight: 400;
+            font-size: 1.8rem;
+        }
+    }
+
+    #product-attribute-prepayment {
+        color: @color-green6;
+        display: inline-block;
+        margin-bottom: 10px;
+
+        .label {
+            margin-right: 1rem;
+        }
+    }
+}

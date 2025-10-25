@@ -1,0 +1,16 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+?>
+<?= $block->escapeHtml(
+    __(
+        'Thanh toán qua VNPAY thất bại. Vui lòng bấm <a href="%1">vào đây</a> để kiểm tra và thanh toán lại.',
+        $block->getData('order_history_link')
+    ),
+    ['a']
+);
+

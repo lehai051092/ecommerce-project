@@ -1,0 +1,77 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * @var \Magento\Framework\View\Element\AbstractBlock $block
+ */
+?>
+
+<form method="post" action="" id="login-form" data-mage-init='{"form": {}, "validation": {}}' autocomplete="off" class="sway-admin-login">
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend">
+            <span><?= $block->escapeHtml(__('Welcome, please sign in')) ?></span>
+        </legend><br/>
+        <input name="form_key" type="hidden" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>" />
+        <div class="admin__field _required field-username">
+            <label for="username" class="admin__field-label">
+                <span><?= $block->escapeHtml(__('Username')) ?></span>
+            </label>
+            <div class="admin__field-control">
+                <input id="username"
+                       class="admin__control-text"
+                       type="text"
+                       name="login[username]"
+                       autofocus
+                       value=""
+                       data-validate="{required:true}"
+                       placeholder="<?= $block->escapeHtmlAttr(__('user name')) ?>"
+                       autocomplete="off"
+                    />
+            </div>
+        </div>
+        <div class="admin__field _required field-password">
+            <label for="login" class="admin__field-label">
+                <span><?= $block->escapeHtml(__('Password')) ?></span>
+            </label>
+            <div class="admin__field-control password-wrapper">
+                <input id="login"
+                       class="admin__control-text input-password"
+                       type="password"
+                       name="login[password]"
+                       data-validate="{required:true}"
+                       value=""
+                       placeholder="<?= $block->escapeHtmlAttr(__('password')) ?>"
+                       autocomplete="off"
+                    />
+                <img
+                    class="icon-eye-password icon-show-password"
+                    src="<?= $block->getViewFileUrl('Sway_AdminAuth/images/icons/show-password.svg') ?>"
+                    alt="<?=  __('show password') ?>"
+                />
+                <img
+                    class="icon-eye-password icon-hide-password"
+                    src="<?= $block->getViewFileUrl('Sway_AdminAuth/images/icons/hide-password.svg') ?>"
+                    alt="<?=  __('hide password') ?>"
+                />
+            </div>
+        </div>
+        <?= $block->getChildHtml('form.additional.info') ?>
+        <div class="form-actions">
+            <?= $block->getChildHtml('form.buttons') ?>
+        </div>
+    </fieldset>
+</form>
+<script type="text/javascript">
+    require([
+        'jquery',
+    ],function($) {
+        $('.sway-admin-login').on('click', '.icon-show-password, .icon-hide-password', function (e) {
+            $(this).siblings('.icon-show-password, .icon-hide-password').css('display', 'block');
+            $(this).css('display', 'none');
+            $('.sway-admin-login').find('.input-password').prop('type', $(this).hasClass('icon-show-password') ? 'text' : 'password');
+        });
+    });
+</script>

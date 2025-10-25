@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+        <referenceBlock name="customer.wishlist.items">
+            <block class="Magento\Wishlist\Block\Customer\Wishlist\Item\Column" name="customer.wishlist.item.detail" template="Magento_Wishlist::item/column/detail.phtml"/>
+            <block class="Magento\Wishlist\Block\Customer\Wishlist\Item\Column\Remove" name="customer.wishlist.item.remove" template="Magento_Wishlist::item/column/remove.phtml" cacheable="false"/>
+        </referenceBlock>
+        <referenceContainer name="customer.wishlist.buttons" remove="true" />
+        <referenceContainer name="customer.wishlist.item.comment" remove="true" />
+        <referenceContainer name="customer.wishlist.item.edit" remove="true" />
+        <referenceBlock name="customer.wishlist.item.name" remove="true" />
+        <referenceBlock name="customer.wishlist.item.review" remove="true" />
+        <referenceBlock name="customer.wishlist.item.price" remove="true" />
+        <referenceBlock name="customer.wishlist.item.inner" remove="true" />
+    </body>
+</page>

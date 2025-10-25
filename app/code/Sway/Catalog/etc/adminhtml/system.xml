@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="sway" translate="label" sortOrder="10">
+            <label>Sway</label>
+        </tab>
+        <section id="sway_catalog" translate="label" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Catalog</label>
+            <tab>sway</tab>
+            <resource>Sway_Catalog::config_sway_catalog</resource>
+            <group id="product" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Product Configuration</label>
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bật Tắt hotkeys</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="set_period_product_list_best_sellers" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Set Period Product List Best Sellers</label>
+                    <source_model>Sway\Catalog\Model\Config\Source\SetPeriodBestSellers</source_model>
+                </field>
+                <field id="set_period_hotkeys_best_sellers" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Set Period Hotkeys Best Sellers</label>
+                    <source_model>Sway\Catalog\Model\Config\Source\SetPeriodBestSellers</source_model>
+                </field>
+                <field id="set_hotkeys_count" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Set Hotkeys Count</label>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

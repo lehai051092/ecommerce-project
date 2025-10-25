@@ -1,0 +1,46 @@
+//
+//  Amasty Show More Component Styles
+//  ____________________________________________
+
+//
+//  Common
+//  --------------------------------------------
+
+& when (@media-common = true) {
+    .amshowmore-container {
+        .amshowmore-text {
+            & {
+                .transition(.3);
+
+                display: block;
+                overflow: hidden;
+                position: relative;
+            }
+
+            &:not(.-active) {
+                max-height: 100px;
+            }
+        }
+
+        .amshowmore-button {
+            & {
+                .am-flex(none, center);
+
+                color: #6b8fab;
+                cursor: pointer;
+                font-size: 12px;
+                margin-top: @amrev__indent / 2;
+                text-decoration: none;
+                user-select: none;
+            }
+
+            &:after {
+                content: '>';
+                display: inline-block;
+                margin: 0 0 0 @amrev__indent / 2;
+                text-decoration: none;
+                transform: scaleY(1.3);
+            }
+        }
+    }
+}

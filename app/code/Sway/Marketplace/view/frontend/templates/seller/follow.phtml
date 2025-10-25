@@ -1,0 +1,25 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Sway\Marketplace\Block\Seller\Follow $block */
+$partner = $block->getProfileDetail();
+$sellerId = $partner->getSellerId();
+?>
+<?php if ($block->getFollowAvailable()): ?>
+    <form method="POST" action="<?php echo $this->getFollowAction(); ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" value="<?php echo $sellerId; ?>" name="seller_id" />
+        <button><?= $escaper->escapeHtml(__('Follow')) ?></button>
+    </form>
+<?php elseif ($block->checkLoggedIn() && $block->getHasFollowed()): ?>
+    <form method="POST" action="<?php echo $this->getUnfollowAction(); ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" value="<?php echo $sellerId; ?>" name="seller_id" />
+        <button><?= $escaper->escapeHtml(__('Unfollow')) ?></button>
+    </form>
+<?php elseif (!$block->checkLoggedIn()): ?>
+    <a href="<?= $block->escapeUrl($block->getUrl('customer/account/login')); ?>"><?= $escaper->escapeHtml(__('Login To Follow')) ?></a>
+<?php endif; ?>

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="Sway_Marketplace::quote_submit_before" instance="Sway\Marketplace\Observer\QuoteSubmitBefore"/>
+    </event>
+    <event name="adminhtml_customer_save_after">
+        <observer name="sway_marketplace_adminhtml_customer_save_after_observer" instance="Sway\Marketplace\Observer\AdminhtmlCustomerSaveAfterObserver" />
+    </event>
+    <event name="checkout_submit_all_after">
+        <observer name="webkul_marketplace_sales_order_place_after_observer" instance="Webkul\Marketplace\Observer\SalesOrderPlaceAfterObserver" disabled="true" />
+    </event>
+    <event name="checkout_submit_all_after_market_place">
+        <observer name="webkul_marketplace_sales_order_place_after_observer_sway_marketplace" instance="Sway\Marketplace\Observer\SalesOrderPlaceAfterObserver"/>
+    </event>
+    <event name="sales_order_save_commit_after">
+        <observer name="webkul_marketplace_sales_order_save_commit_after_observer" disabled="true" />
+        <observer name="webkul_marketplace_sales_order_save_commit_after_observer_rewrite" instance="Sway\Marketplace\Observer\SalesOrderSaveCommitAfterObserver" />
+    </event>
+</config>

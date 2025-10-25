@@ -1,0 +1,5 @@
+.wishlisticon:before {
+    color: #eb5757 !important;
+    -webkit-text-fill-color: #eb5757 !important;
+    -webkit-text-stroke-color: #eb5757 !important;
+}

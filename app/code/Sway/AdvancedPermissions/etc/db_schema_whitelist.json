@@ -1,0 +1,37 @@
+{
+    "customer_entity": {
+        "column": {
+            "agency_id": true
+        }
+    },
+    "catalog_product_entity": {
+        "column": {
+            "agency_id": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "agency_id": true
+        }
+    },
+    "sales_shipment": {
+        "column": {
+            "agency_id": true
+        }
+    },
+    "sales_invoice": {
+        "column": {
+            "agency_id": true
+        }
+    },
+    "sales_creditmemo": {
+        "column": {
+            "agency_id": true
+        }
+    },
+    "catalog_category_entity": {
+        "column": {
+            "agency_id": true
+        }
+    }
+}

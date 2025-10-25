@@ -1,0 +1,5 @@
+<?php /** @var \Sway\AdvancedReview\Block\Comment\CommentsList $block */ ?>
+
+<?php foreach ($block->getComments() as $comment): ?>
+    <?= $block->getChildBlock('message')->setComment($comment)->toHtml() ?>
+<?php endforeach; ?>

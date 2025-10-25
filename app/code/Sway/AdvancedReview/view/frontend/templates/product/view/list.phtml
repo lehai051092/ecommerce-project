@@ -1,0 +1,130 @@
+<?php
+// phpcs:ignoreFile
+// rewrite file Magento_Review::product/view/list.phtml
+
+/**
+ * @var Sway\AdvancedReview\Block\Review\Product\View\ListView $block
+ * @var \Sway\AdvancedReview\Helper\BlockHelper $advancedHelper
+ */
+
+$displayedCollection = $block->getReviewsCollection();
+$_items = $displayedCollection->getItems();
+$format = \IntlDateFormatter::SHORT;
+$advancedHelper = $block->getData('advanced-review-helper');
+$isFilterApplied = $displayedCollection->getFlag(\Sway\AdvancedReview\Model\Toolbar\Applier::COLLECTION_FLAG);
+$imageUrl = $advancedHelper->getCustomerImageUrl() ?: null;
+?>
+
+<?php if (count($_items) || $isFilterApplied) : ?>
+<div class="block review-list" id="customer-reviews">
+    <div class="amreview-info-wrapper" data-amreview-js="review-container">
+        <?= /* @noEscape */ $advancedHelper->getReviewsSummaryHtml($block->getProduct(), $displayedCollection, true) ?>
+        <?= $block->getChildHtml('Sway.reviews.write_review_button') ?>
+    </div>
+    <?php if (count($_items)): ?>
+    <p class="amrev-title-block amreview-review-list pages">
+        <strong class="am-strong">
+            <?= $block->escapeHtml(__('Top customer reviews')) .
+            $advancedHelper->getAdditionalTitle($displayedCollection->getFlag('filter_by_stars'), $block->getProductId()); ?>
+        </strong>
+    </p>
+    <?php endif; ?>
+    <?= /* @noEscape */ $advancedHelper->getReviewToolbarHtml($displayedCollection); ?>
+    <div class="amrev-items-block block-content" data-amload-js="container" id="reviews">
+        <?php if (count($_items)): ?>
+            <ol class="items amreview-review-items">
+                <?php foreach ($_items as $review) : ?>
+                    <li class="item review-item amreview-review-wrapper"
+                        data-amreview-js="review-entity"
+                        data-amreview-id="<?= /* @noEscape */ (int)$review->getId() ?>"
+                        itemscope itemprop="review"
+                        itemtype="http://schema.org/Review">
+                        <div class="review-details amreview-author-details">
+                            <?php if ($imageUrl): ?>
+                            <div class="customer-name">
+                                <img src="<?= $imageUrl ?>" class="customer-image" />
+                            </div>
+                            <?php else: ?>
+                                <span class="display-avatar"><?= $block->escapeHtml(substr($block->stripVN($review->getNickname()), 0, 1)) ?></span>
+                            <?php endif; ?>
+                            <div class="amreview-wrap">
+                                <div>
+                                    <p class="amreview-author" itemprop="author">
+                                        <?= $block->escapeHtml($review->getNickname()) ?>
+                                    </p>
+                                    <?= $advancedHelper->getVerifiedBuyerHtml($review) ?>
+
+                                </div>
+                                <?php if (count($review->getRatingVotes())) : ?>
+                                    <?php foreach ($review->getRatingVotes() as $_vote) : ?>
+                                        <div class="amstars-rating-container -small"
+                                            <?php $stars = $_vote->getValue(); ?>
+                                             title="<?= $block->escapeHtml($stars > 1 ? __('%1 stars', $stars) : __('%1 star', $stars)) ?>"
+                                             itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating">
+                                            <meta itemprop="worstRating" content="1"/>
+                                            <meta itemprop="bestRating" content="100"/>
+                                            <p class="amstars-stars"
+                                               style="width:<?= $block->escapeHtml($_vote->getPercent()) ?>%">
+                                                <span itemprop="ratingValue" class="hidden">
+                                                    <?= $block->escapeHtml($_vote->getPercent()) ?>%
+                                                </span>
+                                            </p>
+                                        </div>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+
+                                <?= $advancedHelper->getRecommendedHtml($review) ?>
+                            </div>
+                            <div class="date">
+                                <p class="amreview-date">
+                                    <time class="review-details-value"
+                                          itemprop="datePublished"
+                                          datetime="<?= $block->escapeHtml($block->formatDate($review->getCreatedAt(), $format)) ?>">
+                                        <?= $block->escapeHtml($block->formatDate($review->getCreatedAt(), $format)) ?>
+                                    </time>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="amreview-description-wrap" data-amreview-js="description-wrap">
+
+                            <div class="amreview-description amshowmore-container"
+                                 itemprop="description">
+                                <span class="amreview-text amshowmore-text" data-amshowmore-js="text">
+                                    <?= $block->escapeHtml($review->getDetail()); ?>
+                                </span>
+                                <?= /* @noEscape */ $advancedHelper->getReviewImagesHtml($review->getId()) ?>
+                            </div>
+
+                            <?php $answer = $advancedHelper->getReviewAnswerHtml($review); ?>
+                            <?php if ($answer) : ?>
+                                <div class="amreview-adminanswer-block">
+                                    <p class="amreview-title">
+                                        <?= $block->escapeHtml(__('Response from store')); ?>
+                                    </p>
+                                    <div class="amreview-text review-details">
+                                        <?= /* @noEscape */ nl2br($block->escapeHtml($answer)); ?>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+            <div class="toolbar review-toolbar amreview-toolbar-wrap">
+                <?= /* @noEscape */ $block->getChildHtml('toolbar') ?>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>
+<?php endif; ?>
+
+<!-- Sway JetTheme Compatibility -->
+<script type="text/x-magento-init">
+    {
+        ".Sway-jet-theme .amtheme-reviewform-block": {
+            "amPopup": {
+                "trigger": "<?= $block->escapeHtml('#amreview-toform') ?>"
+            }
+        }
+    }
+</script>

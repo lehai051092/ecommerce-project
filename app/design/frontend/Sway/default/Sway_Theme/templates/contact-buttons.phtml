@@ -1,0 +1,17 @@
+<?php
+/** @var $escaper \Magento\Framework\Escaper */
+/** @var $block \Sway\Theme\Block\Widget\ContactButtons */
+
+$tel = $block->getCallTo() ?: '';
+$url = $block->getMessengerRedirectTo() ?: '';
+$zalo = $block->getZaloRedirectTo() ?: '';
+?>
+<a href="tel:<?= $escaper->escapeHtml($tel) ?>" class="call-button contact-btn">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl("images/icons/call.svg")) ?>" alt="Call Button" width="32px" height="32px"/>
+</a>
+<a href="<?= $escaper->escapeUrl($url) ?>" class="messenger-button contact-btn" target="_blank">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl("images/icons/messenger.svg")) ?>" alt="Messenger Button" width="32px" height="32px" />
+</a>
+<a href="<?= $escaper->escapeUrl($zalo) ?>" class="zalo-button contact-btn" target="_blank">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl("images/icons/zalo.svg")) ?>" alt="Messenger Button" width="64px" height="64px" />
+</a>

@@ -1,0 +1,169 @@
+"Search entire store here...","Tìm kiếm sản phẩm (theo tên sản phẩm hoặc theo tên địa danh)"
+"Create an Account","Đăng ký"
+"or","|"
+"Sign In","Đăng nhập"
+"My Account","Thông tin tài khoản"
+"Sign Out","Đăng xuất"
+"My Wish List","Sản phẩm yêu thích"
+"Add to Wish List","Yêu thích"
+"Qty","Số lượng"
+"Account Information","Thông tin tài khoản"
+"Edit Account Information","Chỉnh sửa thông tin tài khoản"
+"Change Email","Thay đổi Email"
+"Change Password","Thay đổi Mật khẩu"
+"Allow remote shopping assistance","Cho phép hỗ trợ mua sắm từ xa"
+"Save","Lưu"
+"First Name","Họ"
+"Last Name","Tên"
+"All Reviews", "Tất cả"
+"Has image", "Hình ảnh"
+"Do not have an account","Bạn chưa có tài khoản?"
+"Create Account","Đăng kí ngay"
+"Forgot Your Password?","Quên mật khẩu?"
+"User Name","Vui lòng nhập email hoặc số điện thoại"
+"Password","Mật khẩu"
+"Close popup","Để sau"
+"Login with customer","Đăng nhập để tiếp tục nhé."
+"Proceed to Checkout","Tiến hành thanh toán"
+"Add to Cart","Thêm vào giỏ hàng"
+"Select province","Tỉnh/Thành phố"
+"Select district","Quận/Huyện"
+"Select ward","Phường/Xã"
+"Please insert address","Nhập địa chỉ cụ thể"
+"Regular Price","Giá gốc"
+"Email Address or Mobile Number", "Email / Số điện thoại"
+"If you have an account, sign in with your email address or phone number.", "Nếu bạn có tài khoản, hãy đăng nhập bằng địa chỉ email hoặc số điện thoại của bạn."
+"Creating an account has many benefits: check out faster, keep more than one address, track orders and more.","Tạo tài khoản có nhiều lợi ích: thanh toán nhanh hơn, giữ nhiều địa chỉ, theo dõi đơn đặt hàng và hơn thế nữa."
+"Registered Customers","Khách hàng đã có tài khoản"
+"My Orders","Đơn mua"
+"Contact Information","Thông tin cá nhân"
+"Edit","Chỉnh sửa"
+"Delete","Xóa"
+"Address Book","Danh sách địa chỉ"
+"Address","Địa chỉ"
+"Add New Address","Thêm địa chỉ mới"
+"Country","Quốc gia"
+"%1 items","%1 sản phẩm"
+"1 item","1 sản phẩm"
+"You have no items in your wish list.","Bạn chưa có sản phẩm yêu thích"
+"My Product Reviews","Đánh giá"
+"Manage Addresses","Quản lý địa chỉ"
+"Default Billing Address","Địa chỉ thanh toán mặc định"
+"Default Shipping Address","Địa chỉ giao hàng mặc định"
+"You have not set a default billing address.","Bạn chưa có địa chỉ thanh toán mặc định"
+"You have not set a default shipping address.","Bạn chưa có địa chỉ giao hàng mặc định"
+"Home","Trang chủ"
+"In stock","Còn hàng"
+"Top customer reviews","Đánh giá hàng đầu",
+"No reviews","Chưa có đánh giá",
+"Write a review","Đánh giá sản phẩm"
+"Edit Address","Cập nhật địa chỉ"
+"Change Billing Address","Thay đổi địa chỉ thanh toán"
+"Change Shipping Address","Thay đổi địa chỉ giao hàng"
+"Default Addresses","Địa chỉ mặc định"
+"Additional Address Entries","Danh sách địa chỉ"
+"You saved the address.","Lưu địa chỉ thành công"
+"You have no other address entries in your address book.","Chưa có địa chỉ khác"
+"Mobile Number","Số điện thoại"
+"Current Password","Mật khẩu hiện tại"
+"New Password","Mật khẩu mới"
+"Confirm New Password","Xác nhận lại mật khẩu"
+"Password Strength:","Độ mạnh mật khẩu"
+"Change Email and Phone Number","Thay đổi email và số điện thoại"
+"Change Email and Password","Thay đổi email/SĐT và mật khẩu"
+"You have placed no orders.","Bạn chưa có đơn hàng nào"
+"Stored Payment Methods","Phương thức thanh toán",
+"You have no stored payment methods.","Bạn chưa có phương thức thanh toán nào"
+"Save Address","Lưu địa chỉ"
+"It's a default billing address.","Đây là địa chỉ thanh toán mặc định"
+"It's a default shipping address.","Đây là địa chỉ giao hàng mặc định"
+"Street Address","Địa chỉ"
+"Use as my default billing address","Đặt làm địa chỉ thanh toán mặc định"
+"Use as my default shipping address","Đặt làm địa chỉ giao hàng mặc định"
+"%1 Item","%1 Mục"
+"%1 Items","%1 Mục"
+"%1 Item(s)","%1 Mục"
+"Show","Xem"
+"per page","Một trang"
+"Go detail","Xem chi tiết"
+"Comment","Bình luận"
+"%1 has been added to your Wish List.","%1 đã được thêm vào danh sách yêu thích."
+"Click <a href=""%1"">here</a> to continue shopping.","<a href=""%1"">Tiếp tục mua sắm</a>"
+"You have submitted no reviews","Bạn chưa đánh giá sản phẩm nào"
+My Order History,Đơn hàng
+My Products List,Sản phẩm
+Seller Profile,Thông tin gian hàng
+Marketplace Dashboard,Thống kê
+Edit Profile Information,Chỉnh sửa thông tin gian hàng
+Save Profile,Lưu thông tin
+Contact Number,Số điện thoại
+Tax/VAT Number,Mã số thuế
+Enter Contact Number with country code ex: (123) 456-7890,Nhập số điện thoại gồm mã vùng: (84) 000-000-000
+Save Payment,Lưu thông tin thanh toán
+Shop Title,Tên Gian Hàng
+Company Banner,Banner Gian hàng
+Company Logo,Logo Gian hàng
+Company Locality,Địa chỉ Kho
+Company Description,Mô tả gian hàng
+Return Policy,Chính sách hoàn trả
+Marketplace Edit Seller Profile,Chỉnh sửa thông tin gian hàng
+"Please Complete","Hoàn thành"
+"Your Profile","Hồ sơ gian hàng"
+Add New Product,Thêm sản phẩm mới
+Product Type,Chọn loại sản phẩm
+Product Category,Danh mục sản phẩm
+Short Description,Mô tả ngắn gọn
+Search,Tìm kiếm
+My Transaction List,Giao dịch
+Earnings,Thu nhập
+Create Attribute,Tạo thuộc tính
+Select Country, Quốc gia
+Products,Sản phẩm
+Reviews,Đánh giá
+Policies,Chính sách
+Contact,Liên hệ
+About Us,Thông tin
+Shopping Cart,Giỏ hàng
+Contact Seller,Liên hệ
+Ok,Đồng ý
+Skip,Bỏ qua
+Save Address,Lưu địa chỉ
+Customer Login,Đăng Nhập
+Please type the letters and numbers below,Vui lòng nhập các chữ cái và số dưới đây
+Show Password,Hiển thị password
+Shopping Options,Bộ lọc
+Seller,Cửa Hàng
+Marketplace Product List,Danh sách sản phẩm
+"Search results for: '%1'","Kết quả tìm cho : %1"
+"Your search returned no results.","Không tìm thấy kết quả nào."
+"We can't find products matching the selection.","Không có kết quả phù hợp với bộ lọc."
+"Be the first to review this product","Bắt đầu đánh giá",module,Magento_Review
+Save address,Lưu địa chỉ
+"The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.","Thông tin đăng nhập không chính xác hoặc tài khoản đã bị vô hiệu hóa. Vui lòng đợi và thử lại sau."
+"Unable to send mail. Please try again later.","Không thể gửi email. Vui lòng thử lại sau."
+"Not have review yet","Chưa có đánh giá"
+"Pending","Chờ xác nhận"
+Reorder,Mua Lại
+View Order,Xem chi tiết
+Complete Order,Hoàn Tất Đơn Hàng
+Start Shipping,Gọi Vận Chuyển
+Sold By,"Cửa Hàng:"
+You must login or register to add items to your wishlist., Đăng nhập để thêm sản phẩm yêu thích.
+"Recently Ordered","Mua Gần Đây"
+Current Balance,Tổng điểm Hiện Tại
+"Earn %1 %2","+ %2 %1"
+"Items Ordered","Sản Phẩm Đã Mua",module,Magento_Sales
+"Order Shipments","Vận Chuyển",module,Magento_Sales
+"<span class=""label"">Order Date:</span> %1","<span class=""label""> Đặt Hàng Ngày:</span> %1",module,Magento_Sales
+"%1 has been removed from your Wish List.","%1 đã bị xóa khỏi danh sách yêu thích",module,Magento_Wishlist"
+"Sway Allow Shipping Methods","Phương Thức Vận Chuyển Khả dụng cho Sway"
+"Sway Location","Địa Phương Bán Hàng Khả Dụng cho Sway"
+"Sway Dove Express Pickup Store","Điểm lấy hàng"
+"Delete Account","Xóa tài khoản"
+"Input Password to Confirm Delete User","Nhập mật khẩu để xác nhận xóa tài khoản"
+"Confirm Password","Xác nhận mật khẩu"
+"Your orders number are:", "Xem đơn hàng mới đặt:"
+Verified Buyer,Người mua
+"There is no avaiable shipping method.","Không có phương thức vận chuyển thích hợp."
+View Coupon List,Danh sách mã giảm giá
+No Coupon codes available!,Chưa có mã giảm giá khả dụng

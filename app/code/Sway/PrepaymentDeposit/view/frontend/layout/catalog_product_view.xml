@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <referenceBlock name="product.info.addtocart">
+        <block class="Magento\Catalog\Block\Product\View" name="prepayment_deposit"
+               template="Sway_PrepaymentDeposit::product/view/prepayment-deposit.phtml" >
+            <arguments>
+                <argument name="view_model" xsi:type="object">Sway\PrepaymentDeposit\ViewModel\Product\PrepaymentDeposit</argument>
+            </arguments>
+        </block>
+    </referenceBlock>
+    <referenceBlock name="product.info.addtocart.additional">
+        <block class="Magento\Catalog\Block\Product\View" name="prepayment_deposit_addtocart_additional"
+               template="Sway_PrepaymentDeposit::product/view/prepayment-deposit.phtml" >
+            <arguments>
+                <argument name="view_model" xsi:type="object">Sway\PrepaymentDeposit\ViewModel\Product\PrepaymentDeposit</argument>
+            </arguments>
+        </block>
+    </referenceBlock>
+</page>

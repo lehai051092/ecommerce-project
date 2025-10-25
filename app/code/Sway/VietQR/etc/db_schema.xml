@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sales_order">
+        <column name="qr_code" nullable="true" xsi:type="varchar" comment="Qr code"/>
+    </table>
+    <table name="transition_payment_qr">
+        <column name="transition_id" xsi:type="int" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Transition Id increment"/>
+        <column name="id" xsi:type="int" padding="10" unsigned="true" nullable="true"
+                comment="Transition Id from sepay "/>
+        <column name="gateway" nullable="true" xsi:type="varchar" comment="Gateway - Bank name "/>
+        <column name="transactionDate" nullable="true" xsi:type="timestamp" comment="Transition date"/>
+        <column name="accountNumber" nullable="true" xsi:type="varchar" comment="account Number "/>
+        <column name="transferAmount" nullable="true" xsi:type="varchar" comment="Transition amount"/>
+        <column name="code" nullable="true" xsi:type="varchar" comment="code"/>
+        <column name="content" nullable="true" xsi:type="varchar" comment="Transition content"/>
+        <column name="referenceCode" nullable="true" xsi:type="varchar" comment="reference code"/>
+        <column name="description" nullable="true" xsi:type="varchar" comment="description"/>
+        <column name="order_ids" nullable="true" xsi:type="varchar" comment="Order ids"/>
+        <column xsi:type="varchar" name="status" default="error"
+                comment="Status"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="transition_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="TRANSITION_ID_BANK">
+            <column name="id"/>
+        </constraint>
+    </table>
+    <table name="vietqr_transition_details">
+        <column xsi:type="int" name="transition_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Transition increment ID"/>
+        <column name="vietqr_transition" nullable="true" xsi:type="int" comment="Transition vietQR"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" identity="false"
+                comment="Order ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="transition_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="VIETQR_TRANSITION_ORDER_ID_SALES_ORDER_ENTITY_ID"
+                    table="vietqr_transition_details"
+                    column="order_id" referenceTable="sales_order" referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+    </table>
+</schema>

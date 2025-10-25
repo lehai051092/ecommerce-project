@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add
+            id="Sway_Suggestion::sway_suggestion"
+            title="Đề xuất sản phẩm từ khách hàng"
+            module="Sway_Suggestion"
+            sortOrder="20"
+            parent="Sway_Theme::menu"
+            action="suggestion/suggestion/index"
+            resource="Sway_Suggestion::sway_suggestion"
+        />
+    </menu>
+</config>

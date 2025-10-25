@@ -1,0 +1,347 @@
+<?xml version="1.0" ?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">sway_dove_express_shipping_bill_form.bill_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">General Information</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back" class="Sway\DoveExpressShipping\Block\Adminhtml\Bill\Edit\BackButton"/>
+            <button name="save" class="Sway\DoveExpressShipping\Block\Adminhtml\Bill\Edit\RequestApiButton"/>
+        </buttons>
+        <namespace>sway_dove_express_shipping_bill_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>sway_dove_express_shipping_bill_form.bill_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="bill_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="*/*/save"/>
+        </settings>
+        <dataProvider name="bill_form_data_source" class="Sway\DoveExpressShipping\Model\History\DataProvider">
+            <settings>
+                <requestFieldName>history_id</requestFieldName>
+                <primaryFieldName>history_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="general">
+        <settings>
+            <label>API Sửa đơn hàng</label>
+        </settings>
+        <field name="c_bill" formElement="input" sortOrder="1">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Mã BILL</label>
+                <dataScope>c_bill</dataScope>
+                <visible>false</visible>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_TENKH" formElement="input" sortOrder="5">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Tên người gửi</label>
+                <dataScope>C_TENKH</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_TELGUI" formElement="input" sortOrder="9">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Số điện thoại gửi</label>
+                <dataScope>C_TELGUI</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_DIACHIGUI" formElement="input" sortOrder="13">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Địa chỉ gửi</label>
+                <dataScope>C_DIACHIGUI</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="FK_QUANHUYENGUI_PROVINCES" component="Sway_DoveExpressShipping/js/form/element/store-pickup-sender" formElement="select" sortOrder="15">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Sway\DoveExpressShipping\Model\StorePickup\Options\ProvincesOptions</item>
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Tỉnh/Thành phố gửi</label>
+                <dataScope>FK_QUANHUYENGUI_PROVINCES</dataScope>
+            </settings>
+        </field>
+        <field name="FK_QUANHUYENGUI_HIDE" formElement="input" sortOrder="16">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Quận huyện gửi ẩn</label>
+                <dataScope>FK_QUANHUYENGUI_HIDE</dataScope>
+                <visible>false</visible>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="FK_QUANHUYENGUI" formElement="select" sortOrder="17">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Quận huyện gửi</label>
+                <dataScope>FK_QUANHUYENGUI</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_NGUOINHAN" formElement="input" sortOrder="21">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Tên người nhận</label>
+                <dataScope>C_NGUOINHAN</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_TELNHAN" formElement="input" sortOrder="25">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Số điện thoại người nhận</label>
+                <dataScope>C_TELNHAN</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_DIACHINHAN" formElement="input" sortOrder="29">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Địa chỉ nhận</label>
+                <dataScope>C_DIACHINHAN</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="FK_QUANHUYEN_PROVINCES" component="Sway_DoveExpressShipping/js/form/element/store-pickup-receiver" formElement="select" sortOrder="31">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Sway\DoveExpressShipping\Model\StorePickup\Options\ProvincesOptions</item>
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Tỉnh/Thành phố nhận</label>
+                <dataScope>FK_QUANHUYEN_PROVINCES</dataScope>
+            </settings>
+        </field>
+        <field name="FK_QUANHUYEN_HIDE" formElement="input" sortOrder="32">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Quận huyện nhận ẩn</label>
+                <dataScope>FK_QUANHUYEN_HIDE</dataScope>
+                <visible>false</visible>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="FK_QUANHUYEN" formElement="select" sortOrder="33">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Quận huyện nhận</label>
+                <dataScope>FK_QUANHUYEN</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_KHOILUONG" formElement="input" sortOrder="41">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Khối lượng hàng hóa, tính theo Gram</label>
+                <dataScope>C_KHOILUONG</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_GHICHUBATBUOC" formElement="select" sortOrder="45">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Ghi chú bắt buộc</label>
+                <dataScope>C_GHICHUBATBUOC</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Sway\DoveExpressShipping\Model\Config\Source\BillNote"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="C_NOIDUNG" formElement="input" sortOrder="49">
+            <argument name="data" xsi:type="array">
+
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Nội dung hàng hóa</label>
+                <dataScope>C_NOIDUNG</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_TIENTHUHO" formElement="input" sortOrder="53">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Tiền thu hộ COD</label>
+                <dataScope>C_TIENTHUHO</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_GIATRIHANGHOA" formElement="input" sortOrder="57">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Tiền khai giá</label>
+                <dataScope>C_GIATRIHANGHOA</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">false</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="C_HINHTHUCTT" formElement="select" sortOrder="61">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">bill</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Hình thức thanh toán</label>
+                <dataScope>C_HINHTHUCTT</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Sway\DoveExpressShipping\Model\Config\Source\BillPayment"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+</form>

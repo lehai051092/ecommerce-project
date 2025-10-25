@@ -1,0 +1,35 @@
+<?php
+
+
+/** @var Wishlist $block */
+/** @var AjaxWishlistStatus $viewModel */
+/** @var Escaper $escaper */
+
+use Magento\Framework\Escaper;
+use Magento\Wishlist\Block\Catalog\Product\View\AddTo\Wishlist;
+use Sway\AjaxWishlist\ViewModel\AjaxWishlistStatus;
+
+?>
+<?php if ($block->isWishListAllowed()): ?>
+    <?php $viewModel = $block->getData('moduleStatusViewModel'); ?>
+    <?php if ($viewModel->moduleStatus()): ?>
+        <!-- ko scope: 'ajaxwishlist' -->
+        <a
+            class="action towishlist"
+            data-bind="css:{wishlisticon : wishlistitem().all_wishlist_items ?
+       typeof wishlistitem().all_wishlist_items[<?= /* @noEscape */
+            $block->getProduct()->getId() ?>] !='undefined':false}"
+            data-product-id='<?= /* @noEscape */
+            $block->getProduct()->getId() ?>'
+            data-action="wishlist-actions"><span><?= $escaper->escapeHtml(__('Add to Wish List')) ?></span></a>
+        <!-- /ko -->
+    <?php else: ?>
+        <a href="#"
+           class="action towishlist"
+           data-post='<?= /* @noEscape */
+            $block->getWishlistParams() ?>'
+           data-action="add-to-wishlist"><span><?= $escaper->escapeHtml(__('Add to Wish List')) ?></span></a>
+    <?php endif; ?>
+<?php endif; ?>
+
+

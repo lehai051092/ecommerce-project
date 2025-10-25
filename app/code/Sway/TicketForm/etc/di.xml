@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Sway\TicketForm\Model\ResourceModel\TicketForm\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">Sway_ticket_forms</argument>
+            <argument name="resourceModel" xsi:type="string">Sway\TicketForm\Model\ResourceModel\TicketForm</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="Sway\TicketForm\Model\ResourceModel\Topic\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">Sway_topics</argument>
+            <argument name="resourceModel" xsi:type="string">Sway\TicketForm\Model\ResourceModel\Topic</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="ticketform_grid_data_source" xsi:type="string">Sway\TicketForm\Model\ResourceModel\TicketForm\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="topic_grid_data_source" xsi:type="string">Sway\TicketForm\Model\ResourceModel\Topic\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <preference for="Sway\TicketForm\Api\TicketManagementInterface" type="Sway\TicketForm\Model\TicketManagement"/>
+</config>

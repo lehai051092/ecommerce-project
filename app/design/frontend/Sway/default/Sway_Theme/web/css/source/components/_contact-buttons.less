@@ -1,0 +1,65 @@
+& when (@media-common = true) {
+    .contact-buttons {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        transform: translateY(-80%);
+        display: flex;
+        flex-direction: column;
+        z-index: 999999;
+    }
+
+    .call-button,
+    .messenger-button {
+        position: relative;
+        background-image: url("../images/ellipse.svg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        width: 64px;
+        height: 64px;
+
+        img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    // .call-button {
+    //     margin-bottom: 20px;
+    // }
+
+    .call-button:hover,
+    .messenger-button:hover {
+        padding: 4px;
+    }
+
+    .contact-btn {
+        &:not(:last-child) {
+            margin-bottom: 20px;
+        }
+    }
+}
+
+// Mobile
+@media (max-width: @screen__s) {
+    .contact-buttons {
+        bottom: 0;
+
+        .call-button, .messenger-button {
+            width: 40px;
+            height: 40px;
+
+            img {
+                width: 50%;
+            }
+        }
+
+        .zalo-button {
+            width: 40px;
+            height: 40px;
+        }
+    }
+}

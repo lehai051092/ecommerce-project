@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="search_query" resource="default" engine="innodb" comment="Search query table">
+        <column xsi:type="int" name="customer_id" nullable="true" default="0" comment="Customer ID" />
+        <constraint xsi:type="unique" referenceId="SEARCH_QUERY_QUERY_TEXT_STORE_ID">
+            <column name="customer_id"/>
+        </constraint>
+    </table>
+</schema>

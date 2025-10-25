@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sway_split_order_child_quote_save_before">
+        <observer name="Sway_PrepaymentDeposit::child_quote_save_before" instance="Sway\PrepaymentDeposit\Observer\ChildQuoteSaveBefore"/>
+    </event>
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="Sway_PrepaymentDeposit::quote_submit_before" instance="Sway\PrepaymentDeposit\Observer\QuoteSubmitBefore"/>
+    </event>
+
+</config>

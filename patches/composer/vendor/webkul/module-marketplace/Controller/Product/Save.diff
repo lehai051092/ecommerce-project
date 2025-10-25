@@ -1,0 +1,25 @@
+diff --git a/vendor/webkul/module-marketplace/Controller/Product/Save.php b/vendor/webkul/module-marketplace/Controller/Product/Save.php
+index ca22006e..d873f3e5 100644
+--- a/vendor/webkul/module-marketplace/Controller/Product/Save.php
++++ b/vendor/webkul/module-marketplace/Controller/Product/Save.php
+@@ -50,7 +50,7 @@ class Save extends \Magento\Customer\Controller\AbstractAccount
+      * @var HelperData
+      */
+     protected $helper;
+-    
++
+     /**
+      * @var \Magento\Catalog\Model\ProductFactory
+      */
+@@ -136,6 +136,11 @@ class Save extends \Magento\Customer\Controller\AbstractAccount
+                         $sku = $skuPrefix.$wholedata['product']['name'];
+                         $wholedata['product']['sku'] = $this->checkSkuExist($sku);
+                     }
++                    if ($skuType == 'dynamic' && $productId) {
++                        if (strpos($skuPrefix, $wholedata['product']['sku']) !== 0) {
++                            $wholedata['product']['sku'] = $skuPrefix . $wholedata['product']['sku'];
++                        }
++                    }
+                     list($errors, $wholedata) = $this->validatePost($wholedata);
+ 
+                     if (empty($errors)) {

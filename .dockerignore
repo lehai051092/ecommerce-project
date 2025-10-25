@@ -1,0 +1,13 @@
+# git
+.git
+README.md
+
+# lib
+.composer
+node_modules
+
+# data
+# .env
+dbdata
+mindata
+docker-compose*

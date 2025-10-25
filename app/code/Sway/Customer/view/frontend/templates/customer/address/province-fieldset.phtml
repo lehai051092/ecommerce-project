@@ -1,0 +1,18 @@
+<?php
+/**
+ * @var \Sway\Customer\Block\Account\Address\ProvinceInformation $block
+ */
+?>
+<fieldset id="province-information" class="fieldset province-information" data-bind="scope:'province-information'">
+    <!-- ko template: getTemplate() --><!-- /ko -->
+    <script type="text/x-magento-init">
+        {
+            "#province-information": {
+                "Magento_Ui/js/core/app": <?= /* @noEscape */ $block->getJsLayout() ?>
+            }
+        }
+    </script>
+</fieldset>
+
+<?= $block->getChildHtml('customer.province.data') ?>
+

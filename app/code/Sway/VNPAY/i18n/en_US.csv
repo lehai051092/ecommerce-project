@@ -1,0 +1,27 @@
+"Refund amount exceeds the original amount.","Tổng số tiền hoản trả lớn hơn số tiền gốc"
+"Data sent in an incorrect format.","Dữ liệu gửi sang không đúng định dạng"
+"Full refund is not allowed after a partial refund.","Không cho phép hoàn trả toàn phần sau khi hoàn trả một phần"
+"Only partial refunds are allowed.","Chỉ cho phép hoàn trả một phần"
+"No refund request transaction found.","Không tìm thấy giao dịch yêu cầu hoàn trả"
+"Invalid refund amount. The refund amount must be less than or equal to the payment amount.","Số tiền hoàn trả không hợp lệ. Số tiền hoàn trả phải nhỏ hơn hoặc bằng số tiền thanh toán."
+"Duplicate request within the API's time limit (Limited to 5 minutes).","Yêu cầu bị trùng lặp trong thời gian giới hạn của API (Giới hạn trong 5 phút)"
+"This transaction was unsuccessful on the VNPAY side. VNPAY has rejected the request.","Giao dịch này không thành công bên VNPAY. VNPAY từ chối xử lý yêu cầu."
+"Invalid signature.","Chữ ký không hợp lệ"
+"Timeout Exception.","Timeout Exception"
+"Unknown error.","Unknown error."
+"Successful transaction.",Successful transaction.
+"Transaction already exists.",Transaction already exists.
+"Invalid merchant (please check vnp_TmnCode).",Invalid merchant (please check vnp_TmnCode).
+"Data sent in an incorrect format.",Data sent in an incorrect format.
+"Transaction initiation unsuccessful due to the website being temporarily locked.",Transaction initiation unsuccessful due to the website being temporarily locked.
+"Transaction unsuccessful due to: Customer entered an incorrect password too many times. Please retry the transaction.",Transaction unsuccessful due to: Customer entered an incorrect password too many times. Please retry the transaction.
+"Transaction unsuccessful due to: Customer entered an incorrect transaction authentication password (OTP). Please retry the transaction.",Transaction unsuccessful due to: Customer entered an incorrect transaction authentication password (OTP). Please retry the transaction.
+"Transaction suspected to be fraudulent.",Transaction suspected to be fraudulent.
+"Transaction unsuccessful due to: Customer's card/account not registered for Internet Banking services at the bank.",Transaction unsuccessful due to: Customer's card/account not registered for Internet Banking services at the bank.
+"Transaction unsuccessful due to: Customer failed to verify card/account information correctly more than 3 times.",Transaction unsuccessful due to: Customer failed to verify card/account information correctly more than 3 times.
+"Transaction unsuccessful due to: Payment waiting period has expired. Please initiate the transaction again.",Transaction unsuccessful due to: Payment waiting period has expired. Please initiate the transaction again.
+"Transaction unsuccessful due to: Customer's card/account is locked.",Transaction unsuccessful due to: Customer's card/account is locked.
+"Transaction unsuccessful due to: Insufficient balance in the customer's account to complete the transaction.",Transaction unsuccessful due to: Insufficient balance in the customer's account to complete the transaction.
+"Transaction unsuccessful due to: Customer's account has exceeded the daily transaction limit.",Transaction unsuccessful due to: Customer's account has exceeded the daily transaction limit.
+"Transaction unsuccessful due to: The bank's system is undergoing maintenance. Please refrain from using this bank's card/account temporarily.",Transaction unsuccessful due to: The bank's system is undergoing maintenance. Please refrain from using this bank's card/account temporarily.
+"Repayment","Repayment"

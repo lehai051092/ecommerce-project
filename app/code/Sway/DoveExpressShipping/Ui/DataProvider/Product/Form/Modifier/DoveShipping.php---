@@ -1,0 +1,206 @@
+<?php
+
+namespace Sway\DoveExpressShipping\Ui\DataProvider\Product\Form\Modifier;
+
+use Magento\Framework\Serialize\Serializer\Json;
+use Magento\Catalog\Ui\DataProvider\Product\Form\Modifier\AbstractModifier;
+use Magento\Catalog\Model\Locator\LocatorInterface;
+use Magento\Ui\Component\Form\Fieldset;
+use Magento\Ui\Component\Form\Field;
+use Magento\Ui\Component\Form\Element\DataType\Text;
+use Magento\Ui\Component\Form\Element\Select;
+use Sway\DoveExpressShipping\Model\ResourceModel\PickupLocation\CollectionFactory as DovePickupLocation;
+use Magento\Framework\Stdlib\ArrayManager;
+
+class DoveShipping extends AbstractModifier
+{
+    const SWAY_DOVE_EXPRESS_PICKUP_STORE = 'sway_dove_express_pickup_store';
+    const REGIONS_CODE = 'region_id';
+
+    const PROVINCES_CODE = 'provinces_id';
+
+    const DISTRICTS_CODE = 'districts_id';
+
+    /**
+     * @var Json
+     */
+    public $jsonHelper;
+
+    /**
+     * @var LocatorInterface
+     */
+    public $locator;
+    /**
+     * @var DovePickupLocation
+     */
+    public $pickupLocationFactory;
+    /**
+     * @var ArrayManager
+     */
+    public $arrayManager;
+
+    /**
+     * @param Json $jsonHelper
+     * @param LocatorInterface $locator
+     * @param DovePickupLocation $pickupLocationFactory
+     * @param ArrayManager $arrayManager
+     */
+    public function __construct(
+        Json $jsonHelper,
+        LocatorInterface $locator,
+        DovePickupLocation $pickupLocationFactory,
+        ArrayManager $arrayManager,
+
+    ) {
+        $this->jsonHelper = $jsonHelper;
+        $this->locator = $locator;
+        $this->pickupLocationFactory = $pickupLocationFactory;
+        $this->arrayManager = $arrayManager;
+    }
+
+    public function modifyData(array $data)
+    {
+        return $data;
+    }
+
+    /**
+     * @param array $meta
+     * @return array
+     */
+    public function modifyMeta(array $meta)
+    {
+        $fieldCode = 'sway_dove_express_pickup_store';
+        $doveDataConvert = $this->getDoveExpressStorePickupDataById();
+        $allDovePickupData = $this->getAllDataDovePickupLocation();
+//        echo "<pre>";
+//        var_dump(array_values($allDovePickupData['regions']));
+//        die;
+        $elementPath = $this->arrayManager->findPath($fieldCode, $meta, null, 'children');
+        $containerPath = $this->arrayManager->findPath(static::CONTAINER_PREFIX . $fieldCode, $meta, null, 'children');
+        $fieldIsDisabled = $this->locator->getProduct()->isLockedAttribute($fieldCode);
+
+        if (!$elementPath) {
+            return $meta;
+        }
+        $value = [
+            'arguments' => [
+                'data' => [
+                    'config' => [
+                        'label' => __('Sway Dove Express Pickup Store'),
+                        'componentType' => Fieldset::NAME,
+                        'dataScope' => 'data.product.sway_dove_express_pickup_store',
+                        'sortOrder' => 270,
+                        'required' => true,
+//                                'disabled' => $this->locator->getProduct()->isLockedAttribute($fieldCode),
+                    ],
+                ],
+            ],
+            'children' => [
+                self::REGIONS_CODE => [
+                    'arguments' => [
+                        'data' => [
+                            'config' => [
+                                'label' => __('Regions'),
+                                'componentType' => Field::NAME,
+                                'formElement' => Select::NAME,
+                                'dataScope' => self::REGIONS_CODE,
+                                'dataType' => Text::NAME,
+                                'options' => array_values($allDovePickupData['regions']),
+                                'value' => $doveDataConvert["region_id"] ?? 0,
+//                                'component' => 'Magento_Ui/js/form/element/ui-select',
+//                                'elementTmpl' =>  'ui/form/element/select',
+                            ],
+                        ],
+                    ]
+                ],
+                self::PROVINCES_CODE => [
+                    'arguments' => [
+                        'data' => [
+                            'config' => [
+                                'label' => __('Provinces'),
+                                'formElement' => Select::NAME,
+                                'componentType' => Field::NAME,
+                                'dataType' => Text::NAME,
+                                'dataScope' => self::PROVINCES_CODE,
+                                'value' => $dovePickupStore['province_id'] ?? 0,
+//                                'component' => 'Magento_Ui/js/form/element/ui-select',
+//                                'elementTmpl' => 'ui/grid/filters/elements/ui-select',
+                                'options' => array_values($allDovePickupData['province']),
+                            ],
+                        ],
+                    ]
+                ],
+                self::DISTRICTS_CODE => [
+                    'arguments' => [
+                        'data' => [
+                            'config' => [
+                                'label' => __('District'),
+                                'formElement' => Select::NAME,
+                                'componentType' => Field::NAME,
+                                'value' => $dovePickupStore['district_id'] ?? 0,
+                                'dataType' => Text::NAME,
+//                                'component' => 'Magento_Ui/js/form/element/ui-select',
+//                                'elementTmpl' => 'ui/grid/filters/elements/ui-select',
+                                'options' => array_values($allDovePickupData['district']),
+                            ],
+                        ],
+                    ]
+                ]
+            ]
+        ];
+        return $this->arrayManager->merge($containerPath, $meta, $value);
+    }
+
+    /**
+     * @return array
+     */
+    public function getAllDataDovePickupLocation(){
+        $locations =  $this->pickupLocationFactory->create()
+            ->addFieldToSelect('*')
+            ->addFieldToFilter('type', ['in' => ['regions','province',"district"]])
+            ->load();
+        $allDovePickupData = [];
+        foreach ($locations as $location) {
+            if ($location->getCodeName() !="quoc_te") {
+                $allDovePickupData[$location->getType()][$location->getPickupLocationId()] = [
+                   'value'=> $location->getPickupLocationId(),
+                   'label'=> $location->getName()
+                ];
+            }
+
+        }
+        foreach ($allDovePickupData as $key => $dovePickupData) {
+            array_unshift($dovePickupData, [
+                'value' => '0',
+                'label' => 'None'
+
+            ]);
+            $result[$key] = $dovePickupData;
+        }
+        return $result;
+    }
+
+    public function getLocationById($pickupLocationId)
+    {
+        return $this->pickupLocationFactory->create()
+            ->addFieldToSelect('*')
+            ->addFieldToFilter('pickup_location_id', $pickupLocationId)
+            ->getFirstItem();
+    }
+    public function getDoveExpressStorePickupDataById()
+    {
+        $product = $this->locator->getProduct();
+        $location = $this->getLocationById($product->getData('sway_dove_express_pickup_store'));
+        if ($location && $location->getCodeName() != 'quoc_te') {
+            $regionCode = $location->getData('region_code');
+            $provinceCode = $location->getData('province_code');
+            return [
+                "region_id"=> $regionCode,
+                "province_id"=> $provinceCode,
+                "district_id"=> $product->getData('sway_dove_express_pickup_store'),
+            ];
+        }
+        return null;
+    }
+
+}

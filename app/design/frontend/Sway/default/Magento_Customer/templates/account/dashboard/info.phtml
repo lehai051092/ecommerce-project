@@ -1,0 +1,98 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Customer\Block\Account\Dashboard\Info $block */
+?>
+<div class="block block-dashboard-info">
+    <div class="block-title">
+        <strong><?= $block->escapeHtml(__('Account Information')) ?></strong>
+        <button class="action danger" id="delete-user"><?= __('Delete Account') ?></button>
+    </div>
+    <div class="block-content">
+        <div class="box box-information">
+            <strong class="box-title">
+                <span><?= $block->escapeHtml(__('Contact Information')) ?></span>
+            </strong>
+            <div class="box-content">
+                <p>
+                    <?= $block->escapeHtml($block->getName()) ?><br>
+                    <?= $block->escapeHtml($block->getCustomer()->getEmail()) ?><br>
+                </p>
+                <?= $block->getChildHtml('customer.account.dashboard.info.extra'); ?>
+            </div>
+            <div class="box-actions">
+                <a class="action edit" href="<?= $block->escapeUrl($block->getUrl('customer/account/edit')) ?>">
+                    <span><?= $block->escapeHtml(__('Edit')) ?></span>
+                </a>
+                <a href="<?= $block->escapeUrl($block->getChangePasswordUrl()) ?>" class="action change-password">
+                    <?= $block->escapeHtml(__('Change Password')) ?>
+                </a>
+            </div>
+        </div>
+        <?= $block->getChildHtml('additional_blocks'); ?>
+    </div>
+</div>
+
+<aside tabindex="0" data-type="popup" data-role="modal" class="modal-popup modal-slide _inner-scroll confirm-delete-user-popup">
+    <div tabindex="0" data-role="focusable-start"></div>
+    <div data-role="focusable-scope" class="modal-inner-wrap">
+        <header class="modal-header">
+            <h4 class="modal-title"><?= $escaper->escapeHtml(__('Input Password to Confirm Delete User')) ?></h4>
+            <button type="button" data-role="closeBtn" class="action-close">
+                <span><?= $escaper->escapeHtml(__('Close')) ?></span>
+            </button>
+        </header>
+
+        <form method="POST" action="<?= $block->escapeUrl($block->getUrl('customer/account/delete')) ?>">
+            <div class="modal-content">
+                <?= $block->getBlockHtml('formkey') ?>
+                <div class="password-wrapper">
+                    <input
+                        class="input-password"
+                        type="password"
+                        name="password"
+                        placeholder="<?= $escaper->escapeHtml(__('Confirm Password')) ?>"
+                    />
+                    <img
+                        class="icon-eye-password icon-show-password"
+                        src="<?= $block->getViewFileUrl('images/icons/show-password.svg') ?>"
+                        alt="<?=  __('show password') ?>"
+                    />
+                    <img
+                        class="icon-eye-password icon-hide-password"
+                        src="<?= $block->getViewFileUrl('images/icons/hide-password.svg') ?>"
+                        alt="<?=  __('hide password') ?>"
+                    />
+                </div>
+                <script type="text/x-magento-init">
+                    {
+                        ".password-wrapper": {
+                            "showHidePassword": {}
+                        }
+                    }
+                </script>
+            </div>
+
+            <div class="modal-footer">
+                <input type="submit" value="<?= $escaper->escapeHtml(__('Confirm')) ?>"
+                   class="action danger"/>
+            </div>
+        </form>
+    </div>
+    <div tabindex="0" data-role="focusable-end"></div>
+</aside>
+
+<script>
+require(['jquery', 'jquery/ui'], function($) {
+    $('#delete-user').on('click', function (e) {
+        $('.confirm-delete-user-popup').addClass('_show');
+    });
+
+    $('.action-close').on('click', function (e) {
+        $('.confirm-delete-user-popup').removeClass('_show');
+    });
+ });
+</script>

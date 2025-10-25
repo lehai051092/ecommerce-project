@@ -1,0 +1,77 @@
+<?xml version="1.0" ?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+	<argument name="data" xsi:type="array">
+		<item name="js_config" xsi:type="array">
+			<item name="provider" xsi:type="string">sway_adminactionlog_log_listing.sway_adminactionlog_log_listing_data_source</item>
+		</item>
+	</argument>
+	<settings>
+		<spinner>sway_adminactionlog_log_columns</spinner>
+		<deps>
+			<dep>sway_adminactionlog_log_listing.sway_adminactionlog_log_listing_data_source</dep>
+		</deps>
+	</settings>
+	<dataSource name="sway_adminactionlog_log_listing_data_source" component="Magento_Ui/js/grid/provider">
+		<settings>
+			<storageConfig>
+				<param name="indexField" xsi:type="string">log_id</param>
+			</storageConfig>
+			<updateUrl path="mui/index/render"/>
+		</settings>
+		<aclResource>Sway_AdminActionLog::Log</aclResource>
+		<dataProvider name="sway_adminactionlog_log_listing_data_source" class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
+			<settings>
+				<requestFieldName>id</requestFieldName>
+				<primaryFieldName>log_id</primaryFieldName>
+			</settings>
+		</dataProvider>
+	</dataSource>
+	<listingToolbar name="listing_top">
+		<settings>
+			<sticky>true</sticky>
+		</settings>
+		<bookmark name="bookmarks"/>
+		<columnsControls name="columns_controls"/>
+		<filters name="listing_filters"/>
+		<paging name="listing_paging"/>
+	</listingToolbar>
+	<columns name="sway_adminactionlog_log_columns">
+		<column name="log_id">
+			<settings>
+				<filter>text</filter>
+				<sorting>asc</sorting>
+				<label translate="true">ID</label>
+			</settings>
+		</column>
+		<column name="name">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">name</label>
+			</settings>
+		</column>
+		<column name="action">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">action</label>
+			</settings>
+		</column>
+		<column name="detail">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">detail</label>
+			</settings>
+		</column>
+		<column name="created_at">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">created_at</label>
+			</settings>
+		</column>
+		<column name="updated_at">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">updated_at</label>
+			</settings>
+		</column>
+	</columns>
+</listing>

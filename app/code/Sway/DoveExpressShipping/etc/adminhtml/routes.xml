@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="admin">
+        <route frontName="sway_dove_express_shipping" id="sway_dove_express_shipping">
+            <module before="Magento_Backend" name="Sway_DoveExpressShipping"/>
+        </route>
+    </router>
+</config>

@@ -1,0 +1,984 @@
+diff --git a/ViewModel/ChartViewModel.php b/ViewModel/ChartViewModel.php
+new file mode 100644
+index 0000000..263b51d
+--- /dev/null
++++ b/ViewModel/ChartViewModel.php
+@@ -0,0 +1,978 @@
++<?php
++/**
++ * Webkul Software.
++ *
++ * @category  Webkul
++ * @package   Webkul_Marketplace
++ * @author    Webkul
++ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
++ * @license   https://store.webkul.com/license.html
++ */
++namespace Webkul\Marketplace\ViewModel;
++
++use Webkul\Marketplace\Model\SaleslistFactory;
++use Magento\Sales\Model\OrderFactory;
++use Magento\Framework\Locale\ListsInterface;
++use Magento\Directory\Model\RegionFactory;
++use Webkul\Marketplace\Model\ResourceModel\Feedback\CollectionFactory;
++
++class ChartViewModel implements \Magento\Framework\View\Element\Block\ArgumentInterface
++{
++    /**
++     * @var \Webkul\Marketplace\Helper\Data
++     */
++    private $helperData;
++
++    /**
++     * @var SaleslistFactory
++     */
++    protected $saleslistFactory;
++
++    /**
++     * @var Session
++     */
++    protected $_customerSession;
++
++    /**
++     * @var OrderFactory
++     */
++    protected $orderFactory;
++
++    /**
++     * @var ListsInterface
++     */
++    protected $listsInterface;
++
++    /**
++     * @var RegionFactory
++     */
++    protected $regionModel;
++
++    /**
++     * @var CollectionFactory
++     */
++    protected $collectionFactory;
++    /**
++     * @var \Webkul\Marketplace\Block\Account\Dashboard
++     */
++    protected $dashboard;
++    /**
++     * @var \Magento\Framework\Stdlib\DateTime\TimezoneInterface
++     */
++    protected $timezone;
++
++    /**
++     * @param \Webkul\Marketplace\Helper\Data $helperData
++     * @param \Webkul\Marketplace\Block\Account\Dashboard $dashboard
++     * @param SaleslistFactory $saleslistFactory
++     * @param \Magento\Customer\Model\Session $customerSession
++     * @param OrderFactory $orderFactory
++     * @param ListsInterface $listsInterface
++     * @param RegionFactory $regionModel
++     * @param CollectionFactory $collectionFactory
++     * @param \Magento\Framework\Stdlib\DateTime\TimezoneInterface $timezone
++     */
++    public function __construct(
++        \Webkul\Marketplace\Helper\Data $helperData,
++        \Webkul\Marketplace\Block\Account\Dashboard $dashboard,
++        SaleslistFactory $saleslistFactory,
++        \Magento\Customer\Model\Session $customerSession,
++        OrderFactory $orderFactory,
++        ListsInterface $listsInterface,
++        RegionFactory $regionModel,
++        CollectionFactory $collectionFactory,
++        \Magento\Framework\Stdlib\DateTime\TimezoneInterface $timezone
++    ) {
++        $this->helperData = $helperData;
++        $this->dashboard = $dashboard;
++        $this->saleslistFactory = $saleslistFactory;
++        $this->_customerSession = $customerSession;
++        $this->orderFactory = $orderFactory;
++        $this->listsInterface = $listsInterface;
++        $this->regionModel = $regionModel;
++        $this->collectionFactory = $collectionFactory;
++        $this->timezone = $timezone;
++    }
++
++    /**
++     * Get Helper Data
++     *
++     * @return \Webkul\Marketplace\Helper\Data
++     */
++    public function getHelper()
++    {
++        return $this->helperData;
++    }
++
++    /**
++     * Get seller statistics graph image url.
++     *
++     * @return array
++     */
++    public function getSellerStatisticsByCategory()
++    {
++        $getTopSaleCategories = $this->dashboard->getTopSaleCategories();
++        $category = [];
++        $category[] = [__('Category'), __('Percentage')];
++        foreach ($getTopSaleCategories['category_arr'] as $key => $row) {
++            $category[] = [
++                $getTopSaleCategories['category_arr'][$key], $getTopSaleCategories['percentage_arr'][$key]
++            ];
++        }
++        return $category;
++    }
++
++    /**
++     * Get sale
++     *
++     * @param string $dateType
++     * @return array
++     */
++    public function getSale($dateType = 'year')
++    {
++        $sellerId = $this->_customerSession->getCustomerId();
++        $data = [];
++        if ($dateType == 'year') {
++            $data = $this->getYearlySale($sellerId);
++        } elseif ($dateType == 'month') {
++            $data = $this->getMonthlySale($sellerId);
++        } elseif ($dateType == 'week') {
++            $data = $this->getWeeklySale($sellerId);
++        } elseif ($dateType == 'day') {
++            $data = $this->getDailySale($sellerId);
++        }
++
++        return $data;
++    }
++
++    /**
++     * Get yearly sale
++     *
++     * @param int $sellerId
++     * @return array
++     */
++    public function getYearlySale($sellerId)
++    {
++        $data = [];
++        $data['values'] = [];
++        $data['chxl'] = '';
++        $curryear = date('Y');
++        $currMonth = date('m');
++        $monthsArr = [
++            '',
++            __('January'),
++            __('February'),
++            __('March'),
++            __('April'),
++            __('May'),
++            __('June'),
++            __('July'),
++            __('August'),
++            __('September'),
++            __('October'),
++            __('November'),
++            __('December'),
++        ];
++        for ($index = 1; $index <= $currMonth; ++$index) {
++            $dateFrom = $curryear.'-'.$index.'-01 00:00:00';
++            $dateTo = $curryear.'-'.$index.'-31 23:59:59';
++            $collection = $this->saleslistFactory->create()
++                ->getCollection()
++                ->addFieldToFilter(
++                    'main_table.seller_id',
++                    ['eq' => $sellerId]
++                )
++                ->addFieldToFilter(
++                    'main_table.order_id',
++                    ['neq' => 0]
++                )->addFieldToFilter(
++                    'main_table.created_at',
++                    ['datetime' => true, 'from' => $dateFrom, 'to' => $dateTo]
++                )->getPricebyorderData();
++            $temp = 0;
++            foreach ($collection as $record) {
++                // calculate order actual_seller_amount in base currency
++                $appliedCouponAmount = $record['applied_coupon_amount']*1;
++                $shippingAmount = $record['shipping_charges']*1;
++                $refundedShippingAmount = $record['refunded_shipping_charges']*1;
++                $totalshipping = $shippingAmount - $refundedShippingAmount;
++                if ($record['tax_to_seller']) {
++                    $vendorTaxAmount = $record['total_tax']*1;
++                } else {
++                    $vendorTaxAmount = 0;
++                }
++                if ($record['actual_seller_amount'] * 1) {
++                    $taxShippingTotal = $vendorTaxAmount + $totalshipping - $appliedCouponAmount;
++                    $temp += $record['actual_seller_amount'] + $taxShippingTotal;
++                } else {
++                    if ($totalshipping * 1) {
++                        $temp += $totalshipping - $appliedCouponAmount;
++                    }
++                }
++            }
++            $price = $temp;
++            $data['values'][$index] = $price;
++            if ($index != $currMonth) {
++                $data['chxl'] = $data['chxl'].$monthsArr[$index].'|';
++            } else {
++                $data['chxl'] = $data['chxl'].$monthsArr[$index];
++            }
++        }
++
++        return $data;
++    }
++
++    /**
++     * Get monthly sale
++     *
++     * @param int $sellerId
++     * @return array
++     */
++    public function getMonthlySale($sellerId)
++    {
++        $data = [];
++        $data['values'] = [];
++        $data['chxl'] = '';
++        $curryear = date('Y');
++        $currMonth = date('m');
++        $currDays = date('d');
++        for ($index = 1; $index <= $currDays; ++$index) {
++            $dateFrom = $curryear.'-'.$currMonth.'-'.$index.' 00:00:00';
++            $dateTo = $curryear.'-'.$currMonth.'-'.$index.' 23:59:59';
++            $collection = $this->saleslistFactory->create()
++                ->getCollection()
++                ->addFieldToFilter(
++                    'main_table.seller_id',
++                    ['eq' => $sellerId]
++                )
++                ->addFieldToFilter(
++                    'main_table.order_id',
++                    ['neq' => 0]
++                )->addFieldToFilter(
++                    'main_table.created_at',
++                    ['datetime' => true, 'from' => $dateFrom, 'to' => $dateTo]
++                )->getPricebyorderData();
++            $temp = 0;
++            foreach ($collection as $record) {
++                // calculate order actual_seller_amount in base currency
++                $appliedCouponAmount = $record['applied_coupon_amount']*1;
++                $shippingAmount = $record['shipping_charges']*1;
++                $refundedShippingAmount = $record['refunded_shipping_charges']*1;
++                $totalshipping = $shippingAmount - $refundedShippingAmount;
++                if ($record['tax_to_seller']) {
++                    $vendorTaxAmount = $record['total_tax']*1;
++                } else {
++                    $vendorTaxAmount = 0;
++                }
++                if ($record['actual_seller_amount'] * 1) {
++                    $taxShippingTotal = $vendorTaxAmount + $totalshipping - $appliedCouponAmount;
++                    $temp += $record['actual_seller_amount'] + $taxShippingTotal;
++                } else {
++                    if ($totalshipping * 1) {
++                        $temp += $totalshipping - $appliedCouponAmount;
++                    }
++                }
++            }
++            $price = $temp;
++            if ($price * 1 && $index != $currDays) {
++                $data['values'][$index] = $price;
++                $data['chxl'] = $data['chxl'].$currMonth.'/'.$index.'/'.$curryear.'|';
++            } elseif ($index < 5 && $price * 1 == 0 && $index != $currDays) {
++                $data['values'][$index] = $price;
++                $data['chxl'] = $data['chxl'].$currMonth.'/'.$index.'/'.$curryear.'|';
++            }
++            if ($index == $currDays) {
++                $data['values'][$index] = $price;
++                $data['chxl'] = $data['chxl'].$currMonth.'/'.$index.'/'.$curryear;
++            }
++        }
++
++        return $data;
++    }
++
++    /**
++     * Get weekly sale
++     *
++     * @param int $sellerId
++     * @return array
++     */
++    public function getWeeklySale($sellerId)
++    {
++        $data = [];
++        $data['values'] = [];
++        $data['chxl'] = '';
++        $curryear = date('Y');
++        $currMonth = date('m');
++        $currDays = date('d');
++        $currWeekDay = date('N');
++        $currWeekStartDay = $currDays - $currWeekDay;
++        $currWeekEndDay = $currWeekStartDay + 7;
++        $currentDayOfMonth=date('j');
++        if ($currWeekEndDay>$currentDayOfMonth) {
++            $currWeekEndDay = $currentDayOfMonth;
++        }
++        for ($index = $currWeekStartDay + 1; $index <= $currWeekEndDay; ++$index) {
++            $dateFrom = $curryear.'-'.$currMonth.'-'.$index.' 00:00:00';
++            $dateTo = $curryear.'-'.$currMonth.'-'.$index.' 23:59:59';
++            $collection = $this->saleslistFactory->create()
++                ->getCollection()
++                ->addFieldToFilter(
++                    'main_table.seller_id',
++                    ['eq' => $sellerId]
++                )
++                ->addFieldToFilter(
++                    'main_table.order_id',
++                    ['neq' => 0]
++                )->addFieldToFilter(
++                    'main_table.created_at',
++                    ['datetime' => true, 'from' => $dateFrom, 'to' => $dateTo]
++                )->getPricebyorderData();
++            $temp = 0;
++            foreach ($collection as $record) {
++                // calculate order actual_seller_amount in base currency
++                $appliedCouponAmount = $record['applied_coupon_amount']*1;
++                $shippingAmount = $record['shipping_charges']*1;
++                $refundedShippingAmount = $record['refunded_shipping_charges']*1;
++                $totalshipping = $shippingAmount - $refundedShippingAmount;
++                if ($record['tax_to_seller']) {
++                    $vendorTaxAmount = $record['total_tax']*1;
++                } else {
++                    $vendorTaxAmount = 0;
++                }
++                if ($record['actual_seller_amount'] * 1) {
++                    $taxShippingTotal = $vendorTaxAmount + $totalshipping - $appliedCouponAmount;
++                    $temp += $record['actual_seller_amount'] + $taxShippingTotal;
++                } else {
++                    if ($totalshipping * 1) {
++                        $temp += $totalshipping - $appliedCouponAmount;
++                    }
++                }
++            }
++            $price = $temp;
++            if ($index != $currWeekEndDay) {
++                $data['values'][$index] = $price;
++                $data['chxl'] = $data['chxl'].$currMonth.'/'.$index.'/'.$curryear.'|';
++            }
++            if ($index == $currWeekEndDay) {
++                $data['values'][$index] = $price;
++                $data['chxl'] = $data['chxl'].$currMonth.'/'.$index.'/'.$curryear;
++            }
++        }
++
++        return $data;
++    }
++
++    /**
++     * Get daily sale
++     *
++     * @param int $sellerId
++     * @return array
++     */
++    public function getDailySale($sellerId)
++    {
++        $data = [];
++        $data['values'] = [];
++        $data['chxl'] = '';
++        $curryear = date('Y');
++        $currMonth = date('m');
++        $currDays = date('d');
++        $priceArr = $priceLabel = [];
++        for ($hour = 0; $hour < 24; $hour++) {
++            $priceArr[$hour] = 0;
++        }
++        $arr = [];
++        for ($index = 0; $index <= 23; ++$index) {
++            $time = $index;
++            if ($index < 10) {
++                $time  = '0'.$index;
++            }
++            $dateFrom = $curryear.'-'.$currMonth.'-'.$currDays.' '.$time.':00:00';
++            $dateTo = $curryear.'-'.$currMonth.'-'.$currDays.' '.$time.':59:59';
++            $priceLabel[$index] = date("hA", strtotime($curryear.'-'.$currMonth.'-'.$currDays.' '.$time.':00:00'));
++            $collection = $this->saleslistFactory->create()
++                ->getCollection()
++                ->addFieldToFilter(
++                    'main_table.seller_id',
++                    ['eq' => $sellerId]
++                )
++                ->addFieldToFilter(
++                    'main_table.order_id',
++                    ['neq' => 0]
++                )->addFieldToFilter(
++                    'main_table.created_at',
++                    ['datetime' => true, 'from' => $dateFrom, 'to' => $dateTo]
++                )->getPricebyorderData();
++            $temp = $slot = 0;
++            foreach ($collection as $record) {
++                $slot = (int)$this->timezone->date(new \DateTime($collection[0]["created_at"]))->format("H");
++                // calculate order actual_seller_amount in base currency
++                $appliedCouponAmount = $record['applied_coupon_amount']*1;
++                $shippingAmount = $record['shipping_charges']*1;
++                $refundedShippingAmount = $record['refunded_shipping_charges']*1;
++                $totalshipping = $shippingAmount - $refundedShippingAmount;
++                if ($record['tax_to_seller']) {
++                    $vendorTaxAmount = $record['total_tax']*1;
++                } else {
++                    $vendorTaxAmount = 0;
++                }
++                if ($record['actual_seller_amount'] * 1) {
++                    $taxShippingTotal = $vendorTaxAmount + $totalshipping - $appliedCouponAmount;
++                    $temp += $record['actual_seller_amount'] + $taxShippingTotal;
++                } else {
++                    if ($totalshipping * 1) {
++                        $temp += $totalshipping - $appliedCouponAmount;
++                    }
++                }
++            }
++            $price = $temp;
++            $priceArr[$slot] = $price;
++        }
++        $data['values'] = $priceArr;
++        $data['arr'] = $priceLabel;
++        return $data;
++    }
++
++    /**
++     * Get seller statistics graph image url.
++     *
++     * @param string $dateType
++     * @return string
++     */
++    public function getSellerStatisticsSalesBar($dateType)
++    {
++        $barSales[] = ['Slot', 'Sale'];
++        $getData = $this->getSale($dateType);
++        $getSale = $getData['values'];
++        if (isset($getData['arr'])) {
++            $barLabel = $getData['arr'];
++        } else {
++            $barLabel = explode("|", $getData['chxl']);
++        }
++        $index = 0;
++        foreach ($getSale as $sale) {
++            $barSales[] = [
++                $barLabel[$index], $sale
++            ];
++            $index++;
++        }
++        return $barSales;
++    }
++
++    /**
++     * Get sale
++     *
++     * @param string $dateType
++     * @return array
++     */
++    public function getSaleByLocation($dateType = 'year')
++    {
++        $sellerId = $this->_customerSession->getCustomerId();
++        $data = [];
++        if ($dateType == 'year') {
++            $data = $this->getYearlySaleLocation($sellerId);
++        } elseif ($dateType == 'month') {
++            $data = $this->getMonthlySaleLocation($sellerId);
++        } elseif ($dateType == 'week') {
++            $data = $this->getWeeklySaleLocation($sellerId);
++        } elseif ($dateType == 'day') {
++            $data = $this->getDailySaleLocation($sellerId);
++        }
++
++        return $data;
++    }
++
++    /**
++     * Get yearly sale
++     *
++     * @return array
++     */
++    public function getYearlySaleLocation()
++    {
++        $sellerId = $this->_customerSession->getCustomerId();
++        $data = [];
++        $curryear = date('Y');
++        $dateFrom = $curryear.'-01-01 00:00:00';
++        $dateTo = $curryear.'-12-31 23:59:59';
++        $sellerOrderCollection = $this->saleslistFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'main_table.seller_id',
++                $sellerId
++            )->addFieldToFilter(
++                'main_table.order_id',
++                ['neq' => 0]
++            )
++            ->addFieldToFilter(
++                'paid_status',
++                ['neq' => 2]
++            )->getPricebyorderData();
++        $orderSaleArr = [];
++        foreach ($sellerOrderCollection as $record) {
++            // calculate order actual_seller_amount in base currency
++            $actualSellerAmount = 0;
++            $appliedCouponAmount = $record['applied_coupon_amount']*1;
++            $shippingAmount = $record['shipping_charges']*1;
++            $refundedShippingAmount = $record['refunded_shipping_charges']*1;
++            $totalshipping = $shippingAmount - $refundedShippingAmount;
++            if ($record['tax_to_seller']) {
++                $vendorTaxAmount = $record['total_tax']*1;
++            } else {
++                $vendorTaxAmount = 0;
++            }
++            if ($record['actual_seller_amount'] * 1) {
++                $taxShippingTotal = $vendorTaxAmount + $totalshipping - $appliedCouponAmount;
++                $actualSellerAmount += $record['actual_seller_amount'] + $taxShippingTotal;
++            } else {
++                if ($totalshipping * 1) {
++                    $actualSellerAmount += $totalshipping - $appliedCouponAmount;
++                }
++            }
++            if (!isset($orderSaleArr[$record['order_id']])) {
++                $orderSaleArr[$record['order_id']] = $actualSellerAmount;
++            } else {
++                $orderSaleArr[$record['order_id']] = $orderSaleArr[$record['order_id']] + $actualSellerAmount;
++            }
++        }
++        $orderIds = $this->saleslistFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'main_table.seller_id',
++                $sellerId
++            )->addFieldToFilter(
++                'main_table.order_id',
++                ['neq' => 0]
++            )
++            ->addFieldToFilter(
++                'paid_status',
++                ['neq' => 2]
++            )->getAllOrderIds();
++        $collection = $this->orderFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'entity_id',
++                ['in' => $orderIds]
++            )
++            ->addFieldToFilter(
++                'created_at',
++                ['datetime' => true, 'from' => $dateFrom, 'to' => $dateTo]
++            );
++        $data = $this->getArrayData($collection, $orderSaleArr);
++
++        return $data;
++    }
++
++    /**
++     * Get monthly sale
++     *
++     * @return array
++     */
++    public function getMonthlySaleLocation()
++    {
++        $sellerId = $this->_customerSession->getCustomerId();
++        $data = [];
++        $curryear = date('Y');
++        $currMonth = date('m');
++        $currDay = date('d');
++        $dateFrom = $curryear.'-'.$currMonth.'-01 00:00:00';
++        $dateTo = $curryear.'-'.$currMonth.'-'.$currDay.' 23:59:59';
++        $sellerOrderCollection = $this->saleslistFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'main_table.seller_id',
++                $sellerId
++            )->addFieldToFilter(
++                'main_table.order_id',
++                ['neq' => 0]
++            )
++            ->addFieldToFilter(
++                'paid_status',
++                ['neq' => 2]
++            )->getPricebyorderData();
++        $orderSaleArr = [];
++        foreach ($sellerOrderCollection as $record) {
++            // calculate order actual_seller_amount in base currency
++            $actualSellerAmount = 0;
++            $appliedCouponAmount = $record['applied_coupon_amount']*1;
++            $shippingAmount = $record['shipping_charges']*1;
++            $refundedShippingAmount = $record['refunded_shipping_charges']*1;
++            $totalshipping = $shippingAmount - $refundedShippingAmount;
++            if ($record['tax_to_seller']) {
++                $vendorTaxAmount = $record['total_tax']*1;
++            } else {
++                $vendorTaxAmount = 0;
++            }
++            if ($record['actual_seller_amount'] * 1) {
++                $taxShippingTotal = $vendorTaxAmount + $totalshipping - $appliedCouponAmount;
++                $actualSellerAmount += $record['actual_seller_amount'] + $taxShippingTotal;
++            } else {
++                if ($totalshipping * 1) {
++                    $actualSellerAmount += $totalshipping - $appliedCouponAmount;
++                }
++            }
++            if (!isset($orderSaleArr[$record['order_id']])) {
++                $orderSaleArr[$record['order_id']] = $actualSellerAmount;
++            } else {
++                $orderSaleArr[$record['order_id']] = $orderSaleArr[$record['order_id']] + $actualSellerAmount;
++            }
++        }
++        $orderIds = $this->saleslistFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'main_table.seller_id',
++                $sellerId
++            )->addFieldToFilter(
++                'main_table.order_id',
++                ['neq' => 0]
++            )
++            ->addFieldToFilter(
++                'paid_status',
++                ['neq' => 2]
++            )->getAllOrderIds();
++        $collection = $this->orderFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'entity_id',
++                ['in' => $orderIds]
++            )
++            ->addFieldToFilter(
++                'created_at',
++                ['datetime' => true, 'from' => $dateFrom, 'to' => $dateTo]
++            );
++        $data = $this->getArrayData($collection, $orderSaleArr);
++
++        return $data;
++    }
++
++    /**
++     * Get weekly sale
++     *
++     * @return arrray
++     */
++    public function getWeeklySaleLocation()
++    {
++        $sellerId = $this->_customerSession->getCustomerId();
++        $data = [];
++        $curryear = date('Y');
++        $currMonth = date('m');
++        $currDay = date('d');
++        $currWeekDay = date('N');
++        $currWeekStartDay = $currDay - $currWeekDay;
++        $fromMonth = $currMonth;
++        $fromYear = $curryear;
++        if ($currWeekStartDay <= 0) {
++            $previousMonthDate = date('d', strtotime('last day of previous month'));
++            $currWeekStartDay = $previousMonthDate + $currWeekStartDay;
++            $fromMonth = date('m', strtotime('last day of previous month'));
++            $fromYear = date('Y', strtotime('last day of previous month'));
++        }
++        $currWeekEndDay = $currWeekStartDay + 7;
++        $currentDayOfMonth = date('j');
++        if ($currWeekEndDay > $currentDayOfMonth) {
++            $currWeekEndDay = $currentDayOfMonth;
++        }
++        $dateFrom = $fromYear.'-'.$fromMonth.'-'.$currWeekStartDay.' 00:00:00';
++        $dateTo = $curryear.'-'.$currMonth.'-'.$currWeekEndDay.' 23:59:59';
++        $sellerOrderCollection = $this->saleslistFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'main_table.seller_id',
++                $sellerId
++            )->addFieldToFilter(
++                'main_table.order_id',
++                ['neq' => 0]
++            )
++            ->addFieldToFilter(
++                'paid_status',
++                ['neq' => 2]
++            )->getPricebyorderData();
++        $orderSaleArr = [];
++        foreach ($sellerOrderCollection as $record) {
++            // calculate order actual_seller_amount in base currency
++            $actualSellerAmount = 0;
++            $appliedCouponAmount = $record['applied_coupon_amount']*1;
++            $shippingAmount = $record['shipping_charges']*1;
++            $refundedShippingAmount = $record['refunded_shipping_charges']*1;
++            $totalshipping = $shippingAmount - $refundedShippingAmount;
++            if ($record['tax_to_seller']) {
++                $vendorTaxAmount = $record['total_tax']*1;
++            } else {
++                $vendorTaxAmount = 0;
++            }
++            if ($record['actual_seller_amount'] * 1) {
++                $taxShippingTotal = $vendorTaxAmount + $totalshipping - $appliedCouponAmount;
++                $actualSellerAmount += $record['actual_seller_amount'] + $taxShippingTotal;
++            } else {
++                if ($totalshipping * 1) {
++                    $actualSellerAmount += $totalshipping - $appliedCouponAmount;
++                }
++            }
++            if (!isset($orderSaleArr[$record['order_id']])) {
++                $orderSaleArr[$record['order_id']] = $actualSellerAmount;
++            } else {
++                $orderSaleArr[$record['order_id']] = $orderSaleArr[$record['order_id']] + $actualSellerAmount;
++            }
++        }
++        $orderIds = $this->saleslistFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'main_table.seller_id',
++                $sellerId
++            )->addFieldToFilter(
++                'main_table.order_id',
++                ['neq' => 0]
++            )
++            ->addFieldToFilter(
++                'paid_status',
++                ['neq' => 2]
++            )->getAllOrderIds();
++        $collection = $this->orderFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'entity_id',
++                ['in' => $orderIds]
++            )
++            ->addFieldToFilter(
++                'created_at',
++                ['datetime' => true, 'from' => $dateFrom, 'to' => $dateTo]
++            );
++        $data = $this->getArrayData($collection, $orderSaleArr);
++
++        return $data;
++    }
++
++    /**
++     * Get daily sale
++     *
++     * @return array
++     */
++    public function getDailySaleLocation()
++    {
++        $sellerId = $this->_customerSession->getCustomerId();
++        $data = [];
++
++        $curryear = date('Y');
++        $currMonth = date('m');
++        $currDay = date('d');
++        $dateFrom = $curryear.'-'.$currMonth.'-'.$currDay.' 00:00:00';
++        $dateTo = $curryear.'-'.$currMonth.'-'.$currDay.' 23:59:59';
++        $sellerOrderCollection = $this->saleslistFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'main_table.seller_id',
++                $sellerId
++            )->addFieldToFilter(
++                'main_table.order_id',
++                ['neq' => 0]
++            )
++            ->addFieldToFilter(
++                'paid_status',
++                ['neq' => 2]
++            )->getPricebyorderData();
++        $orderSaleArr = [];
++        foreach ($sellerOrderCollection as $record) {
++            // calculate order actual_seller_amount in base currency
++            $actualSellerAmount = 0;
++            $appliedCouponAmount = $record['applied_coupon_amount']*1;
++            $shippingAmount = $record['shipping_charges']*1;
++            $refundedShippingAmount = $record['refunded_shipping_charges']*1;
++            $totalshipping = $shippingAmount - $refundedShippingAmount;
++            if ($record['tax_to_seller']) {
++                $vendorTaxAmount = $record['total_tax']*1;
++            } else {
++                $vendorTaxAmount = 0;
++            }
++            if ($record['actual_seller_amount'] * 1) {
++                $taxShippingTotal = $vendorTaxAmount + $totalshipping - $appliedCouponAmount;
++                $actualSellerAmount += $record['actual_seller_amount'] + $taxShippingTotal;
++            } else {
++                if ($totalshipping * 1) {
++                    $actualSellerAmount += $totalshipping - $appliedCouponAmount;
++                }
++            }
++            if (!isset($orderSaleArr[$record['order_id']])) {
++                $orderSaleArr[$record['order_id']] = $actualSellerAmount;
++            } else {
++                $orderSaleArr[$record['order_id']] = $orderSaleArr[$record['order_id']] + $actualSellerAmount;
++            }
++        }
++        $orderIds = $this->saleslistFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'main_table.seller_id',
++                $sellerId
++            )->addFieldToFilter(
++                'main_table.order_id',
++                ['neq' => 0]
++            )
++            ->addFieldToFilter(
++                'paid_status',
++                ['neq' => 2]
++            )->getAllOrderIds();
++        $collection = $this->orderFactory->create()
++            ->getCollection()
++            ->addFieldToFilter(
++                'entity_id',
++                ['in' => $orderIds]
++            )
++            ->addFieldToFilter(
++                'created_at',
++                ['datetime' => true, 'from' => $dateFrom, 'to' => $dateTo]
++            );
++        $data = $this->getArrayData($collection, $orderSaleArr);
++
++        return $data;
++    }
++
++    /**
++     * Get array data
++     *
++     * @param \Magento\Sales\Model\OrderFactory $collection
++     * @param array $orderSaleArr
++     * @return array
++     */
++    public function getArrayData($collection, $orderSaleArr)
++    {
++        $countryArr = [];
++        $countryRegionArr = [];
++        $countrySaleArr = [];
++        $countryOrderCountArr = [];
++        foreach ($collection as $record) {
++            $addressData = $record->getBillingAddress()->getData();
++            $countryId = $addressData['country_id'];
++            $countryName = $this->listsInterface->getCountryTranslation($countryId);
++            $countryArr[$countryId] = $countryName;
++            if (isset($orderSaleArr[$record->getId()])) {
++                if (!isset($countryRegionArr[$countryId])) {
++                    $countryRegionArr[$countryId] = [];
++                }
++                if (!isset($countrySaleArr[$countryId])) {
++                    $countrySaleArr[$countryId] = [];
++                }
++                if (!isset($countryOrderCountArr[$countryId])) {
++                    $countryOrderCountArr[$countryId] = [];
++                }
++                if ($addressData['region_id']) {
++                    $regionId = $addressData['region_id'];
++                    $region = $this->regionModel->create()->load($regionId);
++                    $regionCode = $region->getCode();
++                    $countryRegionArr[$countryId][$regionCode] = strtoupper($countryId).'-'.strtoupper($regionCode);
++
++                    if (!isset($countrySaleArr[$countryId][$regionCode])) {
++                        $countrySaleArr[$countryId][$regionCode] = $orderSaleArr[$record->getId()];
++                        $countryOrderCountArr[$countryId][$regionCode] = 1;
++                    } else {
++                        $countrySaleArr[$countryId][$regionCode] =
++                            $countrySaleArr[$countryId][$regionCode] + $orderSaleArr[$record->getId()];
++                        $countryOrderCountArr[$countryId][$regionCode] =
++                            $countryOrderCountArr[$countryId][$regionCode] + 1;
++                    }
++                } else {
++                    $countryRegionArr[$countryId][$countryId] = strtoupper($countryId);
++                    if (!isset($countrySaleArr[$countryId][$countryId])) {
++                        $countrySaleArr[$countryId][$countryId] = $orderSaleArr[$record->getId()];
++                        $countryOrderCountArr[$countryId][$countryId] = 1;
++                    } else {
++                        $countrySaleArr[$countryId][$countryId] =
++                            $countrySaleArr[$countryId][$countryId] + $orderSaleArr[$record->getId()];
++                        $countryOrderCountArr[$countryId][$countryId] =
++                            $countryOrderCountArr[$countryId][$countryId] + 1;
++                    }
++                }
++            }
++        }
++        $data['country_arr'] = $countryArr;
++        $data['country_sale_arr'] = $countrySaleArr;
++        $data['country_order_count_arr'] = $countryOrderCountArr;
++        $data['country_region_arr'] = $countryRegionArr;
++
++        return $data;
++    }
++
++    /**
++     * Get seller statistics graph image url.
++     *
++     * @param string $dateType
++     * @return array
++     */
++    public function getSellerStatisticsByLocation($dateType)
++    {
++        $getSale = $this->getSaleByLocation($dateType);
++        $totalContrySale = $getSale['country_sale_arr'];
++        $countryRegionArr = $getSale['country_region_arr'];
++        $locationArray[] = ['Country', 'Sale'];
++        foreach ($countryRegionArr as $key => $value) {
++            foreach ($value as $key2 => $value2) {
++                $countryName = explode("-", $value2);
++                $locationArray[] = [
++                    $countryName[0], $totalContrySale[$key][$key2]
++                ];
++            }
++        }
++        return $locationArray;
++    }
++
++    /**
++     * Get seller statistics graph image url.
++     *
++     * @param string $type
++     * @return string
++     */
++    public function getSellerStatisticsGraphUrl($type = "feed_value")
++    {
++        $feedback = [];
++        $feedback[] = ['Star', 'Percentage'];
++
++        $feedbackCollection = $this->collectionFactory->create()
++            ->addFieldToFilter(
++                'seller_id',
++                $this->helperData->getCustomerId()
++            );
++
++        $allReviewCountArr = $feedbackCollection->getAllReviewCount($type);
++
++        $allFiveStarReviewCount = $feedbackCollection->getAllReviewCount($type, 100);
++        $allFourStarReviewCount = $feedbackCollection->getAllReviewCount($type, 80);
++        $allThreeStarReviewCount = $feedbackCollection->getAllReviewCount($type, 60);
++        $allTwoStarReviewCount = $feedbackCollection->getAllReviewCount($type, 40);
++        $allOneStarReviewCount = $feedbackCollection->getAllReviewCount($type, 20);
++
++        $allFiveStarReview = 0;
++        $allFourStarReview = 0;
++        $allThreeStarReview = 0;
++        $allTwoStarReview = 0;
++        $allOneStarReview = 0;
++        if (!empty($allReviewCountArr[0])) {
++            $allReviewCount = $allReviewCountArr[0];
++            if (!empty($allFiveStarReviewCount[0])) {
++                $allFiveStarReview = (100 * $allFiveStarReviewCount[0]) / $allReviewCount;
++            }
++            if (!empty($allFourStarReviewCount[0])) {
++                $allFourStarReview = (100 * $allFourStarReviewCount[0]) / $allReviewCount;
++            }
++            if (!empty($allThreeStarReviewCount[0])) {
++                $allThreeStarReview = (100 * $allThreeStarReviewCount[0]) / $allReviewCount;
++            }
++            if (!empty($allTwoStarReviewCount[0])) {
++                $allTwoStarReview = (100 * $allTwoStarReviewCount[0]) / $allReviewCount;
++            }
++            if (!empty($allOneStarReviewCount[0])) {
++                $allOneStarReview = (100 * $allOneStarReviewCount[0]) / $allReviewCount;
++            }
++        }
++
++        $getReviewTitleArr = [__("1 Star"), __("2 Star"), __("3 Star"), __("4 Star"), __("5 Star")];
++        $getReviewPercentageArr = [
++            round($allOneStarReview),
++            round($allTwoStarReview),
++            round($allThreeStarReview),
++            round($allFourStarReview),
++            round($allFiveStarReview)
++        ];
++        $lengthReview = count($getReviewTitleArr);
++        // Combine the arrays into key-value pairs
++        for ($i = 0; $i < $lengthReview; $i++) {
++            $feedback[] =[$getReviewTitleArr[$i], $getReviewPercentageArr[$i]];
++        }
++        return $feedback;
++    }
++}

@@ -1,0 +1,220 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <script src="Sway_Checkout::js/action/apply-coupon.js"/>
+    </head>
+    <body>
+        <referenceBlock name="checkout.root">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="checkout" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="opcCheckoutFooter" xsi:type="array">
+                                    <item name="component" xsi:type="string">Sway_Checkout/js/view/form/element/checkout-footer</item>
+                                    <item name="displayArea" xsi:type="string">opcCheckoutFooter</item>
+                                    <item name="config" xsi:type="array">
+                                        <item name="template" xsi:type="string">Sway_Checkout/onepage/opc-checkout-footer</item>
+                                    </item>
+                                    <item name="children" xsi:type="array">
+                                        <item name="totalCartItems" xsi:type="array">
+                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/cart-items</item>
+                                            <item name="displayArea" xsi:type="string">totalCartItems</item>
+                                            <item name="config" xsi:type="array">
+                                                <item name="template" xsi:type="string">Sway_Checkout/checkout-footer/cart-items</item>
+                                            </item>
+                                        </item>
+                                        <item name="actionsToolbar" xsi:type="array">
+                                            <item name="component" xsi:type="string">Sway_Checkout/js/view/form/element/actions-toolbar</item>
+                                            <item name="displayArea" xsi:type="string">actionsToolbar</item>
+                                            <item name="config" xsi:type="array">
+                                                <item name="template" xsi:type="string">Sway_Checkout/onepage/actions-toolbar</item>
+                                            </item>
+                                            <item name="children" xsi:type="array">
+                                                <item name="actionsList" xsi:type="array">
+                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/payment/list</item>
+                                                    <item name="displayArea" xsi:type="string">actionsList</item>
+                                                    <item name="config" xsi:type="array">
+                                                        <item name="template" xsi:type="string">Sway_Checkout/checkout-footer/action-list</item>
+                                                        <item name="deps" xsi:type="array">
+                                                            <item name="0" xsi:type="string">checkout.steps.billing-step.payment.renders</item>
+                                                            <item name="1" xsi:type="string">checkout.steps.billing-step.payment.additional-payment-validators</item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                </item>
+                                <item name="steps" xsi:type="array">
+                                    <item name="children" xsi:type="array">
+                                        <item name="shipping-step" xsi:type="array">
+                                            <item name="children" xsi:type="array">
+                                                <item name="shippingAddress" xsi:type="array">
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="province-fieldset" xsi:type="array">
+                                                            <item name="component" xsi:type="string">uiComponent</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="deps" xsi:type="array">
+                                                                    <item name="0" xsi:type="string">checkoutProvider</item>
+                                                                </item>
+                                                            </item>
+                                                            <item name="displayArea" xsi:type="string">province-fieldset</item>
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="province_code" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Sway_Checkout/js/view/form/address/province-code</item>
+                                                                    <item name="provider" xsi:type="string">checkoutProvider</item>
+                                                                    <item name="displayArea" xsi:type="string">province_code</item>
+                                                                    <item name="dataScope" xsi:type="string">shippingAddress.custom_attributes.province_code</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="label" xsi:type="string" translate="true">Province</item>
+                                                                        <item name="labelVisible" xsi:type="boolean">false</item>
+                                                                        <item name="customScope" xsi:type="string" translate="true">shippingAddress.custom_attributes</item>
+                                                                        <item name="template" xsi:type="string">ui/form/field</item>
+                                                                        <item name="elementTmpl" xsi:type="string">ui/form/element/select</item>
+                                                                    </item>
+                                                                    <item name="validation" xsi:type="array">
+                                                                        <item name="required-entry" xsi:type="boolean">true</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="district_code" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Sway_Checkout/js/view/form/address/district-code</item>
+                                                                    <item name="provider" xsi:type="string">checkoutProvider</item>
+                                                                    <item name="displayArea" xsi:type="string">district_code</item>
+                                                                    <item name="dataScope" xsi:type="string">shippingAddress.custom_attributes.district_code</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="label" xsi:type="string" translate="true">District</item>
+                                                                        <item name="labelVisible" xsi:type="boolean">false</item>
+                                                                        <item name="customScope" xsi:type="string" translate="true">shippingAddress.custom_attributes</item>
+                                                                        <item name="template" xsi:type="string">ui/form/field</item>
+                                                                        <item name="elementTmpl" xsi:type="string">ui/form/element/select</item>
+                                                                    </item>
+                                                                    <item name="validation" xsi:type="array">
+                                                                        <item name="required-entry" xsi:type="boolean">true</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="ward_code" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Sway_Checkout/js/view/form/address/ward-code</item>
+                                                                    <item name="provider" xsi:type="string">checkoutProvider</item>
+                                                                    <item name="displayArea" xsi:type="string">district_code</item>
+                                                                    <item name="dataScope" xsi:type="string">shippingAddress.custom_attributes.ward_code</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="label" xsi:type="string" translate="true">Ward</item>
+                                                                        <item name="labelVisible" xsi:type="boolean">false</item>
+                                                                        <item name="customScope" xsi:type="string" translate="true">shippingAddress.custom_attributes</item>
+                                                                        <item name="template" xsi:type="string">ui/form/field</item>
+                                                                        <item name="elementTmpl" xsi:type="string">ui/form/element/select</item>
+                                                                    </item>
+                                                                    <item name="validation" xsi:type="array">
+                                                                        <item name="required-entry" xsi:type="boolean">true</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="customerAddressId" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Sway_Checkout/js/view/form/address/abstract</item>
+                                                                    <item name="provider" xsi:type="string">checkoutProvider</item>
+                                                                    <item name="displayArea" xsi:type="string">customerAddressId</item>
+                                                                    <item name="visible" xsi:type="boolean">false</item>
+                                                                    <item name="dataScope" xsi:type="string">shippingAddress.custom_attributes.customerAddressId</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="label" xsi:type="string" translate="true">address_id</item>
+                                                                        <item name="labelVisible" xsi:type="boolean">false</item>
+                                                                        <item name="customScope" xsi:type="string" translate="true">shippingAddress.custom_attributes</item>
+                                                                        <item name="template" xsi:type="string">ui/form/field</item>
+                                                                        <item name="elementTmpl" xsi:type="string">ui/form/element/input</item>
+                                                                    </item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="shipping-address-fieldset" xsi:type="array">
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="company" xsi:type="array">
+                                                                    <item name="visible" xsi:type="boolean">false</item>
+                                                                </item>
+                                                                <item name="telephone" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Sway_Checkout/js/view/form/address/abstract</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="placeholder" translate="true" xsi:type="string">Telephone</item>
+                                                                        <item name="template" xsi:type="string">Sway_Checkout/form/shipping-address-field.html</item>
+                                                                        <item name="sortOrder" xsi:type="string">50</item>
+                                                                        <item name="tooltip" xsi:type="boolean">false</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="postcode" xsi:type="array">
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="visible" xsi:type="boolean">false</item>
+                                                                        <item name="config" xsi:type="array">
+                                                                            <item name="placeholder" translate="true" xsi:type="string">Postcode</item>
+                                                                            <item name="template" xsi:type="string">Sway_Checkout/form/shipping-address-field.html</item>
+                                                                        </item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="city" xsi:type="array">
+                                                                    <item name="visible" xsi:type="boolean">false</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="placeholder" translate="true" xsi:type="string">City</item>
+                                                                        <item name="template" xsi:type="string">Sway_Checkout/form/shipping-address-field.html</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="firstname" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Sway_Checkout/js/view/form/address/abstract</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="placeholder" translate="true" xsi:type="string">Firstname</item>
+                                                                        <item name="template" xsi:type="string">Sway_Checkout/form/shipping-address-field.html</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="lastname" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Sway_Checkout/js/view/form/address/abstract</item>
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="placeholder" translate="true" xsi:type="string">Lastname</item>
+                                                                        <item name="template" xsi:type="string">Sway_Checkout/form/shipping-address-field.html</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="country" xsi:type="array">
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="placeholder" translate="true" xsi:type="string">Country</item>
+                                                                        <item name="labelVisible" xsi:type="boolean">false</item>
+                                                                        <item name="visible" xsi:type="boolean">false</item>
+                                                                    </item>
+                                                                </item>
+                                                                <item name="country_id" xsi:type="array">
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="placeholder" translate="true" xsi:type="string">Country</item>
+                                                                        <item name="labelVisible" xsi:type="boolean">false</item>
+                                                                        <item name="visible" xsi:type="boolean">false</item>
+                                                                    </item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                        <item name="billing-step" xsi:type="array">
+                                            <item name="children" xsi:type="array">
+                                                <item name="payment" xsi:type="array">
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="additional-payment-validators" xsi:type="array">
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="sway-shipping-validator" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Sway_Checkout/js/view/validators/shipping-validator</item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                        <item name="checkoutProvider" xsi:type="array">
+<!--                            <item name="component" xsi:type="string">Sway_Checkout/js/checkout-provider</item>-->
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

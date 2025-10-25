@@ -1,0 +1,42 @@
+<?php
+$orderId = $block->getRequest()->getParam('order_id');
+$order = $block->getOrder();
+?>
+
+<table class="print-table">
+    <tr class="infor">
+        <td>
+            <b>Tên khách hàng: <?= /* @noEscape */ $block->getCustomerName($order->getShippingAddress()) ?? ''; ?></b>
+            <br>
+            <span>Địa chỉ nhận hàng: <?= /* @noEscape */ $block->getAddress($order->getShippingAddress()) ?? ''; ?></span>
+        </td>
+        <td>
+            <b>Tên nhà cung cấp: <?= $block->getShopInfor()['shop_title'] ?? ''; ?></b>
+            <br>
+            <span>Địa chỉ: <?= $block->getShopInfor()['company_locality'] ?? ''; ?></span>
+        </td>
+    </tr>
+    <?php foreach ($order->getAllVisibleItems() as $item): ?>
+    <tr class="product-row">
+        <td colspan="2">
+            <span class="product-wrap">
+                <span class="product-name">Tên sản phẩm: <?= $item->getName(); ?></span>
+                <span>SL: <?= (int) $item->getQtyOrdered(); ?></span>
+            </span>
+        </td>
+    </tr>
+    <?php endforeach; ?>
+    <tr class="remain-total-wrap">
+        <td colspan="2">
+            <span class="remain-total">
+                Số tiền phải thu:
+                <span class="total"><?= $block->getRemainTotal() ?></span>
+            </span>
+        </td>
+    </tr>
+    <tr class="customer-sign">
+        <td colspan="2">
+            <b>Chữ ký xác nhận của khách hàng</b>
+        </td>
+    </tr>
+</table>

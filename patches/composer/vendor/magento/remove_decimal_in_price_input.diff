@@ -1,0 +1,13 @@
+diff --git a/framework/Pricing/PriceCurrencyInterface.php b/framework/Pricing/PriceCurrencyInterface.php
+index aea2aacef..1c5891fd0 100644
+--- a/framework/Pricing/PriceCurrencyInterface.php
++++ b/framework/Pricing/PriceCurrencyInterface.php
+@@ -14,7 +14,7 @@ namespace Magento\Framework\Pricing;
+  */
+ interface PriceCurrencyInterface
+ {
+-    const DEFAULT_PRECISION = 2;
++    const DEFAULT_PRECISION = 0;
+ 
+     /**
+      * Convert price value

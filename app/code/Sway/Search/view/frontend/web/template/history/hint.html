@@ -1,0 +1,11 @@
+
+<div data-bind="if:hasData" id="search_hotkeys_hint" >
+    <div class="search-hotkeys">
+            <span class="search-hotkeys-title" data-bind="i18n: 'Lịch sử tìm kiếm: '">
+            </span>
+        <!-- ko foreach: {data:  query_search, as: 'querysearch'} -->
+        <a class="hotkey-search-term" data-bind="text:querysearch.query_text" href="javascript:void(0)"></a>
+        <!-- /ko -->
+    </div>
+</div>
+

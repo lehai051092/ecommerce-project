@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <type name="Sway\VNPAY\Logger\Handler">
+        <arguments>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </type>
+
+    <type name="Sway\VNPAY\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">vnpayLogger</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">Sway\VNPAY\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Payment\Model\Checks\SpecificationFactory">
+        <arguments>
+            <argument name="mapping" xsi:type="array">
+                <item name="vnpay_check_order_total" xsi:type="object">Sway\VNPAY\Model\Checks\Totals</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Payment\Model\MethodList">
+        <arguments>
+            <argument name="additionalChecks" xsi:type="array">
+                <item name="vnpay_check_order_total" xsi:type="string">vnpay_check_order_total</item>
+            </argument>
+        </arguments>
+    </type>
+    <preference for="Sway\VNPAY\Api\OrderInterface" type="Sway\VNPAY\Model\Api\Order"/>
+</config>

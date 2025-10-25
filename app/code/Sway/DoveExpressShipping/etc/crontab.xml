@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="dove_integration">
+<!--        <job name="sway_dove_express_shipping_create" instance="Sway\DoveExpressShipping\Cron\Create" method="execute">-->
+<!--            <config_path>carriers/dove_express_create_bill/interval_create_bill</config_path>-->
+<!--        </job>-->
+<!--        <job name="sway_dove_express_shipping_tracking" instance="Sway\DoveExpressShipping\Cron\Tracking" method="execute">-->
+<!--            <config_path>carriers/dove_express_tracking_bill/interval_tracking_bill</config_path>-->
+<!--        </job>-->
+        <job name="sway_dove_express_shipping_customer_received" instance="Sway\DoveExpressShipping\Cron\CustomerReceived" method="execute">
+            <config_path>carriers/dove_express_customer_received/interval_customer_received</config_path>
+        </job>
+    </group>
+</config>

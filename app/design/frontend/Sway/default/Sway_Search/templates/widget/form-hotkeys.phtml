@@ -1,0 +1,28 @@
+<?php
+/** @var $block \Sway\Search\Block\Widget\FormHotkeys */
+/** @var $escaper \Magento\Framework\Escaper */
+
+$hotkeysCollection = $block->getHotkeyData();
+?>
+<?php if ($hotkeysCollection && $hotkeysCollection->count() > 0): ?>
+    <div id="search_hotkeys" class="search-hotkeys">
+        <p>
+            <span class="search-hotkeys-title">
+                <?= $escaper->escapeHtml(__('Từ khóa hot:')) ?>
+            </span>
+            <?php foreach ($hotkeysCollection->getData() as $hotkey): ?>
+                <?php $product = $block->getProductById((int)$hotkey['entity_id']) ?>
+                <a class="hotkey-search-term" href="javascript:void(0)">
+                    <?= $escaper->escapeHtml($product->getName()) ?>
+                </a>
+            <?php endforeach; ?>
+        </p>
+    </div>
+    <script type="text/x-magento-init">
+    {
+        "#search_hotkeys": {
+            "clickHotkeys": {}
+        }
+    }
+    </script>
+<?php endif; ?>

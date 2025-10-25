@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sales_order">
+        <column name="payment_link_create_at" nullable="true" xsi:type="varchar" comment="payment_link_create_at" length="255"/>
+        <column name="is_payment_failure" nullable="true" xsi:type="varchar" comment="is_payment_failure" length="255"/>
+    </table>
+</schema>

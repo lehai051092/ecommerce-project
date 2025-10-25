@@ -1,0 +1,33 @@
+<?php
+/** @var $block \Sway\Search\Block\Search\History */
+/** @var $escaper \Magento\Framework\Escaper */
+?>
+
+<?php if ($block->customerLoggedIn()) : ?>
+    <div class="history_hint" data-bind="scope:'history_hint'">
+        <!-- ko template: getTemplate() -->
+        <!-- /ko -->
+    </div>
+
+    <script type="text/x-magento-init">{
+        ".history_hint": {
+            "Magento_Ui/js/core/app": {
+                "components": {
+                    "history_hint": {
+                        "component": "Sway_Search/js/history-hint",
+                        "url": <?= json_encode($block->getBaseUrl().'hint/search/index' ) ?>
+        }
+    }
+}
+}
+}
+    </script>
+    <script type="text/x-magento-init">
+        {
+            ".history_hint": {
+                "clickHotkeys": {}
+            }
+        }
+    </script>
+<?php endif; ?>
+

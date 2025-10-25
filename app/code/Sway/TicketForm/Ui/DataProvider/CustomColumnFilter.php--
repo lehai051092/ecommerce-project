@@ -1,0 +1,18 @@
+<?php
+
+namespace Sway\TicketForm\Ui\DataProvider;
+
+class CustomColumnFilter implements \Magento\Ui\DataProvider\AddFilterToCollectionInterface
+{
+    public function addFilter(\Magento\Framework\Data\Collection $collection, $field, $condition = null)
+    {
+//        if (isset($condition['eq'])) {
+//        $collection->addFieldToFilter('customer_id', $customerId);
+        $collection->getSelect()->join(
+            'ticket_order',
+            "main_table.ticket_form_id = ticket_order.ticket_id",
+            "order_id"
+        );
+//        }
+    }
+}

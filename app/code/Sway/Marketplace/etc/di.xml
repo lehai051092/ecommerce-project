@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Webkul\Marketplace\Block\Product\Create" type="Sway\Marketplace\Block\Product\Create"/>
+    <preference for="Webkul\Marketplace\Block\Profile" type="Sway\Marketplace\Block\Profile"/>
+    <preference for="Webkul\Marketplace\Helper\Data" type="Sway\Marketplace\Helper\Data"/>
+    <preference for="Sway\Marketplace\Api\ShopInterface" type="Sway\Marketplace\Model\Api\Shop"/>
+    <preference for="Webkul\Marketplace\Model\Product\Source\OrderListStatus" type="Sway\Marketplace\Model\Product\Source\OrderListStatus"/>
+    <preference for="Webkul\Marketplace\Controller\Product\SaveProduct" type="Sway\Marketplace\Preference\Controller\Product\SaveProduct"/>
+    <preference for="Webkul\Marketplace\Observer\CatalogProductSaveAfterObserver" type="Sway\Marketplace\Preference\Observer\CatalogProductSaveAfterObserver"/>
+    <preference for="Webkul\Customoption\Block\Options\Option" type="Sway\Marketplace\Block\Option"/>
+    <preference for="Webkul\Marketplace\Controller\Account\Becomeseller" type="Sway\Marketplace\Controller\Account\Becomeseller"/>
+
+    <type name="Sway\Marketplace\Model\Attribute\CompareProductAttribute">
+        <arguments>
+            <argument name="attributeProcessors" xsi:type="array">
+                <item name="description" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\TextArea</item>
+                <item name="name" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="short_description" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\TextArea</item>
+                <item name="sku" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="tax_class_id" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="mp_product_cart_limit" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="region_pickup_id" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="province_pickup_id" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="store_pickup" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="url_key" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="meta_title" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\TextArea</item>
+                <item name="meta_keyword" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\TextArea</item>
+                <item name="meta_description" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\TextArea</item>
+                <item name="image" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="small_image" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="thumbnail" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="swatch_image" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="attribute_set_id" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="visibility" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Simple</item>
+                <item name="weight" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\Decimal</item>
+                <item name="category_ids" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\TypeArray</item>
+                <item name="sway_allow_shipping_methods" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\SwayAllowShippingMethods</item>
+                <item name="quantity_and_stock_status" xsi:type="object">Sway\Marketplace\Model\Attribute\Compare\QuantityAndStockStatus</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Webkul\Marketplace\Block\Product\Helper\Form\Gallery\Content">
+        <plugin name="add_custom_image_media"
+                type="Sway\Marketplace\Plugin\FormGalleryContent"/>
+    </type>
+    <preference for="Webkul\Marketplace\Controller\Adminhtml\Product\Deny"
+                type="Sway\Marketplace\Controller\Adminhtml\Product\Deny"/>
+    <preference for="Webkul\Marketplace\Controller\Adminhtml\Product\MassApprove"
+                type="Sway\Marketplace\Controller\Adminhtml\Product\MassApprove"/>
+    <preference for="Webkul\Marketplace\Controller\Adminhtml\Product\MassDisapprove"
+                type="Sway\Marketplace\Controller\Adminhtml\Product\MassDisapprove"/>
+</config>

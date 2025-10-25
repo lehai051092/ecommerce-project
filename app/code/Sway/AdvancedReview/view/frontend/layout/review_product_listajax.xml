@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info.product_additional_data" remove="true" />
+        <referenceContainer name="root">
+            <block class="Sway\AdvancedReview\Block\Review\Product\View\ListView"
+                   name="Sway.product.info.product_additional_data"
+                   template="Sway_AdvancedReview::product/view/list.phtml"
+                   before="product_review_list.toolbar">
+                <arguments>
+                    <argument name="advanced-review-helper" xsi:type="object">Sway\AdvancedReview\Helper\BlockHelper</argument>
+                </arguments>
+                <block class="Magento\Framework\View\Element\Template"
+                       name="Sway.reviews.write_review_button"
+                       template="Sway_AdvancedReview::product/view/write_review_button.phtml"
+                >
+                    <arguments>
+                        <argument name="view_model" xsi:type="object">
+                            Sway\AdvancedReview\ViewModel\Reviews\Product\View\ListView\WriteReviewButton
+                        </argument>
+                    </arguments>
+                </block>
+            </block>
+            <block name="review.comments.js" class="Sway\AdvancedReview\Block\Comment\JsInit" ifconfig="Sway_advancedreview/comments/enabled" />
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,7 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Sway_TicketForm::list" title="Ticket Form" translate="title" module="Sway_TicketForm" parent="Magento_Backend::content" sortOrder="50" dependsOnModule="Sway_TicketForm" resource="Sway_TicketForm::index"/>
+        <add id="Sway_TicketForm::index" title="Ticket Form" translate="title" module="Sway_TicketForm" parent="Sway_TicketForm::list" sortOrder="10" dependsOnModule="Sway_TicketForm" action="ticketform/ticketform" resource="Sway_TicketForm::index"/>
+        <add id="Sway_TicketForm::topic" title="Topics" translate="title" module="Sway_TicketForm" parent="Sway_TicketForm::list" sortOrder="20" dependsOnModule="Sway_TicketForm" action="ticketform/topic" resource="Sway_TicketForm::topic"/>
+    </menu>
+</config>

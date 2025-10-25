@@ -1,0 +1,15 @@
+<div data-bind="attr:{class: 'field required ' + inputName}">
+    <label class="label" data-bind="attr: {for: uid}">
+        <span data-bind="i18n: label"></span>
+    </label>
+    <div class="control">
+        <select data-bind="value: selectedOption,
+                            id: uid,
+                            options: options,
+                            optionsValue: 'value',
+                            optionsText: 'label',
+                            attr:{name: inputName, class: inputName}
+                ">
+        </select>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<preference for="Sway\AdminActionLog\Api\LogRepositoryInterface" type="Sway\AdminActionLog\Model\LogRepository"/>
+	<preference for="Sway\AdminActionLog\Api\Data\LogInterface" type="Sway\AdminActionLog\Model\Log"/>
+	<preference for="Sway\AdminActionLog\Api\Data\LogSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+	<virtualType name="Sway\AdminActionLog\Model\ResourceModel\Log\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+		<arguments>
+			<argument name="mainTable" xsi:type="string">sway_adminactionlog_log</argument>
+			<argument name="resourceModel" xsi:type="string">Sway\AdminActionLog\Model\ResourceModel\Log\Collection</argument>
+		</arguments>
+	</virtualType>
+	<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+		<arguments>
+			<argument name="collections" xsi:type="array">
+				<item name="sway_adminactionlog_log_listing_data_source" xsi:type="string">Sway\AdminActionLog\Model\ResourceModel\Log\Grid\Collection</item>
+			</argument>
+		</arguments>
+	</type>
+</config>

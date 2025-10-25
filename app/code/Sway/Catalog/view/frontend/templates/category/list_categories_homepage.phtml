@@ -1,0 +1,58 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var Sway\Catalog\Block\Category\ListCategoriesHomepage $block */
+/**@var \Magento\Framework\Escaper $escaper */
+?>
+<?php $categories = $block->getCategories() ?>
+<div class="categories-wrap">
+<?php foreach ($categories as $category) : ?>
+    <a href="<?= $category->getUrl(); ?>">
+    <div class="category-wrap">
+        <div class="category-image-wrap">
+            <img class="category-image"
+                src="<?= $block->getMediaUrl() . $category->getImageUrl(); ?>"
+                title="<?= $category->getName() ?>"
+                alt="<?= $category->getName() ?>"
+            />
+        </div>
+        <div class="category-title">
+            <?= $category->getName(); ?>
+        </div>
+    </div>
+    </a>
+<?php endforeach; ?>
+</div>
+<div class="show-more-btn">Xem thêm</div>
+<div class="show-less-btn">Thu gọn</div>
+
+<script>
+    require([
+        'jquery',
+    ], function($) {
+        if ($('.categories-wrap').height() > 180) {
+            $('.categories-wrap').addClass('show-more');
+            $('.show-more-btn').show();
+            $('.show-less-btn').hide();
+        } else {
+            $('.categories-wrap').removeClass('show-more');
+            $('.show-more-btn').hide();
+            $('.show-less-btn').hide();
+        }
+
+        $('.show-more-btn').on('click', function () {
+            $(this).hide();
+            $('.show-less-btn').show();
+            $('.categories-wrap').removeClass('show-more');
+        })
+
+        $('.show-less-btn').on('click', function () {
+            $(this).hide();
+            $('.show-more-btn').show();
+            $('.categories-wrap').addClass('show-more');
+        })
+    });
+</script>

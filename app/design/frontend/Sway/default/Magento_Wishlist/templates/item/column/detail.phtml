@@ -1,0 +1,41 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Wishlist\Block\Customer\Wishlist\Item\Column\Image $block */
+
+/** @var \Magento\Wishlist\Model\Item $item */
+$item = $block->getItem();
+$product = $item->getProduct();
+?>
+<div class="product-item-details sway-product-details">
+    <strong class="product-item-name">
+        <a title="<?= $block->escapeHtml($item->getName()) ?>"
+        href="<?= $block->escapeUrl($block->getProductUrl($item)) ?>"
+        class="product-item-link">
+            <?= $block->escapeHtml($item->getName()) ?>
+        </a>
+    </strong>
+
+    <div class="sway-product-info">
+        <?php $shortDescription = $product->getData('short_description') ? strip_tags($product->getData('short_description') ) : null ?>
+        <div class="sway-product-description">
+            <?php if ($shortDescription): ?>
+                <span class="tool-tip-text">
+                    <?= $shortDescription ?>
+                </span>
+                <p><?= $shortDescription ?></p>
+            <?php endif; ?>
+        </div>
+        <p class="sway-product-sold">
+            <?= $block->escapeHtml(__('Đã bán %1',($product->getNumberSell() > 10) ? $product->getNumberSell() : '10+' )) ?>
+        </p>
+        <a class="action primary sway-product-detail-btn" href="<?= $block->escapeUrl($block->getProductUrl($item)) ?>">
+            <span>
+                <?= $block->escapeHtml(__('Xem chi tiết')) ?>
+            </span>
+        </a>
+    </div>
+</div>

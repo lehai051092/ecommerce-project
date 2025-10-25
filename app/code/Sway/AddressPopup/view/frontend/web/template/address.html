@@ -1,0 +1,22 @@
+<!-- ko if: addressList().length > 0 -->
+    <div class="list-form-address">
+        <form action="" id="address_form" >
+            <div class="address"
+                 data-bind="'css':{'dropdown-el': (addressList().length > 1)}"
+                 >
+                    <!-- ko foreach: { data: addressList, as: 'address' } -->
+                <input type="radio"
+                       data-bind="
+                    'attr': {'id' :address.entity_id, 'checked': $parent.addressDefault() == address.entity_id },
+                    'value': address.entity_id"
+                       name="address_book">
+                <label data-bind="
+                'attr': {'for':address.entity_id},
+                'text': address.firstname+' '+address.lastname+' - '+address.telephone+' - '+address.street+' '+ address.city  +' '+(address.region ??'')+', '+  address.country_id"></label>
+                    <!-- /ko -->
+            </div>
+
+            <div class="select-new-address" data-bind="'text': 'Chọn địa chỉ khác', 'click':expandSelector"></div>
+        </form>
+    </div>
+<!-- /ko -->

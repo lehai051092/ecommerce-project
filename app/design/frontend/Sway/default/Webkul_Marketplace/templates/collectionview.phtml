@@ -1,0 +1,169 @@
+<?php
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Marketplace
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+?>
+<?php
+$viewModel = $block->getViewModel();
+$helper = $viewModel->getHelper();
+$partner=$block->getProfileDetail();
+if ($partner['shop_url']) {
+    $sellerId = $partner->getSellerId();
+    $analyticStatus = $helper->getAnalyticStatus();
+    if ($analyticStatus) {
+        $analyticId = $helper->getSellerAnalyticId($sellerId);
+    }
+    if ($helper->getActiveColorPicker()) {?>
+        <style>
+            .page-main{
+                background-image:none;
+                background-color:<?= $escaper->escapeHtml($partner['background_width']);?>;
+            }
+        </style>
+        <?php
+    }
+    $_productCollection = $block->getProductCollectionData();
+    $bannerpic = $partner->getBannerPic()!=''?$partner->getBannerPic():"banner-sway.png";
+    $bannerpic = $helper->getMediaUrl().'avatar/'.$bannerpic;
+
+    $logo = $partner->getLogoPic()!=''?$partner->getLogoPic():"sway.png";
+    $logo = $helper->getMediaUrl().'avatar/'.$logo;
+
+    $shopUrl = $escaper->escapeHtml($partner['shop_url']);
+    $shoptitle = $escaper->escapeHtml($partner->getShopTitle());
+    if (!$shoptitle) {
+        $shoptitle = $shopUrl;
+    }
+    $sellerId = $partner->getSellerId();
+    $locsearch = $escaper->escapeHtml($partner['company_locality']);
+    ?>
+    <div class="wk_mp_design">
+        <?= $block->getChildHtml("marketplace_seller_top_block")?>
+        <div class="wk-mp-collection-container">
+            <div class="wk-mp-collection-left">
+                <?= $block->getChildHtml('marketplace_sellercollectionleft')?>
+            </div>
+            <div class="wk-mp-collection-right">
+                <div class="block block-account">
+                    <?php if ($helper->isMpSellerProductSearchModuleInstalled()) {
+                        echo $block->getChildHtml('mp_seller_product_search');
+                    } ?>
+                </div>
+                <div class="page-products page-with-filter fieldset wk-mp-fieldset"
+                <?php if ($_productCollection->count()) { echo 'style="padding: 0;"';}?>>
+                    <?php
+                    $_helper = $viewModel->getCatalogHelperOutput();
+                    ?>
+                    <?php if (!$_productCollection->count()): ?>
+                        <div class="message info empty"><div><?= /* @escapeNotVerified */
+                        $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?></div></div>
+                    <?php else: ?>
+                        <?= $block->getChildBlock('toolbar')->setIsBottom(true)->toHtml() ?>
+                        <?= $block->getAdditionalHtml() ?>
+                        <?php
+                        if ($block->getMode() == 'grid') {
+                            $viewMode = 'grid';
+                            $image = 'category_page_grid';
+                            $showDescription = false;
+                            $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW;
+                        } else {
+                            $viewMode = 'list';
+                            $image = 'category_page_list';
+                            $showDescription = true;
+                            $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::FULL_VIEW;
+                        }
+                        /**
+                        * Position for actions regarding image size changing in vde if needed
+                        */
+                        $pos = $block->getPositioned() ? $block->getPositioned() :'';
+                        ?>
+                        <div class="products wrapper <?= /* @noEscape */ $viewMode; ?>
+                        products-<?= /* @noEscape */ $viewMode; ?>">
+                            <?php $iterator = 1; ?>
+                            <ol class="products list items product-items">
+                            <?php $iterator = 1; ?>
+                            <?php foreach ($_productCollection as $_item): ?>
+                                <?= /* @noEscape */ ($iterator++ == 1) ? '<li class="product-item">' : '</li><li class="product-item">' ?>
+                                <div class="product-item-info">
+                                    <a href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>" class="product-item-photo">
+                                        <?php if ($_item->getData('sway_products_image_homepage') !== null): ?>
+                                            <?php $image = 'sway_products_content_widget_carousel' ?>
+                                        <?php else: ?>
+                                            <?php $image = 'new_products_content_widget_grid' ?>
+                                            <?php $_item->setData('small_image', 'no_selection') ?>
+                                        <?php endif; ?>
+                                        <?= $block->getImage($_item, $image)->toHtml() ?>
+                                    </a>
+                                    <div class="product-item-details sway-product-details">
+                                        <strong class="product-item-name">
+                                            <a title="<?= $block->escapeHtml($_item->getName()) ?>"
+                                            href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>"
+                                            class="product-item-link">
+                                                <?= $block->escapeHtml($_item->getName()) ?>
+                                            </a>
+                                        </strong>
+
+                                        <div class="sway-product-info">
+                                            <?php $shortDescription = $_item->getData('short_description') ? strip_tags($_item->getData('short_description')) : null ?>
+                                            <div class="sway-product-description">
+                                                <?php if ($shortDescription): ?>
+                                                    <span class="tool-tip-text">
+                                                        <?= $shortDescription ?>
+                                                    </span>
+                                                    <p><?= $shortDescription ?></p>
+                                                <?php endif; ?>
+                                            </div>
+                                            <p class="sway-product-sold">
+                                                <?= $block->escapeHtml(__('Đã bán %1',($_item->getNumberSell() > 10) ? $_item->getNumberSell() : '10+' )) ?>
+                                            </p>
+                                            <a class="action primary sway-product-detail-btn" href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>">
+                                                <span>
+                                                    <?= $block->escapeHtml(__('Xem chi tiết')) ?>
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?= ($iterator == count($_productCollection) + 1) ? '</li>' : '' ?>
+                            <?php endforeach ?>
+                            </ol>
+                        </div>
+                        <?= $block->getChildBlock('toolbar')->setIsBottom(true)->toHtml() ?>
+                        <?php if (!$block->isRedirectToCartEnabled()): ?>
+                            <script type="text/x-magento-init">
+                            {
+                                "[data-role=tocart-form], .form.map.checkout": {
+                                    "catalogAddToCart": {}
+                                }
+                            }
+                            </script>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php if ($analyticStatus && $analyticId) {?>
+        <script>
+            require([
+                'jquery',
+                'mage/cookies'
+            ], function($) {
+                var analyticId = "<?=  /* @noEscape */$analyticId ?>";
+                (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+                    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+                    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+                    })(window,document,'script','https://www.google-analytics.com/analytics.js','wkga');
+
+                    wkga('create', analyticId, {'name':'seller'});
+                    wkga('seller.send', 'pageview');
+            });
+        </script>
+    <?php }?>
+<?php }  ?>

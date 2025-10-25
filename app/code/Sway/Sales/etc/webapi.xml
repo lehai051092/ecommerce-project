@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/voucher/search" method="GET">
+        <service class="Sway\Sales\Api\VoucherRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerGroupId" force="true">%customer_group_id%</parameter>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/voucher/:voucherCode" method="GET">
+        <service class="Sway\Sales\Api\VoucherRepositoryInterface" method="get"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+    </route>
+
+    <route url="/V1/cart-promotion/search" method="GET">
+        <service class="\Sway\Sales\Api\QuotePromotionRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerGroupId" force="true">%customer_group_id%</parameter>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/catalog-promotion/search" method="GET">
+        <service class="\Sway\Sales\Api\CatalogPromotionRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerGroupId" force="true">%customer_group_id%</parameter>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <!-- request refund order api -->
+    <route url="/V1/sale-request/order/:orderId/refund" method="POST">
+        <service class="Sway\Sales\Api\RequestOrderActionInterface" method="refund"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <!-- request cancel order api -->
+    <route url="/V1/sale-request/order/:orderId/cancel" method="POST">
+        <service class="Sway\Sales\Api\RequestOrderActionInterface" method="cancel"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <!-- request received order api -->
+    <route url="/V1/sale-request/order/:orderId/received" method="POST">
+        <service class="Sway\Sales\Api\RequestOrderActionInterface" method="received"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+</routes>

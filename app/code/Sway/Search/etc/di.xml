@@ -1,0 +1,4 @@
+<config  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Sway\Search\Api\SearchManagementInterface" type="Sway\Search\Model\SearchManagement"/>
+    <preference for="Magento\Search\Model\ResourceModel\Query" type="Sway\Search\Model\ResourceModel\Query"/>
+</config>

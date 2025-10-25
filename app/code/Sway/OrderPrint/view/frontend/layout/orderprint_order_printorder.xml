@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="print" />
+    <body>
+        <attribute name="class" value="sway-printorder"/>
+        <referenceContainer name="content">
+            <block class="Sway\OrderPrint\Block\Order\OrderPrint" name="order.print" template="Sway_OrderPrint::order/print.phtml">
+                <arguments>
+                    <argument name="order_id" xsi:type="string">order_id</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

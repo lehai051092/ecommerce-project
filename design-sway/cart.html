@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Cart</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="Cart" />
+    <meta name="keywords" content="Cart" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script>
+      (function(d)
+      {
+        var config = {
+            kitId: 'nxp0vhb',
+            scriptTimeout: 3000,
+            async: true,
+          },
+          h = d.documentElement,
+          t = setTimeout(function()
+          {
+            h.className = h.className.replace(/\\bwf-loading\b/g, '') + ' wf-inactive';
+          }, config.scriptTimeout),
+          tk = d.createElement('script'),
+          f = false,
+          s = d.getElementsByTagName('script')[0],
+          a;
+        h.className += ' wf-loading';
+        tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+        tk.async = true;
+        tk.onload = tk.onreadystatechange = function()
+        {
+          a = this.readyState;
+          if (f || (a && a != 'complete' && a != 'loaded')) return;
+          f = true;
+          clearTimeout(t);
+          try
+          {
+            Typekit.load(config);
+          }
+          catch (e)
+          {}
+        };
+        s.parentNode.insertBefore(tk, s);
+      })(document);
+
+    </script>
+  </head>
+  <body>
+    <div class="header">
+      <div class="d-flex justify-content-between align-items-center"><img class="logo" src="images/logo-small.png" />
+        <div class="search">
+          <input class="form-control search__input" placeholder="Tìm kiếm sản phẩm" /><span class="search__icon"></span>
+        </div>
+        <div class="menu">
+          <div class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img class="avatar" src="https://placehold.co/32" /><span class="name">Mikelodic</span></div>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+            <li>
+              <hr class="dropdown-divider" />
+            </li>
+            <li><a class="dropdown-item" href="#">Separated link</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid pt-4 px-3 px-md-6 cart-page">
+      <div class="d-flex">
+        <div class="orders">
+          <div class="order">
+            <div class="order__header d-flex justify-content-between align-items-center">
+              <div class="store-name d-flex align-items-center"><img src="images/icons/store.svg" alt="store-icon"><span class="t5-18sm">Miền Bắc, cửa hàng A</span></div>
+              <div class="voucher d-flex align-items-center" data-bs-toggle="modal" data-bs-target=".js-selectVoucher">
+                <div class="icon d-inline"><img src="images/icons/voucher.svg" alt="voucher-icon"><span class="quantity">1</span></div><span class="b1-16sm">Voucher ưu đãi</span>
+              </div>
+            </div>
+            <div class="order__item p-3">
+              <button class="btn-icon js-deleteItem"><img src="images/icons/trash.svg"></button><img class="thumb" src="https://placehold.co/100"><span class="name b1-16m pe-3">Sấu cam thảo</span>
+              <div class="size">
+                <select class="form-select">
+                  <option value="1" selected="selected">Hộp 250g</option>
+                  <option value="2">Hộp 500g</option>
+                </select>
+              </div>
+              <div class="quantity">
+                <button class="js-decrease-quantity" type="button">-</button>
+                <input value="1" disabled="disabled" />
+                <button class="js-decrease-quantity" type="button">+</button>
+              </div><span class="price b1-16r text-end">200.000đ</span><span class="amount b1-16sm text-end">200.000đ</span>
+            </div>
+            <div class="order__item p-3">
+              <button class="btn-icon js-deleteItem"><img src="images/icons/trash.svg"></button><img class="thumb" src="https://placehold.co/100"><span class="name b1-16m pe-3">Sấu cam thảo</span>
+              <div class="size">
+                <select class="form-select">
+                  <option value="1" selected="selected">Hộp 250g</option>
+                  <option value="2">Hộp 500g</option>
+                </select>
+              </div>
+              <div class="quantity">
+                <button class="js-decrease-quantity" type="button">-</button>
+                <input value="1" disabled="disabled" />
+                <button class="js-decrease-quantity" type="button">+</button>
+              </div><span class="price b1-16r text-end">200.000đ</span><span class="amount b1-16sm text-end">200.000đ</span>
+            </div>
+            <div class="order__item p-3">
+              <button class="btn-icon js-deleteItem"><img src="images/icons/trash.svg"></button><img class="thumb" src="https://placehold.co/100"><span class="name b1-16m pe-3">Sấu cam thảo</span>
+              <div class="size">
+                <select class="form-select">
+                  <option value="1" selected="selected">Hộp 250g</option>
+                  <option value="2">Hộp 500g</option>
+                </select>
+              </div>
+              <div class="quantity">
+                <button class="js-decrease-quantity" type="button">-</button>
+                <input value="1" disabled="disabled" />
+                <button class="js-decrease-quantity" type="button">+</button>
+              </div><span class="price b1-16r text-end">200.000đ</span><span class="amount b1-16sm text-end">200.000đ</span>
+            </div>
+          </div>
+          <div class="order active">
+            <div class="order__header d-flex justify-content-between align-items-center">
+              <div class="store-name d-flex align-items-center"><img src="images/icons/store.svg" alt="store-icon"><span class="t5-18sm">Miền Bắc, cửa hàng A</span></div>
+              <div class="voucher d-flex align-items-center" data-bs-toggle="modal" data-bs-target=".js-selectVoucher">
+                <div class="icon d-inline"><img src="images/icons/voucher.svg" alt="voucher-icon"><span class="quantity">1</span></div><span class="b1-16sm">Voucher ưu đãi</span>
+              </div>
+            </div>
+            <div class="order__item p-3">
+              <button class="btn-icon js-deleteItem"><img src="images/icons/trash.svg"></button><img class="thumb" src="https://placehold.co/100"><span class="name b1-16m pe-3">Sấu cam thảo</span>
+              <div class="size">
+                <select class="form-select">
+                  <option value="1" selected="selected">Hộp 250g</option>
+                  <option value="2">Hộp 500g</option>
+                </select>
+              </div>
+              <div class="quantity">
+                <button class="js-decrease-quantity" type="button">-</button>
+                <input value="1" disabled="disabled" />
+                <button class="js-decrease-quantity" type="button">+</button>
+              </div><span class="price b1-16r text-end">200.000đ</span><span class="amount b1-16sm text-end">200.000đ</span>
+            </div>
+            <div class="order__item p-3">
+              <button class="btn-icon js-deleteItem"><img src="images/icons/trash.svg"></button><img class="thumb" src="https://placehold.co/100"><span class="name b1-16m pe-3">Sấu cam thảo</span>
+              <div class="size">
+                <select class="form-select">
+                  <option value="1" selected="selected">Hộp 250g</option>
+                  <option value="2">Hộp 500g</option>
+                </select>
+              </div>
+              <div class="quantity">
+                <button class="js-decrease-quantity" type="button">-</button>
+                <input value="1" disabled="disabled" />
+                <button class="js-decrease-quantity" type="button">+</button>
+              </div><span class="price b1-16r text-end">200.000đ</span><span class="amount b1-16sm text-end">200.000đ</span>
+            </div>
+            <div class="order__item p-3">
+              <button class="btn-icon js-deleteItem"><img src="images/icons/trash.svg"></button><img class="thumb" src="https://placehold.co/100"><span class="name b1-16m pe-3">Sấu cam thảo</span>
+              <div class="size">
+                <select class="form-select">
+                  <option value="1" selected="selected">Hộp 250g</option>
+                  <option value="2">Hộp 500g</option>
+                </select>
+              </div>
+              <div class="quantity">
+                <button class="js-decrease-quantity" type="button">-</button>
+                <input value="1" disabled="disabled" />
+                <button class="js-decrease-quantity" type="button">+</button>
+              </div><span class="price b1-16r text-end">200.000đ</span><span class="amount b1-16sm text-end">200.000đ</span>
+            </div>
+          </div>
+        </div>
+        <div class="delivery-infos p-7">
+          <div class="delivery-info">
+            <div class="d-flex delivery-info__header mb-9"><img src="images/icons/store.svg" alt="store-icon"><span class="t5-18sm px-9 me-auto">Thông tin người nhận</span>
+              <button class="js-editDeliveryAddress"><span>Thay đổi</span><img class="ps-1" src="images/icons/edit.svg" alt="store-icon"></button>
+              <button class="d-none js-saveDeliveryAddress"><span>Lưu thay đổi</span></button>
+              <button class="d-none js-saveAddress"><span>Lưu thay đổi</span></button>
+            </div>
+            <div class="p-9 delivery-info__detail js-currentAddress">
+              <p class="mb-0 b1-16m"><span class="name">Nguyễn Thu Trang</span><span class="px-1">-</span><span class="phone">0346 528 721678</span></p>
+              <p class="b1-16r mb-0">Hoàng Văn Thái, P. Tân Phú, Q. 7, TP Hồ Chí Minh</p>
+            </div>
+            <div class="other-addresses js-otherAddress d-none">
+              <div class="address">
+                <input id="otherAddress1" type="radio" name="otherAddress" checked>
+                <label for="otherAddress1">
+                  <div class="d-flex">
+                    <div>
+                      <p><span class="name">Nguyễn Thu Trang</span><span class="px-1">-</span><span class="phone">0346 528 721678</span></p>
+                      <p>Hoàng Văn Thái, P. Tân Phú, Q. 7, TP Hồ Chí Minh</p>
+                    </div>
+                    <button class="btn-icon js-editAddress"><img src="images/icons/edit.svg"></button>
+                  </div>
+                </label>
+              </div>
+              <div class="address">
+                <input id="otherAddress2" type="radio" name="otherAddress">
+                <label for="otherAddress2">
+                  <div class="d-flex">
+                    <div>
+                      <p><span class="name">Nguyễn Thu Trang</span><span class="px-1">-</span><span class="phone">0346 528 721678</span></p>
+                      <p>Hoàng Văn Thái, P. Tân Phú, Q. 7, TP Hồ Chí Minh</p>
+                    </div>
+                    <button class="btn-icon js-editAddress"><img src="images/icons/edit.svg"></button>
+                  </div>
+                </label>
+              </div>
+              <div class="address">
+                <input id="otherAddress3" type="radio" name="otherAddress">
+                <label for="otherAddress3">
+                  <div class="d-flex">
+                    <div>
+                      <p><span class="name">Nguyễn Thu Trang</span><span class="px-1">-</span><span class="phone">0346 528 721678</span></p>
+                      <p>Hoàng Văn Thái, P. Tân Phú, Q. 7, TP Hồ Chí Minh</p>
+                    </div>
+                    <button class="btn-icon js-editAddress"><img src="images/icons/edit.svg"></button>
+                  </div>
+                </label>
+              </div>
+              <div class="address">
+                <input id="otherAddress4" type="radio" name="otherAddress">
+                <label for="otherAddress4">
+                  <div class="d-flex">
+                    <div>
+                      <p><span class="name">Nguyễn Thu Trang</span><span class="px-1">-</span><span class="phone">0346 528 721678</span></p>
+                      <p>Hoàng Văn Thái, P. Tân Phú, Q. 7, TP Hồ Chí Minh</p>
+                    </div>
+                    <button class="btn-icon js-editAddress"><img src="images/icons/edit.svg"></button>
+                  </div>
+                </label>
+              </div>
+              <div class="add-address">
+                <button class="js-add-address" type="button" data-bs-toggle="modal" data-bs-target=".js-addAddress">Thêm thông tin mới</button>
+              </div>
+            </div>
+            <div class="edit-address-form js-editAddressForm d-none">
+              <div class="content mb-3">
+                <input class="form-control input" placeholder="Họ và tên">
+              </div>
+              <div class="content mb-3">
+                <input class="form-control input" placeholder="Số điện thoại">
+              </div>
+              <p class="title">Địa chỉ nhận hàng</p>
+              <div class="content">
+                <button class="btn-open-address" type="button" data-bs-toggle="modal" data-bs-target=".js-selectNewAddress">Tỉnh/Thành phố, Quận/Huyện, Phường/Xã</button>
+              </div>
+              <div class="content address-detail mt-3">
+                <textarea class="form-control input" placeholder="Địa chỉ cụ thể"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="delivery-info">
+            <div class="d-flex delivery-info__header mb-9"><img src="images/icons/delivery.svg" alt="store-icon"><span class="t5-18sm px-9 me-auto">Đơn vị vận chuyển</span>
+              <button class="js-changeAddress"><span>Thay đổi</span><img class="ps-1" src="images/icons/edit.svg" alt="store-icon"></button>
+            </div>
+            <div class="p-9 delivery-info__detail">
+              <div class="d-flex justify-content-between mb-1">
+                <p class="mb-0 t5-18sm">Vận chuyển nhanh quốc tế</p>
+                <p class="mb-0 t4-20sm">15.000đ</p>
+              </div>
+              <p class="mb-9 b1-16sm">Standard Express</p>
+              <p class="b2-14r mb-0">Nhận hàng vào 27 Th06 - 4 Th07</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="payment d-flex">
+        <div class="payment__title t5-18sm">Phương thức thanh toán</div>
+        <div class="payment__detail">
+          <div class="d-flex payment-method">
+            <div class="item">
+              <input class="btn-check" id="cod" type="radio" name="paymentMethod" autocomplete="off">
+              <label for="cod"><span>Thanh toán tại nhà</span><img src="images/cod.png" alt="cod-icon"><img class="icon-check checked" src="images/icons/check-small.svg" alt="check-icon"><img class="icon-check un-check" src="images/icons/uncheck-small.svg" alt="check-icon"></label>
+            </div>
+            <div class="item">
+              <input class="btn-check" id="momo" type="radio" name="paymentMethod" autocomplete="off">
+              <label for="momo"><span>Ví điện tử</span><img src="images/momo.png" alt="momo-icon"><img class="icon-check checked" src="images/icons/check-small.svg" alt="check-icon"><img class="icon-check un-check" src="images/icons/uncheck-small.svg" alt="check-icon"></label>
+            </div>
+            <div class="item">
+              <input class="btn-check" id="vnpay" type="radio" name="paymentMethod" autocomplete="off">
+              <label for="vnpay"><span>Ví điện tử</span><img class="logo" src="images/vnpay.png" alt="vnpay-icon"><img class="icon-check checked" src="images/icons/check-small.svg" alt="check-icon"><img class="icon-check un-check" src="images/icons/uncheck-small.svg" alt="check-icon"></label>
+            </div>
+          </div>
+          <div class="notice p-7 b1-16sm">
+            <p>Đơn hàng của bạn sẽ được giao theo địa chỉ đã điền ở phía trên.</p>
+            <p>Quý khách vui lòng tham khảo thêm về:</p>
+            <ul>
+              <li>Chính sách vận chuyển</li>
+              <li>Chính sách đổi - trả hàng</li>
+              <li>Quy định và hình thức thanh toán</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="order-process d-flex mx-n6 mx-md-n6 px-3 px-md-6 py-7">
+        <div class="info d-flex justify-content-between">
+          <div class="left">
+            <div class="t5-18sm mb-3">Voucher</div>
+            <div class="t5-18r"><span class="t5-18sm me-1">5</span><span>sản phẩm</span></div>
+          </div>
+          <div class="right">
+            <div class="b1-16sm mb-3 text-end">Nhập voucher</div>
+            <div><span class="t5-18r pe-3">Tổng tiền</span><span class="t3-24sm">18.000.000đ</span></div>
+          </div>
+        </div>
+        <div class="action ps-3 my-auto">
+          <button class="btn">Đặt hàng</button>
+        </div>
+      </div>
+    </div>
+    <div class="js-addAddress modal modal-add-address modal-add-delivery" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Thêm địa chỉ mới</h5>
+          </div>
+          <div class="modal-body">
+            <div class="content mb-3">
+              <input class="form-control input" placeholder="Họ và tên">
+            </div>
+            <div class="content mb-3">
+              <input class="form-control input" placeholder="Số điện thoại">
+            </div>
+            <p class="title">Địa chỉ nhận hàng</p>
+            <div class="content">
+              <button class="btn-open-address" type="button" data-bs-toggle="modal" data-bs-target=".js-selectNewAddress">Tỉnh/Thành phố, Quận/Huyện, Phường/Xã</button>
+            </div>
+            <div class="content address-detail mt-3">
+              <textarea class="form-control input" placeholder="Địa chỉ cụ thể"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Trở lại</button>
+            <button class="btn" type="button" disabled>Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="js-selectNewAddress modal modal-new-address" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><img class="me-3" src="images/icons/back.svg">
+            <h5 class="modal-title" id="staticBackdropLabel">Thêm địa chỉ mới</h5>
+          </div>
+          <div class="modal-body">
+            <div class="content">
+              <ul class="nav nav-tabs" id="addressTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="provinces-tab" data-bs-toggle="tab" data-bs-target="#provinces" type="button" role="tab" aria-controls="provinces" aria-selected="true">Tỉnh/Thành phố</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="cities-tab" data-bs-toggle="tab" data-bs-target="#cities" type="button" role="tab" aria-controls="cities" aria-selected="false">Quận/Huyện</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="wards-tab" data-bs-toggle="tab" data-bs-target="#wards" type="button" role="tab" aria-controls="wards" aria-selected="false">Phường/Xã</button>
+                </li>
+              </ul>
+              <div class="tab-content" id="addressTabContent">
+                <div class="tab-pane fade show active" id="provinces" role="tabpanel" aria-labelledby="provinces-tab">
+                  <div class="address">
+                    <input id="province1" type="radio" name="province" checked>
+                    <label for="otherAddress1">Hà Nội</label>
+                  </div>
+                  <div class="address">
+                    <input id="province2" type="radio" name="province">
+                    <label for="province2">Hải Phòng</label>
+                  </div>
+                  <div class="address">
+                    <input id="province3" type="radio" name="province">
+                    <label for="province3">Hà Nam</label>
+                  </div>
+                  <div class="address">
+                    <input id="province4" type="radio" name="province">
+                    <label for="province4">Nam Định</label>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="cities" role="tabpanel" aria-labelledby="cities-tab">
+                  <div class="address">
+                    <input id="city1" type="radio" name="city" checked>
+                    <label for="city1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city2" type="radio" name="city">
+                    <label for="city2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city3" type="radio" name="city">
+                    <label for="city3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city4" type="radio" name="city">
+                    <label for="city4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city1" type="radio" name="city" checked>
+                    <label for="city1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city2" type="radio" name="city">
+                    <label for="city2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city3" type="radio" name="city">
+                    <label for="city3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city4" type="radio" name="city">
+                    <label for="city4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city1" type="radio" name="city" checked>
+                    <label for="city1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city2" type="radio" name="city">
+                    <label for="city2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city3" type="radio" name="city">
+                    <label for="city3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city4" type="radio" name="city">
+                    <label for="city4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city1" type="radio" name="city" checked>
+                    <label for="city1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city2" type="radio" name="city">
+                    <label for="city2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city3" type="radio" name="city">
+                    <label for="city3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city4" type="radio" name="city">
+                    <label for="city4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="wards" role="tabpanel" aria-labelledby="wards-tab">
+                  <div class="address">
+                    <input id="ward1" type="radio" name="ward" checked>
+                    <label for="ward1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="ward2" type="radio" name="ward">
+                    <label for="ward2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="ward3" type="radio" name="ward">
+                    <label for="ward3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="ward4" type="radio" name="ward">
+                    <label for="ward4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Trở lại</button>
+            <button class="btn" type="button" disabled>Hoàn thành</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="js-selectVoucher modal modal-select-voucher" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="staticBackdropLabel">Nhập mã ưu đãi</h5>
+          </div>
+          <div class="modal-body">
+            <div class="input-voucher d-flex">
+              <input class="input form-control not-border" placeholder="Nhập mã ưu đãi">
+              <button class="btn btn--fit ms-3" disabled>Áp dụng</button>
+            </div>
+            <div class="voucher-list mt-4">
+              <div class="voucher">
+                <input class="btn-check" id="voucher1" type="checkbox" name="voucher" autocomplete="off">
+                <label for="voucher1">
+                  <div class="d-flex"><img class="voucher__logo" src="images/voucher.png" alt="voucher-icon">
+                    <div class="voucher__detail mx-3">
+                      <p class="mb-0"><span class="b1-16sm">Voucher giảm giá 20K</span></p>
+                      <p class="b2-14r mb-0"><span class="me-1">HSD:</span><span>20/09/2023</span></p>
+                    </div>
+                    <div class="voucher__status"><img class="icon-check checked" src="images/icons/check-small.svg" alt="check-icon"><span>Đã áp dụng</span></div>
+                  </div>
+                </label>
+              </div>
+              <div class="voucher">
+                <input class="btn-check" id="voucher2" type="checkbox" name="voucher" autocomplete="off">
+                <label for="voucher2">
+                  <div class="d-flex"><img class="voucher__logo" src="images/voucher.png" alt="voucher-icon">
+                    <div class="voucher__detail mx-3">
+                      <p class="mb-0"><span class="b1-16sm">Voucher giảm giá 20K</span></p>
+                      <p class="b2-14r mb-0"><span class="me-1">HSD:</span><span>20/09/2023</span></p>
+                    </div>
+                    <div class="voucher__status"><img class="icon-check checked" src="images/icons/check-small.svg" alt="check-icon"><span>Đã áp dụng</span></div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Trở lại</button>
+            <button class="btn js-applyVoucher" type="button" data-bs-dismiss="modal">Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+  </body>
+</html>

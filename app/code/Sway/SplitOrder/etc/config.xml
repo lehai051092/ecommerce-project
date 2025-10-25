@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <sway_split_order>
+            <options>
+                <split_by_product_attribute>0</split_by_product_attribute>
+                <attributes>sku</attributes>
+                <split_by_shipping_address>1</split_by_shipping_address>
+                <split_by_shipping_method>1</split_by_shipping_method>
+                <split_by_product_location>1</split_by_product_location>
+            </options>
+            <module>
+                <enabled>1</enabled>
+            </module>
+        </sway_split_order>
+    </default>
+</config>

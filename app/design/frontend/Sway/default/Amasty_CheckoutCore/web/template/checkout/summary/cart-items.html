@@ -1,0 +1,54 @@
+<div class="block items-in-cart" data-bind="mageInit: {'collapsible':{'openedState': 'active', 'active': isItemsBlockExpanded()}}">
+    <div class="title" data-role="title">
+        <strong role="heading"><span data-bind="text: itemsQty()"></span>
+            <!-- ko if: itemsQty() == 1 -->
+            <!-- ko i18n: 'Item in Cart' --><!-- /ko -->
+            <!-- /ko -->
+            <!-- ko if: itemsQty() > 1 -->
+            <!-- ko i18n: 'Items in Cart' --><!-- /ko -->
+            <!-- /ko -->
+        </strong>
+    </div>
+    <div class="content minicart-items" data-role="content">
+        <div class="minicart-items-wrapper overflowed">
+            <ol class="minicart-items">
+                <!-- ko foreach: { data: itemGroups(), as: 'itemGroup' } -->
+                    <div class="minicart-items-group" data-bind="click: $parent.selectCartItemGroup.bind($parent, $data),
+                        'css': {'active': $parent.selectedGroup() && $parent.selectedGroup().group_code == itemGroup.group_code}">
+                        <div class="minicart-items-group-header">
+                            <div class="store-information">
+                                <!-- ko if: itemGroup.location_name -->
+                                    <span class="location" data-bind="text: itemGroup.location_name"></span>
+                                <!-- /ko -->
+                                <a class="store" data-bind="text: itemGroup.store_name, attr: { href:  itemGroup.shop_url}"></a>
+                            </div>
+                            <div class="store-coupon">
+                                <span class="coupon-counter">
+
+                                </span>
+                                <span class="label" data-bind="i18n: 'Nhập voucher'"></span>
+                            </div>
+                        </div>
+                        <!-- ko foreach: itemGroup.items -->
+                        <li class="product-item">
+                            <div class="product-item-wrapper" data-bind="'css': {'active': $parents[1].selectedItem() && $parents[1].selectedItem().item_id == $data.item_id}">
+                                <div class="product" data-bind="click: $parents[1].selectCartItem.bind($parents[1], $data), 'css': {'active': $parents[1].selectedItem() && $parents[1].selectedItem().item_id == $data.item_id}">
+                                    <!-- ko foreach: $parents[1].elems() -->
+                                    <!-- ko template: getTemplate() --><!-- /ko -->
+                                    <!-- /ko -->
+                                </div>
+                                <div class="messages" data-bind="css: {visible: $data.errorMessages}">
+                                    <!-- ko foreach: { data: $data.errorMessages, as: 'message' } -->
+                                    <div class="mage-error" data-bind="text: message"></div>
+                                    <!-- /ko -->
+                                </div>
+                            </div>
+                        </li>
+                        <!-- /ko -->
+                    </div>
+                <!-- /ko -->
+
+            </ol>
+        </div>
+    </div>
+</div>

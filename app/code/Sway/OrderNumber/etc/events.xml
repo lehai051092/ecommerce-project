@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sway_child_order_submit_before">
+        <observer name="Sway_OrderNumber::order_increment_id" instance="\Sway\OrderNumber\Observer\ChangeOrderIncrementId"/>
+    </event>
+    <event name="sales_order_invoice_save_before">
+        <observer name="Sway_OrderNumber::invoice_increment_id" instance="\Sway\OrderNumber\Observer\ChangeInvoiceIncrementId"/>
+    </event>
+    <event name="sales_order_creditmemo_save_before">
+        <observer name="Sway_OrderNumber::creditmemo_save_after" instance="Sway\OrderNumber\Observer\ChangeCreditmemoIncrementId" />
+    </event>
+    <event name="sales_order_shipment_save_before">
+        <observer name="Sway_OrderNumber::shipment_increment_id" instance="\Sway\OrderNumber\Observer\ChangeShipmentIncrementId"/>
+    </event>
+</config>

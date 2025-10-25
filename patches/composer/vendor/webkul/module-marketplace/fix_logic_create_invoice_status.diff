@@ -1,0 +1,49 @@
+diff --git a/Controller/Order/Invoice.php b/Controller/Order/Invoice.php
+index 187635f..10bde48 100644
+--- a/Controller/Order/Invoice.php
++++ b/Controller/Order/Invoice.php
+@@ -11,6 +11,8 @@
+ 
+ namespace Webkul\Marketplace\Controller\Order;
+ 
++use Sway\Checkout\Const\OrderStatus as ConstOrderStatus;
++
+ /**
+  * Webkul Marketplace Order Invoice Controller.
+  */
+@@ -29,7 +31,13 @@ class Invoice extends \Webkul\Marketplace\Controller\Order
+             if ($order = $this->_initOrder()) {
+                 $this->doInvoiceExecution($order);
+                 $this->doAdminShippingInvoiceExecution($order);
+-
++                if ($order->canShip()) {
++                    $order->setStatus(ConstOrderStatus::STATUS_NEED_CONFIRM );
++                } else {
++                    $order->setStatus(ConstOrderStatus::STATUS_DELIVERING );
++                }
++                $order->setState(ConstOrderStatus::STATES_PROCESSING );
++                $order->save();
+                 return $this->resultRedirectFactory->create()->setPath(
+                     '*/*/view',
+                     [
+@@ -102,7 +110,7 @@ class Invoice extends \Webkul\Marketplace\Controller\Order
+                         __('The order no longer exists.')
+                     );
+                 }
+-                
++
+                 if (!$order->canInvoice()) {
+                     throw new \Magento\Framework\Exception\LocalizedException(
+                         __('The order can\'t be invoice.')
+@@ -280,9 +288,9 @@ class Invoice extends \Webkul\Marketplace\Controller\Order
+                             $row->setShipmentId(implode(',', $shipmentIds));
+                         }
+                         if ($row->getShipmentId()) {
+-                            $row->setOrderStatus('complete');
++                            $row->setOrderStatus(ConstOrderStatus::STATUS_DELIVERING);
+                         } else {
+-                            $row->setOrderStatus('processing');
++                            $row->setOrderStatus(ConstOrderStatus::STATUS_NEED_CONFIRM);
+                         }
+                         $row->save();
+                     }

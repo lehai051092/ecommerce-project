@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <vnpay>
+                <active>1</active>
+                <api_base_url_live></api_base_url_live>
+                <api_base_url_sandbox>https://sandbox.vnpayment.vn/</api_base_url_sandbox>
+                <payment_url>https://pay.vnpay.vn/vpcpay.html</payment_url>
+                <payment_url_sandbox>https://sandbox.vnpayment.vn/paymentv2/vpcpay.html</payment_url_sandbox>
+                <hash_code_live backend_model="Magento\Config\Model\Config\Backend\Encrypted" />
+                <hash_code_sandbox backend_model="Magento\Config\Model\Config\Backend\Encrypted" />
+                <model>Sway\VNPAY\Model\VNPAY</model>
+                <order_status>pending</order_status>
+                <title>VNPAY</title>
+                <allowspecific>0</allowspecific>
+                <group>offline</group>
+                <min_order_amount>5000</min_order_amount>
+                <cancel_order_after>30</cancel_order_after>
+            </vnpay>
+        </payment>
+    </default>
+</config>

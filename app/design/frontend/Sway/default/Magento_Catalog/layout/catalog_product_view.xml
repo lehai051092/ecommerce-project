@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<page layout="2columns-right" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <move element="product.info.type" destination="alert.urls" before="-"/>
+        <move element="reviews.tab" destination="sidebar.additional" after="-" />
+        <move element="product.info.description" destination="product.info.main" after="-" />
+        <referenceBlock name="product.info.stock.sku" remove="true"/>
+        <referenceBlock name="catalog.compare.sidebar" remove="true"/>
+        <referenceBlock name="wishlist_sidebar" remove="true"/>
+        <referenceBlock name="sale.reorder.sidebar" remove="true"/>
+        <referenceBlock name="product.info.details" remove="true" />
+    </body>
+</page>

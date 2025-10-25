@@ -1,0 +1,19 @@
+<!--@subjectSố điểm của bạn trên {{var store.getFrontendName()}} đã được cập nhật@-->
+
+{{template config_path="design/email/header_template"}}
+
+{{depend message}}
+    {{var message|text}}
+{{/depend}}
+{{depend no_message}}
+    <p>Gửi {{var customer.name}},</p>
+    <p>Số điểm trong tài khoản đã được cập nhật bởi <a href="{{store url=""}}">{{var store.getFrontendName()}}</a>. </p>
+    Số điểm: <b>{{var transaction_amount}}</b><br>
+    Nội dung: {{var transaction_comment}}<br>
+    <br>
+    Cảm ơn,<br>
+    <strong>{{var store.getFrontendName()}}</strong>
+{{/depend}}
+<br><br>
+
+{{template config_path="design/email/footer_template"}}

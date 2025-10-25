@@ -1,0 +1,27 @@
+<?php
+/**
+ * @var \Magento\Catalog\Block\Product\View $block
+ */
+
+/** @var \Sway\PrepaymentDeposit\ViewModel\Product\PrepaymentDeposit $viewModel */
+$viewModel = $block->getViewModel();
+$product = $block->getProduct();
+$depositAmount = $viewModel->getDepositAmount($product);
+$depositAmountFormatted = $viewModel->formatPrice($depositAmount);
+
+?>
+<?php if ($depositAmount): ?>
+<div id="product-attribute-prepayment" class="deposit">
+    <strong class="label"><?= __('Cọc trước:') ?></strong>
+    <span class="price"></span>
+</div>
+<script type="text/x-magento-init">
+    {
+        "#product-attribute-prepayment": {
+            "Sway_PrepaymentDeposit/js/product/view/prepayment-deposit" : {
+                "unitPrice": <?= $depositAmount ?>
+            }
+        }
+    }
+</script>
+<?php endif; ?>

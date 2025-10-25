@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route method="GET" url="/V1/tickets">
+        <service class="Sway\TicketForm\Api\TicketManagementInterface" method="list"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route method="GET" url="/V1/topics">
+        <service class="Sway\TicketForm\Api\TicketManagementInterface" method="listTopic"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route method="POST" url="/V1/tickets">
+        <service class="Sway\TicketForm\Api\TicketManagementInterface" method="create"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route method="PUT" url="/V1/tickets/:ticket_id/upload-image" soapOperation="getSelf">
+        <service class="Sway\TicketForm\Api\TicketManagementInterface" method="uploadImageTicket"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route method="PUT" url="/V1/tickets/:ticket_id">
+        <service class="Sway\TicketForm\Api\TicketManagementInterface" method="updateTicket"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route method="POST" url="/V1/tickets/:ticketId/answer">
+        <service class="Sway\TicketForm\Api\TicketManagementInterface" method="answer"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route method="POST" url="/V1/tickets/:ticketId/close">
+        <service class="Sway\TicketForm\Api\TicketManagementInterface" method="close"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

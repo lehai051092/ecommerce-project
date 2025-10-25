@@ -1,0 +1,115 @@
+& when (@media-common = true) {
+    .catalog-product-view {
+        .product-location {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            padding-left: 15px;
+
+            #profileconnect {
+                font-weight: 600;
+                font-size: 20px;
+            }
+        }
+
+        .product-allow-shipping-methods {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            align-items: center;
+            margin-bottom: 12px;
+
+            .product-method-item {
+                border-radius: 5px;
+                border: 1px solid #E9EBF8;
+                background: #EFF4EC;
+                padding: 10px;
+
+                &:nth-child(n+1) {
+                    margin-right: 4px;
+                }
+
+                span {
+                    color: #63903c;
+                    font-weight: 600;
+                }
+
+                &:hover {
+                    cursor: pointer;
+                }
+            }
+        }
+
+        .product-policy {
+            display: flex;
+            justify-content: space-between;
+            border-width: 1px 0;
+            border-style: solid;
+            -o-border-image: linear-gradient(270deg, rgba(190, 166, 52, 0.1607843137), rgba(190, 166, 52, 0.5490196078), rgba(190, 166, 52, 0.1607843137)) 30;
+            border-image: -webkit-gradient(linear, right top, left top, from(rgba(190, 166, 52, 0.1607843137)), color-stop(rgba(190, 166, 52, 0.5490196078)), to(rgba(190, 166, 52, 0.1607843137))) 30;
+            border-image: linear-gradient(270deg, rgba(190, 166, 52, 0.1607843137), rgba(190, 166, 52, 0.5490196078), rgba(190, 166, 52, 0.1607843137)) 30;
+            background: -webkit-gradient(linear, right top, left top, from(rgba(252, 249, 236, 0)), color-stop(48.27%, #fcf9ec), to(rgba(252, 249, 236, 0)));
+            background: linear-gradient(270deg, rgba(252, 249, 236, 0) 0%, #fcf9ec 48.27%, rgba(252, 249, 236, 0) 100%);
+
+            p, a {
+                display: flex;
+                align-items: center;
+                font-size: 12px;
+                font-weight: 600;
+                padding: 12px;
+                margin-bottom: 0;
+
+                img {
+                    margin-right: 8px;
+                }
+
+                &:hover {
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+
+    .delivery-modal-wrapper {
+        .modal-inner-wrap {
+            width: fit-content;
+        }
+
+        .modal-footer, .modal-header {
+            display: none;
+        }
+
+        .modal-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 30px;
+
+            #delivery-modal {
+                font-weight: 700;
+                display: flex;
+                justify-content: space-between;
+                border-width: 1px 0;
+                border-style: solid;
+                -o-border-image: linear-gradient(270deg, rgba(190, 166, 52, 0.16078431), rgba(190, 166, 52, 0.54901961), rgba(190, 166, 52, 0.16078431)) 30;
+                border-image: -webkit-gradient(linear, right top, left top, from(rgba(190, 166, 52, 0.16078431)), color-stop(rgba(190, 166, 52, 0.54901961)), to(rgba(190, 166, 52, 0.16078431))) 30;
+                border-image: linear-gradient(270deg, rgba(190, 166, 52, 0.16078431), rgba(190, 166, 52, 0.54901961), rgba(190, 166, 52, 0.16078431)) 30;
+                background: -webkit-gradient(linear, right top, left top, from(rgba(252, 249, 236, 0)), color-stop(48.27%, #fcf9ec), to(rgba(252, 249, 236, 0)));
+                background: linear-gradient(270deg, rgba(252, 249, 236, 0) 0%, #fcf9ec 48.27%, rgba(252, 249, 236, 0) 100%);
+                
+                .delivery-estimate {
+                    font-weight: 400;
+                }
+            }
+        }
+    }
+
+    .sway-location-contain {
+        padding-bottom: 20px;
+        color: #63903c;
+
+        span {
+            font-weight: bold;
+        }
+    }
+}

@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="dove_express_create_bill" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="30">
+        <label>API Tạo Hoá Đơn</label>
+        <depends>
+            <field id="active_dove_express">1</field>
+        </depends>
+        <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Bật/Tắt</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <config_path>carriers/dove_express_create_bill/active</config_path>
+        </field>
+        <field id="api_endpoint" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="3" translate="label" type="text">
+            <label>Api Endpoint</label>
+            <config_path>carriers/dove_express_create_bill/api_endpoint</config_path>
+        </field>
+        <field id="interval_create_bill" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="5" translate="label" type="text">
+            <label>Khoảng thời gian lập lịch Tạo hóa đơn</label>
+            <config_path>carriers/dove_express_create_bill/interval_create_bill</config_path>
+            <comment>Trình lên lịch sẽ chạy thường xuyên như thế nào</comment>
+        </field>
+        <field id="number_of_executable_objects" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="9" translate="label" type="text">
+            <label>Số lượng đối tượng thực thi</label>
+            <config_path>carriers/dove_express_create_bill/number_of_executable_objects</config_path>
+        </field>
+        <field id="max_retry_times" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="9" translate="label" type="text">
+            <label>Số lần thử lại tối đa</label>
+            <config_path>carriers/dove_express_create_bill/max_retry_times</config_path>
+            <comment>Số lần thử tối đa để thử lại việc nhập bản ghi lỗi</comment>
+        </field>
+        <field id="c_bill_check" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="13" translate="label" type="select">
+            <label>Sử dụng ID bill DOVE hoặc Sway</label>
+            <source_model>Sway\DoveExpressShipping\Model\Config\Source\BillCheck</source_model>
+            <config_path>carriers/dove_express_create_bill/c_bill_check</config_path>
+            <comment>Nếu test thì nên sử dụng ID của DOVE.</comment>
+        </field>
+        <field id="c_ghi_chu_bat_buoc" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="17" translate="label" type="select">
+            <label>Ghi chú bắt buộc</label>
+            <source_model>Sway\DoveExpressShipping\Model\Config\Source\BillNote</source_model>
+            <config_path>carriers/dove_express_create_bill/c_ghi_chu_bat_buoc</config_path>
+        </field>
+        <field id="c_noi_dung" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="21" translate="label" type="text">
+            <label>Nội dung hàng hóa</label>
+            <config_path>carriers/dove_express_create_bill/c_noi_dung</config_path>
+        </field>
+        <field id="c_hinh_thuc_thanh_toan" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="25" translate="label" type="select">
+            <label>Hình thức thanh toán</label>
+            <source_model>Sway\DoveExpressShipping\Model\Config\Source\BillPayment</source_model>
+            <config_path>carriers/dove_express_create_bill/c_hinh_thuc_thanh_toan</config_path>
+        </field>
+    </group>
+</include>

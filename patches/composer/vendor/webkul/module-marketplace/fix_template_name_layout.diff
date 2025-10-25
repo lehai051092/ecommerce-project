@@ -1,0 +1,82 @@
+diff --git a/view/frontend/layout/marketplace_layout2_product_add.xml b/view/frontend/layout/marketplace_layout2_product_add.xml
+index 6c6da53..8632e4a 100644
+--- a/view/frontend/layout/marketplace_layout2_product_add.xml
++++ b/view/frontend/layout/marketplace_layout2_product_add.xml
+@@ -52,7 +52,7 @@
+             <uiComponent name="marketplace_crosssell_product_listing"/>
+         </referenceContainer>
+         <referenceContainer name="marketplace_product_add">
+-            <block class="Webkul\Marketplace\Block\Product\Create" ifconfig="google/analytics/active" name="product_view_optimization" template="Webkul_Marketplace::/product-view-optimization.phtml" cacheable="false"/>
++            <block class="Webkul\Marketplace\Block\Product\Create" ifconfig="google/analytics/active" name="product_view_optimization" template="Webkul_Marketplace::product/product-view-optimization.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Product\Create" name="marketplace_product_cart_limit" template="Webkul_Marketplace::product/allow_product_limit.phtml" ifconfig="marketplace/product_settings/allow_product_limit" cacheable="false">
+                 <arguments>
+                     <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>
+diff --git a/view/frontend/layout/marketplace_layout2_product_edit.xml b/view/frontend/layout/marketplace_layout2_product_edit.xml
+index ec4cb6d..57bbbb1 100644
+--- a/view/frontend/layout/marketplace_layout2_product_edit.xml
++++ b/view/frontend/layout/marketplace_layout2_product_edit.xml
+@@ -43,16 +43,16 @@
+             </block>
+         </referenceContainer>
+         <referenceContainer name="marketplace_product_related_product">
+-            <uiComponent name="marketplace_related_product_listing"/> 
++            <uiComponent name="marketplace_related_product_listing"/>
+         </referenceContainer>
+         <referenceContainer name="marketplace_product_upsell_product">
+-            <uiComponent name="marketplace_upsell_product_listing"/> 
++            <uiComponent name="marketplace_upsell_product_listing"/>
+         </referenceContainer>
+         <referenceContainer name="marketplace_product_crosssell_product">
+-            <uiComponent name="marketplace_crosssell_product_listing"/> 
++            <uiComponent name="marketplace_crosssell_product_listing"/>
+         </referenceContainer>
+         <referenceContainer name="marketplace_product_edit">
+-            <block class="Webkul\Marketplace\Block\Product\Create" ifconfig="google/analytics/active" name="product_view_optimization" template="product/product-view-optimization.phtml" cacheable="false"/>
++            <block class="Webkul\Marketplace\Block\Product\Create" ifconfig="google/analytics/active" name="product_view_optimization" template="Webkul_Marketplace::product/product-view-optimization.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Product\Create" name="marketplace_product_cart_limit" template="product/allow_product_limit.phtml" ifconfig="marketplace/product_settings/allow_product_limit" cacheable="false">
+                 <arguments>
+                     <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>
+@@ -69,7 +69,7 @@
+                     <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>
+                 </arguments>
+             </block>
+-            
++
+             <block class="Webkul\Marketplace\Block\Product\Edit\Variations\Config" name="marketplace_product_add_configurable" template="product/edit/super/config.phtml" cacheable="false">
+             <arguments>
+                     <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>
+diff --git a/view/frontend/layout/marketplace_product_add.xml b/view/frontend/layout/marketplace_product_add.xml
+index 5479b1f..267d0b2 100644
+--- a/view/frontend/layout/marketplace_product_add.xml
++++ b/view/frontend/layout/marketplace_product_add.xml
+@@ -55,7 +55,7 @@
+             <uiComponent name="marketplace_crosssell_product_listing"/>
+         </referenceContainer>
+         <referenceContainer name="marketplace_product_add">
+-            <block class="Webkul\Marketplace\Block\Product\Create" ifconfig="google/analytics/active" name="product_view_optimization" template="product/product-view-optimization.phtml" cacheable="false"/>
++            <block class="Webkul\Marketplace\Block\Product\Create" ifconfig="google/analytics/active" name="product_view_optimization" template="Webkul_Marketplace::product/product-view-optimization.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Product\Create" name="marketplace_product_cart_limit" template="product/allow_product_limit.phtml" ifconfig="marketplace/product_settings/allow_product_limit" cacheable="false">
+                   <arguments>
+                     <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>
+diff --git a/view/frontend/layout/marketplace_product_edit.xml b/view/frontend/layout/marketplace_product_edit.xml
+index 1fe7c01..60f729b 100644
+--- a/view/frontend/layout/marketplace_product_edit.xml
++++ b/view/frontend/layout/marketplace_product_edit.xml
+@@ -13,7 +13,7 @@
+ <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+     <update handle="customer_account"/>
+     <update handle="marketplace_styles"/>
+-    <head>    
++    <head>
+         <css src="jquery/fileUploader/css/jquery.fileupload-ui.css"/>
+     </head>
+     <body>
+@@ -55,7 +55,7 @@
+             <uiComponent name="marketplace_crosssell_product_listing"/>
+         </referenceContainer>
+         <referenceContainer name="marketplace_product_edit">
+-            <block class="Webkul\Marketplace\Block\Product\Create" ifconfig="google/analytics/active" name="product_view_optimization" template="product/product-view-optimization.phtml" cacheable="false"/>
++            <block class="Webkul\Marketplace\Block\Product\Create" ifconfig="google/analytics/active" name="product_view_optimization" template="Webkul_Marketplace::product/product-view-optimization.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Product\Create" name="marketplace_product_cart_limit" template="product/allow_product_limit.phtml" ifconfig="marketplace/product_settings/allow_product_limit" cacheable="false">
+                   <arguments>
+                     <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>

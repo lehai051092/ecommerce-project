@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Product detail</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="Product detail" />
+    <meta name="keywords" content="Product detail" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script>
+      (function(d)
+      {
+        var config = {
+            kitId: 'nxp0vhb',
+            scriptTimeout: 3000,
+            async: true,
+          },
+          h = d.documentElement,
+          t = setTimeout(function()
+          {
+            h.className = h.className.replace(/\\bwf-loading\b/g, '') + ' wf-inactive';
+          }, config.scriptTimeout),
+          tk = d.createElement('script'),
+          f = false,
+          s = d.getElementsByTagName('script')[0],
+          a;
+        h.className += ' wf-loading';
+        tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+        tk.async = true;
+        tk.onload = tk.onreadystatechange = function()
+        {
+          a = this.readyState;
+          if (f || (a && a != 'complete' && a != 'loaded')) return;
+          f = true;
+          clearTimeout(t);
+          try
+          {
+            Typekit.load(config);
+          }
+          catch (e)
+          {}
+        };
+        s.parentNode.insertBefore(tk, s);
+      })(document);
+
+    </script>
+  </head>
+  <body>
+    <div class="header">
+      <div class="d-flex justify-content-between align-items-center"><img class="logo" src="images/logo-small.png" />
+        <div class="search">
+          <input class="form-control search__input" placeholder="Tìm kiếm sản phẩm" /><span class="search__icon"></span>
+        </div>
+        <div class="menu">
+          <div class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img class="avatar" src="https://placehold.co/32" /><span class="name">Mikelodic</span></div>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+            <li>
+              <hr class="dropdown-divider" />
+            </li>
+            <li><a class="dropdown-item" href="#">Separated link</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid my-3 px-3 px-lg-6">
+      <!-- Breadcrumb-->
+      <nav style="--bs-breadcrumb-divider: '/';" aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a class="text-underbar" href="top.html">Trang chủ</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Ô mai chanh gừng</li>
+        </ol>
+      </nav>
+      <!-- ./Breadcrumb-->
+    </div>
+    <div class="container-fluid row px-3 px-md-6 product-detail">
+      <div class="col-12 col-lg-4 px-0 product-images">
+        <div class="d-flex slide flex-column-reverse flex-lg-row">
+          <div class="slide--small d-flex flex-row flex-lg-column me-0 me-lg-3 mt-3 mt-lg-0"><img src="https://placehold.co/60"><img src="https://placehold.co/60"><img src="https://placehold.co/60"><img src="https://placehold.co/60"><img src="https://placehold.co/60"></div>
+          <div class="slide--large"><img src="https://placehold.co/348"></div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-5 px-0 px-lg-5 content mt-4 mt-lg-0">
+        <div class="content__title d-flex justify-content-between mb-1"><span class="t3-24sm">Ô mai chanh gừng</span>
+          <button class="btn-icon js-favorite-product"><img src="images/icons/heart-fill.svg"></button>
+        </div>
+        <div class="d-flex align-items-center flex-wrap">
+          <div class="bonus-coin p-1 d-inline-block">+<span class="px-1">300</span>xu<img class="ps-1" src="images/icons/coin.svg" /></div>
+          <p class="mb-0 mx-7"><span class="b1-16sm me-1">10</span><span class="b1-16r">đã bán</span></p>
+          <div class="d-flex mt-3 mt-lg-0">
+            <div class="vote"><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="2" /><img class="js-handle-vote" src="images/icons/star.svg" data-value="3" /><img class="js-handle-vote" src="images/icons/star.svg" data-value="4" /><img class="js-handle-vote" src="images/icons/star.svg" data-value="5" /><img class="js-handle-vote" src="images/icons/star.svg" data-value="6" />
+            </div>
+            <p class="mb-0 ms-2"><span class="b1-16sm me-1">2</span><span class="b1-16r">đánh giá</span></p>
+          </div>
+        </div>
+        <p class="t2-32sm my-4">100.000đ</p>
+        <form>
+          <div class="d-flex flex-wrap">
+            <div class="category me-8">
+              <p class="b1-16r mb-2">Phân loại</p>
+              <select class="form-select">
+                <option value="1" selected="selected">Hộp 250g</option>
+                <option value="2">Hộp 500g</option>
+              </select>
+            </div>
+            <div class="amount mt-3 mt-lg-0">
+              <p class="b1-16r mb-2">Số lượng</p>
+              <div class="d-flex align-items-center">
+                <div class="quantity">
+                  <button class="js-decrease-quantity" type="button">-</button>
+                  <input value="1" disabled="disabled" />
+                  <button class="js-decrease-quantity" type="button">+</button>
+                </div>
+                <div class="inventory ms-3"><span class="b1-16r">Tồn:</span><span class="b1-16sm ps-1">100</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="location"><img src="images/icons/location.svg" alt=""><span class="b1-16m">Miền Bắc, cửa hàng A</span></div>
+          <div class="policy mt-2 px-0 px-lg-3 mb-4 d-flex justify-content-between">
+            <p class="mb-0"><img src="images/icons/delivery.svg" alt=""><span class="c1-12sm">Giao hàng trong 2-3 ngày</span></p>
+            <a href="#">
+              <p class="mb-0"><img src="images/icons/transfer.svg" alt=""><span class="c1-12sm">Hoàn tiền khi trả hàng</span></p>
+            </a>
+          </div>
+          <div class="action d-flex justify-content-between justify-content-lg-start">
+            <button class="btn btn--fit btn-secondary me-7" type="button" data-bs-toggle="modal" data-bs-target=".js-selectAddress">Thêm vào giỏ</button>
+            <button class="btn btn--fit">Mua ngay</button>
+          </div>
+        </form>
+        <div class="detail-info mt-6">
+          <div class="detail-info__title t5-18sm mb-7">Chi tiết sản phẩm</div>
+          <div class="block mb-3">
+            <div class="detail-info__subtitle b1-16sm">Thành phần:</div>
+            <div class="detail-info__content b1-16r">Sấu chín tươi (> 60%), đường kính, muối ăn, ớt; chất điều chỉnh độ acid: INS330; chất làm rắn chắc: INS509; chất bảo quản: INS211, INS202.</div>
+          </div>
+          <div class="block mb-3">
+            <div class="detail-info__subtitle b1-16sm">Đặc điểm nổi bật:</div>
+            <div class="detail-info__content b1-16r"></div>
+          </div>
+          <div class="block mb-3">
+            <div class="detail-info__subtitle b1-16sm">Các giải pháp quà phù hợp:</div>
+            <ul class="detail-info__content b1-16r">
+              <li>Quà tặng sinh nhật</li>
+              <li>Quà tặng mẹ/ bạn gái/</li>
+              <li>Quà tặng đối tác/ đồng nghiệp</li>
+              <li>Quà tặng du lịch</li>
+              <li>Xem thêm: Các gói giải pháp quà tặng</li>
+            </ul>
+          </div>
+          <div class="block mb-3">
+            <div class="detail-info__subtitle b1-16sm">Cách dùng sản phẩm sấu chín:</div>
+            <div class="detail-info__content b1-16r">Thưởng thức trực tiếp, ngon hơn khi thưởng thức cùng trà nóng.</div>
+          </div>
+          <div class="block mb-3">
+            <div class="detail-info__subtitle b1-16sm">Đối tượng sử dụng:</div>
+            <div class="detail-info__content b1-16r">Sản phẩm sấu chín phù hợp với mọi lứa tuổi</div>
+          </div>
+          <div class="block mb-3">
+            <div class="detail-info__subtitle b1-16sm">Quy trình sản xuất sản phẩm:</div>
+            <div class="detail-info__content b1-16r">Được sản xuất trong nhà máy Hồng Lam với dây chuyền hiện đại, hoạt động theo quy trình khép kín, đảm bảo tiêu chuẩn chất lượng quốc tế ISO 22000 về quản lý an toàn vệ sinh thực phẩm.</div>
+          </div>
+          <div class="block mb-3">
+            <div class="detail-info__subtitle b1-16sm">Hướng dẫn bảo quản:</div>
+            <div class="detail-info__content b1-16r">Bảo quản nơi khô ráo thoáng mát, tránh ánh sáng, đậy kín nắp hộp sau mỗi lần dùng</div>
+          </div>
+          <div class="block mb-3">
+            <div class="detail-info__subtitle b1-16sm">Liên hệ mua hàng:</div>
+            <div class="detail-info__content b1-16r">Hotline: 19008122 hoặc 02432056257 / 0988616086 / 0947299159- Hệ thống cửa hàng: Hệ thống cửa hàng Hồng Lam- Hệ thống siêu thị Big C, Lottte Mart, AEON Mall, Winmart, T-mart,..</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-3 review b1-16sm px-7 py-3 mb-4 mb-lg-0">
+        <div class="wrapper">
+          <p class="review__title t5-18sm mb-3">Đánh giá từ khách hàng</p>
+          <div class="review__filter d-flex flex-wrap">
+            <div class="filter-item pointer active">Tất cả (5)</div>
+            <div class="filter-item pointer">5 sao (3)</div>
+            <div class="filter-item pointer">4 sao (3)</div>
+            <div class="filter-item pointer">3 sao (3)</div>
+            <div class="filter-item pointer">2 sao (3)</div>
+            <div class="filter-item pointer">Hình ảnh (3)</div>
+          </div>
+          <div class="review__content">
+            <div class="reviewer d-flex"><img class="reviewer__avatar me-3" src="https://placehold.co/40">
+              <div class="me-2">
+                <div class="reviewer__name b1-16m">Nguyen, Shane</div>
+                <div class="vote"><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="2" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="3" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="4" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="5" /><img class="js-handle-vote" src="images/icons/star.svg" data-value="6" />
+                </div>
+              </div><span class="c1-12r">24/06/2023</span>
+            </div>
+            <p class="b2-14r mb-7">nước hồng sâm dễ uống, lại tốt cho sức khỏe, mua làm quà cũng ok đó, có điều kiện nên mua sử dụng nha</p>
+            <div class="d-flex flex-wrap image-feedback"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"></div>
+          </div>
+          <div class="review__content">
+            <div class="reviewer d-flex"><img class="reviewer__avatar me-3" src="https://placehold.co/40">
+              <div class="me-2">
+                <div class="reviewer__name b1-16m">Nguyen, Shane</div>
+                <div class="vote"><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="2" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="3" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="4" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="5" /><img class="js-handle-vote" src="images/icons/star.svg" data-value="6" />
+                </div>
+              </div><span class="c1-12r">24/06/2023</span>
+            </div>
+            <p class="b2-14r mb-7">nước hồng sâm dễ uống, lại tốt cho sức khỏe, mua làm quà cũng ok đó, có điều kiện nên mua sử dụng nha</p>
+            <div class="d-flex flex-wrap image-feedback"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"></div>
+          </div>
+          <div class="review__content">
+            <div class="reviewer d-flex"><img class="reviewer__avatar me-3" src="https://placehold.co/40">
+              <div class="me-2">
+                <div class="reviewer__name b1-16m">Nguyen, Shane</div>
+                <div class="vote"><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="2" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="3" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="4" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="5" /><img class="js-handle-vote" src="images/icons/star.svg" data-value="6" />
+                </div>
+              </div><span class="c1-12r">24/06/2023</span>
+            </div>
+            <p class="b2-14r mb-7">nước hồng sâm dễ uống, lại tốt cho sức khỏe, mua làm quà cũng ok đó, có điều kiện nên mua sử dụng nha</p>
+            <div class="d-flex flex-wrap image-feedback"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"></div>
+          </div>
+          <div class="review__content">
+            <div class="reviewer d-flex"><img class="reviewer__avatar me-3" src="https://placehold.co/40">
+              <div class="me-2">
+                <div class="reviewer__name b1-16m">Nguyen, Shane</div>
+                <div class="vote"><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="2" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="3" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="4" /><img class="js-handle-vote" src="images/icons/star-fill.svg" data-value="5" /><img class="js-handle-vote" src="images/icons/star.svg" data-value="6" />
+                </div>
+              </div><span class="c1-12r">24/06/2023</span>
+            </div>
+            <p class="b2-14r mb-7">nước hồng sâm dễ uống, lại tốt cho sức khỏe, mua làm quà cũng ok đó, có điều kiện nên mua sử dụng nha</p>
+            <div class="d-flex flex-wrap image-feedback"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"><img src="https://placehold.co/54"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cart d-flex align-items-center">
+      <button class="btn btn-icon position-relative" type="button"><img src="images/icons/cart.svg" alt=""><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">1<span class="visually-hidden">unread messages</span></span></button><span class="mx-3 content">Bạn đang có 1 sản phẩm</span><a href="">Xem ngay</a>
+    </div>
+    <div class="js-loginModal modal modal-require-login fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="staticBackdropLabel">Đăng nhập để tiếp tục nhé.</h5>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="form-floating mb-3">
+                <input class="input form-control" type="email" placeholder="sssss">
+                <label>Email</label>
+              </div>
+              <div class="form-floating mb-3 js-password-input">
+                <input class="input form-control" placeholder="Mật khẩu" type="password" />
+                <div class="icon eye eye--open"></div>
+                <label>Mật khẩu</label>
+              </div>
+              <p>Bạn chưa có tài khoản?<a href="">Đăng kí ngay</a></p>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Để sau</button>
+            <button class="btn" type="button" disabled>Đăng nhập</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="js-selectAddress modal modal-select-address fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="staticBackdropLabel">Chọn địa chỉ giao hàng</h5>
+          </div>
+          <div class="modal-body">
+            <div class="content">
+              <div class="current-address js-currentAddress">
+                <p>Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</p>
+                <button class="js-selectOtherAddress">Chọn địa chỉ khác</button>
+              </div>
+              <div class="other-addresses js-otherAddresses d-none">
+                <div class="address">
+                  <input id="otherAddress1" type="radio" name="otherAddress" checked>
+                  <label for="otherAddress1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                </div>
+                <div class="address">
+                  <input id="otherAddress2" type="radio" name="otherAddress">
+                  <label for="otherAddress2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                </div>
+                <div class="address">
+                  <input id="otherAddress3" type="radio" name="otherAddress">
+                  <label for="otherAddress3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                </div>
+                <div class="address">
+                  <input id="otherAddress4" type="radio" name="otherAddress">
+                  <label for="otherAddress4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                </div>
+                <div class="add-new-address">
+                  <button type="button" data-bs-toggle="modal" data-bs-target=".js-addAddress">Thêm địa chỉ mới</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Bỏ qua</button>
+            <button class="btn" type="button" disabled>Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="js-addAddress modal modal-add-address" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><img class="me-3" src="images/icons/back.svg">
+            <h5 class="modal-title">Thêm địa chỉ mới</h5>
+          </div>
+          <div class="modal-body">
+            <div class="content">
+              <button class="btn-open-address" type="button" data-bs-toggle="modal" data-bs-target=".js-selectNewAddress">Tỉnh/Thành phố, Quận/Huyện, Phường/Xã</button>
+            </div>
+            <div class="content address-detail mt-3">
+              <textarea class="form-control input" placeholder="Địa chỉ cụ thể"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Trở lại</button>
+            <button class="btn" type="button" disabled>Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="js-selectNewAddress modal modal-new-address" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><img class="me-3" src="images/icons/back.svg">
+            <h5 class="modal-title" id="staticBackdropLabel">Thêm địa chỉ mới</h5>
+          </div>
+          <div class="modal-body">
+            <div class="content">
+              <ul class="nav nav-tabs" id="addressTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="provinces-tab" data-bs-toggle="tab" data-bs-target="#provinces" type="button" role="tab" aria-controls="provinces" aria-selected="true">Tỉnh/Thành phố</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="cities-tab" data-bs-toggle="tab" data-bs-target="#cities" type="button" role="tab" aria-controls="cities" aria-selected="false">Quận/Huyện</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="wards-tab" data-bs-toggle="tab" data-bs-target="#wards" type="button" role="tab" aria-controls="wards" aria-selected="false">Phường/Xã</button>
+                </li>
+              </ul>
+              <div class="tab-content" id="addressTabContent">
+                <div class="tab-pane fade show active" id="provinces" role="tabpanel" aria-labelledby="provinces-tab">
+                  <div class="address">
+                    <input id="province1" type="radio" name="province" checked>
+                    <label for="otherAddress1">Hà Nội</label>
+                  </div>
+                  <div class="address">
+                    <input id="province2" type="radio" name="province">
+                    <label for="province2">Hải Phòng</label>
+                  </div>
+                  <div class="address">
+                    <input id="province3" type="radio" name="province">
+                    <label for="province3">Hà Nam</label>
+                  </div>
+                  <div class="address">
+                    <input id="province4" type="radio" name="province">
+                    <label for="province4">Nam Định</label>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="cities" role="tabpanel" aria-labelledby="cities-tab">
+                  <div class="address">
+                    <input id="city1" type="radio" name="city" checked>
+                    <label for="city1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city2" type="radio" name="city">
+                    <label for="city2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city3" type="radio" name="city">
+                    <label for="city3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city4" type="radio" name="city">
+                    <label for="city4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city1" type="radio" name="city" checked>
+                    <label for="city1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city2" type="radio" name="city">
+                    <label for="city2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city3" type="radio" name="city">
+                    <label for="city3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city4" type="radio" name="city">
+                    <label for="city4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city1" type="radio" name="city" checked>
+                    <label for="city1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city2" type="radio" name="city">
+                    <label for="city2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city3" type="radio" name="city">
+                    <label for="city3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city4" type="radio" name="city">
+                    <label for="city4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city1" type="radio" name="city" checked>
+                    <label for="city1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city2" type="radio" name="city">
+                    <label for="city2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city3" type="radio" name="city">
+                    <label for="city3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="city4" type="radio" name="city">
+                    <label for="city4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="wards" role="tabpanel" aria-labelledby="wards-tab">
+                  <div class="address">
+                    <input id="ward1" type="radio" name="ward" checked>
+                    <label for="ward1">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="ward2" type="radio" name="ward">
+                    <label for="ward2">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="ward3" type="radio" name="ward">
+                    <label for="ward3">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                  <div class="address">
+                    <input id="ward4" type="radio" name="ward">
+                    <label for="ward4">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Trở lại</button>
+            <button class="btn" type="button" disabled>Hoàn thành</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/input-password.js"></script>
+    <script src="js/product-detail.js"></script>
+  </body>
+</html>

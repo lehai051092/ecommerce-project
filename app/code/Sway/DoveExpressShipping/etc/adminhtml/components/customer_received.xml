@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="dove_express_customer_received" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="30">
+        <label>Kiểm tra tình trạng khách nhận hàng</label>
+        <depends>
+            <field id="active_dove_express">1</field>
+        </depends>
+        <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Bật/Tắt</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <config_path>carriers/dove_express_customer_received/active</config_path>
+        </field>
+        <field id="expire_period" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Thời gian chờ xác nhận</label>
+            <config_path>carriers/dove_express_customer_received/expire_period</config_path>
+        </field>
+        <field id="interval_customer_received" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="9" translate="label" type="text">
+            <label>Khoảng thời gian lập lịch theo dõi khách nhận hàng</label>
+            <config_path>carriers/dove_express_customer_received/interval_customer_received</config_path>
+            <comment>Trình lên lịch sẽ chạy thường xuyên như thế nào</comment>
+        </field>
+    </group>
+</include>

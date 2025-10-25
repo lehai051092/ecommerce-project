@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Sway\Api\Banner\BannerInterface" type="Sway\Api\Model\Api\Banner"/>
+    <preference for="Sway\Api\Store\StoreInterface" type="Sway\Api\Model\Api\Store"/>
+    <preference for="Sway\Api\Product\ProductInterface" type="Sway\Api\Model\Api\Product"/>
+    <preference for="Sway\Api\Review\ReviewInterface" type="Sway\Api\Model\Api\Review"/>
+    <preference for="Sway\Api\Api\ConfigInterface" type="Sway\Api\Model\Api\Config"/>
+    <preference for="Sway\Api\Search\SearchInterface" type="Sway\Api\Model\Api\Search"/>
+    <preference for="Sway\Api\Cart\CartInterface" type="Sway\Api\Model\Api\Cart"/>
+    <preference for="Sway\Api\Api\ShippingInformationManagementInterface" type="Sway\Api\Model\Api\ShippingInformationManagement"/>
+    <preference for="Sway\Api\Order\OrderHistoryInterface" type="Sway\Api\Model\Order\OrderHistory"/>
+    <preference for="Sway\Api\Seller\SellerInterface" type="Sway\Api\Model\Api\Seller"/>
+    <preference for="Sway\Api\Customer\CustomerInterface" type="Sway\Api\Model\Api\Customer"/>
+    <preference for="Sway\Api\HashTag\HashTagInterface" type="Sway\Api\Model\Api\HashTag"/>
+    <preference for="Sway\Api\Category\CategoryInterface" type="Sway\Api\Model\Api\Category"/>
+    <preference for="Sway\Api\Reward\RewardsInterface" type="Sway\Api\Model\Api\Reward"/>
+    <preference for="Sway\Api\Api\ReportInterface" type="Sway\Api\Model\Report"/>
+</config>

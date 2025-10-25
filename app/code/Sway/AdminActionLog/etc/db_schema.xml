@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+	<table name="sway_adminactionlog_log" resource="default" engine="innodb" comment="sway_adminactionlog_log Table">
+		<column xsi:type="int" name="log_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Entity Id"/>
+		<constraint xsi:type="primary" referenceId="PRIMARY">
+			<column name="log_id"/>
+		</constraint>
+		<column name="name" nullable="true" xsi:type="varchar" comment="name" length="255"/>
+		<index referenceId="SWAY_ADMINACTIONLOG_LOG_NAME" indexType="btree">
+			<column name="name"/>
+		</index>
+		<column name="action" nullable="true" xsi:type="varchar" comment="action" length="255"/>
+		<index referenceId="SWAY_ADMINACTIONLOG_LOG_ACTION" indexType="btree">
+			<column name="action"/>
+		</index>
+		<column name="detail" nullable="true" xsi:type="text" comment="detail"/>
+		<column name="created_at" nullable="true" xsi:type="datetime" comment="created_at" default="CURRENT_TIMESTAMP"/>
+		<column name="updated_at" nullable="true" xsi:type="datetime" comment="updated_at" default="CURRENT_TIMESTAMP" on_update="true"/>
+	</table>
+</schema>

@@ -1,0 +1,18 @@
+<?php
+/**
+ * @var $block \Magento\Sales\Block\Order\Info
+ * @var $escaper \Magento\Framework\Escaper
+ */
+?>
+
+<?php $_order = $block->getOrder() ?>
+<?php if (!empty($_order->getSwayOrderComments())): ?>
+    <div class="block-title">
+        <strong><?= /* @noEscape */ __('Order Note') ?></strong>
+    </div>
+    <div class="box box-order-comments-method">
+        <div class="box-content sway-order-comments-box">
+            <?= /* @noEscape */ $escaper->escapeHtml(nl2br($block->getOrder()->getSwayOrderComments())); ?>
+        </div>
+    </div>
+<?php endif; ?>

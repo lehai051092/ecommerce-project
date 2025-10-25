@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Catalog\Block\Adminhtml\Product\Edit\Action\Attribute\Tab\Attributes">
+        <arguments>
+            <argument name="excludeFields" xsi:type="array">
+                <item name="9" xsi:type="string">sway_dove_express_pickup_store</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Catalog\Controller\Adminhtml\Product\Initialization\Helper">
+        <plugin name="save_sway_dove_express_pickup_store_in_product" type="Sway\DoveExpressShipping\Plugin\Catalog\Controller\Adminhtml\Product\InitializationPlugin" sortOrder="13" />
+    </type>
+
+
+    <type name="Sway\DoveExpressShipping\Ui\DataProvider\History\Listing\HistoryDataProvider">
+        <arguments>
+            <argument name="addFieldStrategies" xsi:type="array">
+                <item name="agency" xsi:type="object">Sway\DoveExpressShipping\Ui\DataProvider\Bill\AddIncrementIdFieldToCollection</item>
+            </argument>
+            <argument name="addFilterStrategies" xsi:type="array">
+                <item name="agency" xsi:type="object">Sway\DoveExpressShipping\Ui\DataProvider\Bill\AddIncrementIdFieldToGrid</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sales_order" resource="sales" engine="innodb" comment="Sales Flat Order">
+        <column xsi:type="decimal" name="discount_coupon_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Discount Coupon Amount"/>
+        <column xsi:type="decimal" name="discount_point_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Discount Point Amount"/>
+    </table>
+</schema>

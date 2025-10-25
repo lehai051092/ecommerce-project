@@ -1,0 +1,65 @@
+diff --git a/vendor/webkul/module-marketplace/Observer/SalesOrderInvoiceSaveAfterObserver.php b/vendor/webkul/module-marketplace/Observer/SalesOrderInvoiceSaveAfterObserver.php
+index 0ae6ad99..b9b2fc69 100644
+--- a/vendor/webkul/module-marketplace/Observer/SalesOrderInvoiceSaveAfterObserver.php
++++ b/vendor/webkul/module-marketplace/Observer/SalesOrderInvoiceSaveAfterObserver.php
+@@ -310,9 +310,8 @@ class SalesOrderInvoiceSaveAfterObserver implements ObserverInterface
+                 'order_item_id',
+                 ['in' => $sellerInvoicedItems]
+             )
+-            ->addFieldToFilter('magerealorder_id', ['neq' => 0])
++            ->addFieldToFilter('magerealorder_id', ['neq' => ''])
+             ->addFieldToSelect('entity_id');
+-
+             $saleslistIds = $collection1->getData();
+ 
+             $fetchsale = $this->saleslistFactory->create()
+@@ -366,6 +365,7 @@ class SalesOrderInvoiceSaveAfterObserver implements ObserverInterface
+                     $codCharges = $codCharges + ($appliedCodCharges * $invoiceQty);
+                 }
+             }
++
+             $shippingCharges = $info->getShippingCharges();
+             //$totalCod = 0;
+ 
+@@ -382,6 +382,32 @@ class SalesOrderInvoiceSaveAfterObserver implements ObserverInterface
+                 $codRow = '';
+             }
+ 
++            $depositInfo = '';
++            if ($order->getData(\Sway\PrepaymentDeposit\Helper\Data::USE_PREPAYMENT_DEPOSIT)
++                && $order->getData(\Sway\PrepaymentDeposit\Helper\Data::TOTAL_DEPOSIT_AMOUNT)
++            ) {
++                $depositAmount = $order->getData(\Sway\PrepaymentDeposit\Helper\Data::TOTAL_DEPOSIT_AMOUNT);
++                $amountPayLate = $order->getGrandTotal() - $depositAmount;
++                $depositAmount = $this->_marketplaceHelper->getCurrentCurrencyPrice(
++                        $currencyRate,
++                    $depositAmount
++                    );
++                $depositAmount = $order->formatPrice($depositAmount);
++                $amountPayLate = $this->_marketplaceHelper->getCurrentCurrencyPrice(
++                    $currencyRate,
++                    $amountPayLate
++                );
++                $amountPayLate = $order->formatPrice($amountPayLate);
++                $depositInfo = "<tr class='deposit'>
++                    <th colspan='3'>Cọc trước</th>
++                    <th colspan='3'>$depositAmount</th>
++                </tr>
++                <tr class='deposit_paylate'>
++                    <th colspan='3'>Còn lại</th>
++                    <th colspan='3'>$amountPayLate</th>
++                </tr>";
++            }
++
+             $orderinfo = $orderinfo."<tfoot class='order-totals'>
+                                 <tr class='subtotal'>
+                                     <th colspan='3'>".__('Shipping & Handling Charges')."</th>
+@@ -417,7 +443,7 @@ class SalesOrderInvoiceSaveAfterObserver implements ObserverInterface
+                                         $couponAmount
+                                     )).
+                                     '</span></td>
+-                                </tr></tfoot>';
++                                </tr>' . $depositInfo . '</tfoot>';
+ 
+             $emailTemplateVariables = [];
+             if ($shippingInfo != '') {

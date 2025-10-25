@@ -1,0 +1,26 @@
+<?php
+/** @var \Sway\Customer\Block\Widget\CustomerImage $block */
+
+$imageUrl = $block->getCustomerImageUrl() ?: $block->getViewFileUrl('Sway_Customer::images/no-profile-photo.jpg');
+
+?>
+
+<div class="field field-customer-image">
+    <label class="label" for="customer_image_input">
+        <span class="customer-image-title"><?= __('Customer Image') ?></span>
+        <img id="customer_image" src="<?= $imageUrl ?>" width="150px" height="150px" alt="customer-image" title="<?= __('Upload new customer image') ?>" class="customer-image"/>
+    </label>
+    <div class="control">
+        <label for="customer_image_input" class="customer-file-upload">
+            <?= __('Upload new image') ?>
+        </label>
+        <input type="file" id="customer_image_input" name="customer_image" title="<?= __('Customer Image') ?>" class="input-file" />
+    </div>
+</div>
+<script type="text/x-magento-init">
+    {
+        ".field-customer-image": {
+            "customerImage": {}
+        }
+    }
+</script>

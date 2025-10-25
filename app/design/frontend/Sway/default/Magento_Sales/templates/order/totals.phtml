@@ -1,0 +1,40 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * @var $block \Magento\Sales\Block\Order\Totals
+ * @see \Magento\Sales\Block\Order\Totals
+ */
+?>
+<?php foreach ($block->getTotals() as $_code => $_total) : ?>
+    <?php if ($_total->getBlockName()) : ?>
+        <?= $block->getChildHtml($_total->getBlockName(), false) ?>
+    <?php else :?>
+        <?php
+        $prefix = ($_code =="discount" && str_starts_with($_total->getValue(),"-") == 0) ? "-" : "";
+        $label = ($_code =="discount") ? __("Discount") : $_total->getLabel();
+        ?>
+        <tr class="<?= $block->escapeHtmlAttr($_code) ?>">
+            <th <?= /* @noEscape */ $block->getLabelProperties() ?> scope="row">
+                <?php if ($_total->getStrong()) : ?>
+                    <strong><?= $block->escapeHtml($label) ?></strong>
+                <?php else : ?>
+                    <?= $block->escapeHtml($label) ?>
+                <?php endif ?>
+            </th>
+            <td <?= /* @noEscape */ $block->getValueProperties() ?> data-th="<?= $block->escapeHtmlAttr($_total->getLabel()) ?>">
+                <?php if ($_total->getStrong()) : ?>
+                    <strong><?=$prefix?> <?= /* @noEscape */ $block->formatValue($_total)?></strong>
+                <?php else : ?>
+                    <?=$prefix?> <?= /* @noEscape */ $block->formatValue($_total)  ?>
+                <?php endif?>
+            </td>
+        </tr>
+    <?php endif; ?>
+<?php endforeach?>
+<?php
+
+

@@ -1,0 +1,6 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<preference for="Mageplaza\CurrencyFormatter\Plugin\Component\Price" type="Sway\MageplazaCurrencyFormatter\Rewrite\Magento\CurrencyFormatter\Plugin\Price"/>
+	<preference for="Mageplaza\CurrencyFormatter\Plugin\Directory\Currency" type="Sway\MageplazaCurrencyFormatter\Rewrite\Plugin\Directory\Currency"/>
+	<preference for="Mageplaza\CurrencyFormatter\Plugin\Directory\PriceCurrency" type="Sway\MageplazaCurrencyFormatter\Rewrite\Plugin\Directory\PriceCurrency"/>
+</config>

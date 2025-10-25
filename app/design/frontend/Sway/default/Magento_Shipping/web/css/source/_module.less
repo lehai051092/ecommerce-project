@@ -1,0 +1,141 @@
+& when (@media-common = true) {
+    .shipping-tracking-popup {
+        .page-wrapper {
+            background: var(--0, #F3F3F3);
+        }
+
+        .page-title-wrapper {
+            text-align: center;
+            padding: 44px 16px 12px 16px;
+        }
+
+        .page-title {
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+
+        .sway-dove-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .sway-dove-progress-track {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .progress-bar {
+                overflow: hidden;
+                color: rgb(252, 103, 49);
+                padding-left: 0;
+                width: 500px;
+                margin: 3vh auto;
+
+                li {
+                    list-style-type: none;
+                    font-size: x-small;
+                    width: calc(100% / 3);
+                    float: left;
+                    position: relative;
+                    font-weight: 400;
+                    color: rgb(160, 159, 159);
+
+                    &:before {
+                        line-height: 29px;
+                        display: block;
+                        font-size: 12px;
+                        background: #ddd;
+                        border-radius: 50%;
+                        z-index: -1;
+                        margin: auto auto 1vh;
+                    }
+
+                    &:after {
+                        content: '';
+                        height: 2px;
+                        background: #ddd;
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        margin-bottom: 2vh;
+                        top: 1px;
+                        z-index: 1;
+                    }
+
+                    &:nth-child(2) {
+                        &:after {
+                            margin-right: auto;
+                        }
+                    }
+
+                    &:nth-child(1) {
+                        &:after {
+                            margin: auto;
+                        }
+                    }
+
+                    &:nth-child(3) {
+                        &::after {
+                            float: left;
+                        }
+                    }
+
+                    &.active {
+                        color: black;
+
+                        &:before,
+                        &:after {
+                            background: rgb(252, 103, 49);
+                        }
+                    }
+                }
+
+                .step1 {
+                    &:before {
+                        content: "";
+                        color: rgb(252, 103, 49);
+                        width: 5px;
+                        height: 5px;
+                        margin-left: 0 !important;
+                    }
+                }
+
+                .step2 {
+                    text-align: center;
+
+                    &:before {
+                        content: "";
+                        color: #fff;
+                        width: 5px;
+                        height: 5px;
+                        margin-left: 50%;
+                    }
+                }
+
+                .step3 {
+                    text-align: right;
+
+                    &:before {
+                        content: "";
+                        color: #fff;
+                        width: 5px;
+                        height: 5px;
+                        margin-right: 0;
+                    }
+                }
+            }
+        }
+
+        .sway-dove-customer-info,
+        .sway-dove-ship-info {
+            background: var(--BG1, #FFF);
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+        }
+
+        .actions {
+            text-align: center;
+        }
+    }
+}

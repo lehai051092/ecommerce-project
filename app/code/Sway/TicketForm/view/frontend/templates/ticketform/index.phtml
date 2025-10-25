@@ -1,0 +1,47 @@
+<?php
+/**
+ * @var $block \Sway\TicketForm\Block\TicketForm\Index
+ */
+
+$topics = $block->getTopicCollection();
+?>
+<form class="form contact"
+      action="<?= $block->getUrl('ticketform/ticketform/save') ?>"
+      id="contact-form"
+      method="post"
+      data-hasrequired="<?= $block->escapeHtmlAttr(__('* Required Fields')) ?>"
+      data-mage-init='{"validation":{}}'>
+    <fieldset class="fieldset">
+        <div class="field education required">
+            <label class="label" for="education"><span><?= $block->escapeHtml(__('Topic')) ?></span></label>
+            <div class="control">
+                <select name="topic_id" id="topic_id" title="<?= $block->escapeHtmlAttr(__('Topic')) ?>" class="input-text" data-validate="{required:true}">
+                    <?php if (count($topics)) { ?>
+                        <?php foreach ($topics as $topic) { ?>
+                            <option value="<?php echo $topic['topic_id'] ?>"><?php echo $topic['name'] ?></option>
+                        <?php } ?>
+                    <?php } ?>
+                </select>
+            </div>
+        </div>
+        <div class="field occupation required">
+            <label class="label" for="question"><span><?= $block->escapeHtml(__('Title')) ?></span></label>
+            <div class="control">
+                <input name="name" id="name" title="<?= $block->escapeHtmlAttr(__('Title')) ?>" value="" class="input-text" type="text" data-validate="{required:true}"/>
+            </div>
+        </div>
+        <div class="field occupation required">
+            <label class="label" for="question"><span><?= $block->escapeHtml(__('Description')) ?></span></label>
+            <div class="control">
+                <input name="description" id="description" title="<?= $block->escapeHtmlAttr(__('Description')) ?>" value="" class="input-text" type="text" data-validate="{required:true}"/>
+            </div>
+        </div>
+    </fieldset>
+    <div class="actions-toolbar">
+        <div class="primary">
+            <button type="submit" title="<?= $block->escapeHtmlAttr(__('Submit')) ?>" class="action submit primary">
+                <span><?= $block->escapeHtml(__('Submit')) ?></span>
+            </button>
+        </div>
+    </div>
+</form>

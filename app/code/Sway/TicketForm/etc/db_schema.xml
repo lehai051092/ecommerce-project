@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="Sway_topics" resource="default" engine="innodb"
+           comment="Sway Topics Table">
+        <column xsi:type="int" name="topic_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Topic Id"/>
+        <column xsi:type="text" name="name" nullable="false" comment="Topic Name"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Topic Description"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="topic_id"/>
+        </constraint>
+    </table>
+    <table name="Sway_ticket_forms" resource="default" engine="innodb"
+           comment="Sway Ticket Forms Table">
+        <column xsi:type="int" name="ticket_form_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Ticket Form Id"/>
+        <column xsi:type="int" name="topic_id" padding="20" unsigned="true" nullable="false" identity="false" comment="Topic ID"/>
+        <column xsi:type="int" name="customer_id" padding="30" unsigned="true" nullable="false" identity="false" comment="Customer ID"/>
+        <column xsi:type="text" name="name" nullable="false" comment="Ticket Form Name"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Ticket Form Description"/>
+        <column xsi:type="text" name="answer" nullable="true" comment="Ticket Form Answer"/>
+        <column xsi:type="text" name="image_path" nullable="true" comment="Ticket Form Images"/>
+        <column xsi:type="int" name="status" nullable="false" default="1" comment="Ticket Form Status"/>
+        <column xsi:type="int" name="order_id" nullable="false"  default="null" unsigned="true" comment="Ticket Form Order_id"/>
+        <column xsi:type="varchar" name="increment_id" nullable="true" length="50" comment="Increment ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="ticket_form_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="Sway_TICKET_FORM_TOPIC_ID_TOPIC_TOPIC_ID"
+                    table="Sway_ticket_forms"
+                    column="topic_id"
+                    referenceTable="Sway_topics"
+                    referenceColumn="topic_id"
+                    onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="Sway_TICKET_FORM_CUSTOMER_ID_CUSTOMER_ID"
+                    table="Sway_ticket_forms"
+                    column="customer_id"
+                    referenceTable="customer_entity"
+                    referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+<!--        <constraint xsi:type="foreign" referenceId="TICKET_FORM_ORDER_ID_SALES_ORDER_ID"-->
+<!--                    table="Sway_ticket_forms"-->
+<!--                    column="order_id"-->
+<!--                    referenceTable="sales_order"-->
+<!--                    referenceColumn="entity_id"-->
+<!--                    onDelete="CASCADE"/>-->
+    </table>
+<!--    <table name="ticket_order" resource="default" engine="innodb" comment="ticket order">-->
+<!--        <column xsi:type="int" name="option_id" padding="10" unsigned="true" nullable="false" identity="true"-->
+<!--                comment="Ticket Order Increment Id"/>-->
+<!--        <column xsi:type="int" name="ticket_id" padding="10" unsigned="true" nullable="false"-->
+<!--                comment="Ticket Form Id"/>-->
+<!--        <column xsi:type="int" name="order_id" nullable="false"  unsigned="true" comment="Order_id"/>-->
+<!--        <constraint xsi:type="unique" referenceId="TICKET_ID_ORDER_ID">-->
+<!--            <column name="ticket_id"/>-->
+<!--            <column name="order_id"/>-->
+<!--        </constraint>-->
+<!--        <constraint xsi:type="primary" referenceId="PRIMARY">-->
+<!--            <column name="option_id"/>-->
+<!--        </constraint>-->
+<!--        <constraint xsi:type="foreign" referenceId="TICKET_ORDER_TICKET_ID_TICKET_FORM_ID"-->
+<!--                    table="ticket_order"-->
+<!--                    column="ticket_id"-->
+<!--                    referenceTable="Sway_ticket_forms"-->
+<!--                    referenceColumn="ticket_form_id"-->
+<!--                    onDelete="CASCADE"/>-->
+<!--        <constraint xsi:type="foreign" referenceId="TICKET_ORDER_ORDER_ID_SALES_ORDER_ID"-->
+<!--                    table="ticket_order"-->
+<!--                    column="order_id"-->
+<!--                    referenceTable="sales_order"-->
+<!--                    referenceColumn="entity_id"-->
+<!--                    onDelete="CASCADE"/>-->
+<!--    </table>-->
+</schema>

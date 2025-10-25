@@ -1,0 +1,22 @@
+diff --git a/Controller/Mui/Bookmark/Save.php b/Controller/Mui/Bookmark/Save.php
+index e128921..0701dd1 100644
+--- a/Controller/Mui/Bookmark/Save.php
++++ b/Controller/Mui/Bookmark/Save.php
+@@ -98,7 +98,7 @@ class Save extends Action implements UiActionInterface, HttpPostActionInterface
+         $this->factory = $factory;
+         $this->uiBookmarkRepository = $uiBookmarkRepository;
+         $this->uiBookmarkManagement = $uiBookmarkManagement;
+-        $this->bookmarkFactory = $sellerBookmarkFactory;
++        $this->sellerBookmarkFactory = $sellerBookmarkFactory;
+         $this->userContext = $userContext;
+         $this->jsonDecoder = $jsonDecoder;
+         $this->serializer = $serializer ?: \Magento\Framework\App\ObjectManager::getInstance()
+@@ -148,7 +148,7 @@ class Save extends Action implements UiActionInterface, HttpPostActionInterface
+             return;
+         }
+ 
+-        $sellerBookmark = $this->bookmarkFactory->create();
++        $sellerBookmark = $this->sellerBookmarkFactory->create();
+         $jsonData = $this->_request->getParam('data');
+         if (!$jsonData) {
+             throw new \InvalidArgumentException('Invalid parameter "data"');

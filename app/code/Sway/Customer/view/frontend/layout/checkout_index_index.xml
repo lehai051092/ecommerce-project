@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block name="customer.province.data"
+                   class="Sway\Customer\Block\Account\Address\ProvinceInformation"
+                   template="Sway_Customer::customer/address/js/province-data.phtml"/>
+        </referenceContainer>
+        <referenceBlock name="checkout.root">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="checkout" xsi:type="array">
+                            <item name="children" xsi:type="array">
+<!--                                <item name="steps" xsi:type="array">-->
+<!--                                    <item name="children" xsi:type="array">-->
+<!--                                        <item name="shipping-step" xsi:type="array">-->
+<!--                                            <item name="children" xsi:type="array">-->
+<!--                                                <item name="shippingAddress" xsi:type="array">-->
+<!--                                                    <item name="children" xsi:type="array">-->
+<!--                                                        <item name="province-fieldset" xsi:type="array">-->
+<!--                                                            <item name="component" xsi:type="string">uiComponent</item>-->
+<!--                                                            <item name="config" xsi:type="array">-->
+<!--                                                                <item name="deps" xsi:type="array">-->
+<!--                                                                    <item name="0" xsi:type="string">checkoutProvider</item>-->
+<!--                                                                </item>-->
+<!--                                                            </item>-->
+<!--                                                            <item name="displayArea" xsi:type="string">province-fieldset</item>-->
+<!--                                                            <item name="children" xsi:type="array">-->
+<!--                                                                <item name="province_code" xsi:type="array">-->
+<!--                                                                    <item name="component" xsi:type="string">Sway_Customer/js/view/address/province-code</item>-->
+<!--                                                                    <item name="displayArea" xsi:type="string">province_code</item>-->
+<!--                                                                    <item name="dataScope" xsi:type="string">province_code</item>-->
+<!--                                                                    <item name="config" xsi:type="array">-->
+<!--                                                                        <item name="label" xsi:type="string" translate="true">Province</item>-->
+<!--                                                                        <item name="template" xsi:type="string">Sway_Customer/address/field/select</item>-->
+<!--                                                                    </item>-->
+<!--                                                                </item>-->
+<!--                                                                <item name="district_code" xsi:type="array">-->
+<!--                                                                    <item name="component" xsi:type="string">Sway_Customer/js/view/address/district-code</item>-->
+<!--                                                                    <item name="displayArea" xsi:type="string">district_code</item>-->
+<!--                                                                    <item name="dataScope" xsi:type="string">district_code</item>-->
+<!--                                                                    <item name="config" xsi:type="array">-->
+<!--                                                                        <item name="label" xsi:type="string" translate="true">District</item>-->
+<!--                                                                        <item name="template" xsi:type="string">Sway_Customer/address/field/select</item>-->
+<!--                                                                    </item>-->
+<!--                                                                </item>-->
+<!--                                                                <item name="ward_code" xsi:type="array">-->
+<!--                                                                    <item name="component" xsi:type="string">Sway_Customer/js/view/address/ward-code</item>-->
+<!--                                                                    <item name="displayArea" xsi:type="string">ward_code</item>-->
+<!--                                                                    <item name="dataScope" xsi:type="string">ward_code</item>-->
+<!--                                                                    <item name="config" xsi:type="array">-->
+<!--                                                                        <item name="label" xsi:type="string" translate="true">Ward</item>-->
+<!--                                                                        <item name="template" xsi:type="string">Sway_Customer/address/field/select</item>-->
+<!--                                                                    </item>-->
+<!--                                                                </item>-->
+<!--                                                                <item name="street" xsi:type="array">-->
+<!--                                                                    <item name="component" xsi:type="string">uiComponent</item>-->
+<!--                                                                    <item name="children" xsi:type="array">-->
+<!--                                                                        <item name="0" xsi:type="array">-->
+<!--                                                                            <item name="component" xsi:type="string">Magento_Ui/js/form/element/abstract</item>-->
+<!--                                                                            <item name="displayArea" xsi:type="string">street</item>-->
+<!--                                                                            <item name="dataScope" xsi:type="string">street[0]</item>-->
+<!--                                                                            <item name="config" xsi:type="array">-->
+<!--                                                                                <item name="label" xsi:type="string" translate="true">Shipping street address</item>-->
+<!--                                                                                <item name="labelVisible" xsi:type="boolean">false</item>-->
+<!--                                                                                <item name="placeholder" translate="true" xsi:type="string">Shipping street address</item>-->
+<!--                                                                                <item name="template" xsi:type="string">ui/form/field</item>-->
+<!--                                                                                <item name="elementTmpl" xsi:type="string">Sway_Customer/address/field/textarea</item>-->
+<!--                                                                            </item>-->
+<!--                                                                        </item>-->
+<!--                                                                    </item>-->
+<!--                                                                </item>-->
+<!--                                                            </item>-->
+<!--                                                        </item>-->
+<!--                                                    </item>-->
+<!--                                                </item>-->
+<!--                                            </item>-->
+<!--                                        </item>-->
+<!--                                    </item>-->
+<!--                                </item>-->
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

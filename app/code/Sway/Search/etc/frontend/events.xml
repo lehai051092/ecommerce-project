@@ -1,0 +1,6 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="search_query_load_after">
+        <observer name="filter_query_with_customer" instance="Sway\Search\Observer\Search\QueryLoadAfter"/>
+    </event>
+</config>

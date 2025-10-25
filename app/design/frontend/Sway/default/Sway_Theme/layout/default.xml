@@ -1,0 +1,104 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="header-wrapper">
+            <container name="header.wrapper.container" label="Page Header wrapper" htmlTag="div" htmlClass="header-wrapper-container" before="-"/>
+        </referenceContainer>
+        <referenceBlock name="logo">
+            <arguments>
+                <argument name="logo_file" xsi:type="string">images/logo.svg</argument>
+                <argument name="logo_img_width" xsi:type="number">300</argument>
+                <argument name="logo_img_height" xsi:type="number">300</argument>
+                <argument name="logo_width" xsi:type="number">112</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="footer">
+            <container name="footer.wrapper.container" htmlTag="div" htmlClass="footer-wrapper-container" before="-">
+                <block class="Magento\Cms\Block\Block" name="footer.sway.policy" before="-">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_policy</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.sway.infor" after="footer.sway.policy">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_infor</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.sway.support" after="footer.sway.infor">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_support</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.sway.facebook" after="footer.sway.support">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_facebook_embed</argument>
+                    </arguments>
+                </block>
+                <!-- <block class="Magento\Framework\View\Element\Template" name="footer.sway.logo" before="-" template="Sway_Theme::footer-logo.phtml" />
+                <block class="Magento\Cms\Block\Block" name="footer.sway.customer.service" after="sway.footer.logo">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_customer_service</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="sway.footer.info" after="sway.footer.customer.service">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_information</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="sway.footer.payment" after="sway.footer.info">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_payment</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="sway.footer.delivery"
+                       after="sway.footer.payment">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_delivery</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="sway.footer.social"
+                       after="sway.footer.delivery">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_social</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="sway.footer.apps" after="sway.footer.social">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_apps</argument>
+                    </arguments>
+                </block> -->
+            </container>
+            <container name="footer.wrapper.license" htmlTag="div" htmlClass="footer-wrapper-license" after="footer.wrapper.container">
+                <block class="Magento\Cms\Block\Block" name="footer.sway.address" before="-">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_address</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.sway.app" after="footer.sway.address">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_app</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Cms\Block\Block" name="footer.sway.license" after="footer.sway.app">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">sway_footer_license</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Cms\Block\Block" name="sway.footer.copyright.v2">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">sway_footer_copyright_v2</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <move element="top.search" destination="header.wrapper.container" before="top.links"/>
+        <move element="logo" destination="header.wrapper.container" before="-"/>
+        <move element="customer" destination="header.links" after="-" />
+        <referenceBlock name="footer_links" remove="true"/>
+        <referenceBlock name="copyright" remove="true"/>
+        <referenceBlock name="form.subscribe" remove="true" />
+        <referenceBlock name="store_switcher" remove="true" />
+        <referenceBlock name="sale.reorder.sidebar" remove="true" />
+    </body>
+</page>

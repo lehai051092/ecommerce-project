@@ -1,0 +1,23 @@
+
+& when (@media-common = true) {
+    .sway-order-comments {
+        margin:0 0 20px;
+        .label span {
+            line-height:2;
+        }
+    }
+    .sway-order-comments-box {
+        word-break: break-all;
+    }
+
+    .sway-order-comments {
+        font-weight: @font-weight__semibold;
+        .label {
+            .lib-font-size(16);
+        }
+
+        .input-text.sway_order_comments {
+            border: 1px solid @active__border-color;
+        }
+    }
+}

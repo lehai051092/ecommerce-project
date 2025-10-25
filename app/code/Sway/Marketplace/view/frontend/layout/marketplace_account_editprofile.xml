@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="marketplace_account_editprofile">
+            <block name="seller_pickup_fieldset"
+                   class="Sway\Marketplace\Block\Seller\Information"
+                   template="Sway_Marketplace::seller/information/store-pickup-fieldset.phtml">
+                <block name="seller_pickup_data"
+                       class="Sway\Marketplace\Block\Seller\Information"
+                       template="Sway_Marketplace::seller/information/js/store-pickup-data.phtml"/>
+                <arguments>
+                    <argument name="jsLayout" xsi:type="array">
+                        <item name="components" xsi:type="array">
+                            <item name="seller-pickup-information" xsi:type="array">
+                                <item name="component" xsi:type="string">Sway_Marketplace/js/view/seller/store-pickup-information</item>
+                                <item name="children" xsi:type="array">
+                                    <item name="region_pickup_id" xsi:type="array">
+                                        <item name="component" xsi:type="string">Sway_Marketplace/js/view/seller/pickup/region-code</item>
+                                        <item name="displayArea" xsi:type="string">region_pickup_id</item>
+                                        <item name="dataScope" xsi:type="string">region_pickup_id</item>
+                                        <item name="config" xsi:type="array">
+                                            <item name="label" xsi:type="string" translate="true">Region Location</item>
+                                            <item name="template" xsi:type="string">ui/form/field</item>
+                                            <item name="elementTmpl" xsi:type="string">ui/form/element/select</item>
+                                            <item name="validation" xsi:type="array">
+                                                <item name="required-entry" xsi:type="boolean">true</item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                    <item name="province_pickup_id" xsi:type="array">
+                                        <item name="component" xsi:type="string">Sway_Marketplace/js/view/seller/pickup/province-code</item>
+                                        <item name="displayArea" xsi:type="string">province_pickup_id</item>
+                                        <item name="dataScope" xsi:type="string">province_pickup_id</item>
+                                        <item name="config" xsi:type="array">
+                                            <item name="label" xsi:type="string" translate="true">Province</item>
+                                            <item name="template" xsi:type="string">ui/form/field</item>
+                                            <item name="elementTmpl" xsi:type="string">ui/form/element/select</item>
+                                            <item name="validation" xsi:type="array">
+                                                <item name="required-entry" xsi:type="boolean">true</item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                    <item name="store_pickup" xsi:type="array">
+                                        <item name="component" xsi:type="string">Sway_Marketplace/js/view/seller/pickup/district-code</item>
+                                        <item name="displayArea" xsi:type="string">store_pickup</item>
+                                        <item name="dataScope" xsi:type="string">store_pickup</item>
+                                        <item name="config" xsi:type="array">
+                                            <item name="label" xsi:type="string" translate="true">District</item>
+                                            <item name="template" xsi:type="string">ui/form/field</item>
+                                            <item name="elementTmpl" xsi:type="string">ui/form/element/select</item>
+                                            <item name="validation" xsi:type="array">
+                                                <item name="required-entry" xsi:type="boolean">true</item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

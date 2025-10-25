@@ -1,0 +1,90 @@
+<?php
+/**
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Sway\TicketForm\Block\Customer\Sales\Order\View $block
+ */
+$ticketForms = $block->getTicketCollection();
+$topics = $block->getTopicCollection();
+$order = $block->getOrder();
+?>
+<div class="block block-ticket">
+    <div class="block-title">
+        <strong><?= __("Đặt câu hỏi với chúng tôi?")?></strong>
+    </div>
+    <form class="form contact"
+          action="<?= $block->getUrl('ticketform/ticketform/save') ?>"
+          id="contact-form"
+          method="post"
+          data-hasrequired="<?= $block->escapeHtmlAttr(__('* Required Fields')) ?>"
+          data-mage-init='{"validation":{}}'>
+        <fieldset class="fieldset">
+            <div class="field education required">
+                <label class="label" for="education"><span><?= $block->escapeHtml(__('Topic')) ?></span></label>
+                <div class="control">
+                    <select name="topic_id" id="topic_id" title="<?= $block->escapeHtmlAttr(__('Topic')) ?>" class="input-text" data-validate="{required:true}">
+                        <?php if (count($topics)): ?>
+                            <?php foreach ($topics as $topic): ?>
+                                <option value="<?= $topic['topic_id'] ?>"><?= $topic['name'] ?></option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
+            </div>
+            <div class="field occupation required">
+                <label class="label" for="question"><span><?= $block->escapeHtml(__('Title')) ?></span></label>
+                <div class="control">
+                    <input name="name" id="name" title="<?= $block->escapeHtmlAttr(__('Title')) ?>" value="" class="input-text" type="text" data-validate="{required:true}"/>
+                </div>
+            </div>
+            <div class="field occupation required">
+                <label class="label" for="question"><span><?= $block->escapeHtml(__('Description')) ?></span></label>
+                <div class="control">
+                    <input name="description" id="description" title="<?= $block->escapeHtmlAttr(__('Description')) ?>" value="" class="input-text" type="text" data-validate="{required:true}"/>
+                </div>
+            </div>
+        </fieldset>
+        <input type="text" name="order_id" style="visibility: hidden; width: 1px;height: 1px" value="<?= $order->getId() ?>">
+        <input type="text" name="order_increment_id" style="visibility: hidden; width: 1px;height: 1px" value="<?= $order->getIncrementId() ?>">
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="submit" title="<?= $block->escapeHtmlAttr(__('Submit')) ?>" class="action submit primary">
+                    <span><?= $block->escapeHtml(__('Submit')) ?></span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+<?php if(count($ticketForms)): ?>
+    <div class="block block-list-ticket">
+    <div class="block-title">
+        <strong><?= __("Danh sách câu hỏi với đơn hàng")?></strong>
+    </div>
+    <div class="table-wrapper reviews">
+        <table class="data table table-ticket" id="ticket-forms-table" style="border: 1px solid;">
+            <thead>
+            <tr class="headings">
+                <th class="col-carrier item"><?= $block->escapeHtml(__('Title')) ?></th>
+                <th class="col-title item"><?= $block->escapeHtml(__('Description')) ?></th>
+                <th class="col-number item"><?= $block->escapeHtml(__('Answer')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($ticketForms as $ticketForm): ?>
+                <tr>
+                    <td data-th="<?= $escaper->escapeHtml(__('Title')) ?>" class="col item">
+                        <?= $ticketForm['name'] ?>
+                    </td>
+                    <td data-th="<?= $escaper->escapeHtml(__('Description')) ?>" class="col item">
+                        <?= $ticketForm['description'] ?>
+                    </td>
+                    <td data-th="<?= $escaper->escapeHtml(__('Answer')) ?>" class="col item">
+                        <?= $ticketForm['answer'] ?>
+                    </td>
+                </tr>
+            <?php endforeach ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<?php endif; ?>
+

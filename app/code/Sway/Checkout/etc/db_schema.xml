@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote_item">
+        <column name="selected_shipping_address_id" unsigned="true" nullable="true" xsi:type="int" comment="Selected shipping address ID"/>
+        <column name="selected_billing_address_id" unsigned="true" nullable="true" xsi:type="int" comment="Selected billing address ID"/>
+        <column name="selected_shipping_method" nullable="true" xsi:type="varchar" comment="Selected shipping method code"/>
+        <column name="selected_shipping_carrier_code" nullable="true" xsi:type="varchar" comment="Selected shipping carrier_code"/>
+        <column xsi:type="decimal" name="shipping_amount" scale="4" precision="12" unsigned="false" nullable="true" comment="Shipping Amount"/>
+        <column xsi:type="decimal" name="shipping_fee" scale="4" precision="12" unsigned="false" nullable="true" comment="Shipping Fee"/>
+        <constraint xsi:type="foreign" referenceId="QUOTE_ITEM_SELECTED_SHIPPING_ADDRESS_ID_CUSTOMER_ADDRESS_ENTITY_ENTITY_ID"
+                    table="quote_item" column="selected_shipping_address_id" referenceTable="customer_address_entity"
+                    referenceColumn="entity_id" onDelete="SET NULL"/>
+        <constraint xsi:type="foreign" referenceId="QUOTE_ITEM_SELECTED_BILLING_ADDRESS_ID_CUSTOMER_ADDRESS_ENTITY_ENTITY_ID"
+                    table="quote_item" column="selected_billing_address_id" referenceTable="customer_address_entity"
+                    referenceColumn="entity_id" onDelete="SET NULL"/>
+    </table>
+
+    <table name="sales_order_address">
+        <column name="province_code" nullable="true" xsi:type="varchar" comment="province_code" length="255"/>
+        <column name="district_code" nullable="true" xsi:type="varchar" comment="district_code" length="255"/>
+        <column name="ward_code" nullable="true" xsi:type="varchar" comment="ward_code" length="255"/>
+    </table>
+    <table name="quote_address">
+        <column name="province_code" nullable="true" xsi:type="varchar" comment="province_code" length="255"/>
+        <column name="district_code" nullable="true" xsi:type="varchar" comment="district_code" length="255"/>
+        <column name="ward_code" nullable="true" xsi:type="varchar" comment="ward_code" length="255"/>
+    </table>
+    <table name="sales_order">
+        <column name="province_code" nullable="true" xsi:type="varchar" comment="province_code" length="255"/>
+        <column name="district_code" nullable="true" xsi:type="varchar" comment="district_code" length="255"/>
+        <column name="ward_code" nullable="true" xsi:type="varchar" comment="ward_code" length="255"/>
+        <column xsi:type="int" name="order_entity_origin" nullable="true"  comment="Order Id origin" default="0"/>
+    </table>
+</schema>

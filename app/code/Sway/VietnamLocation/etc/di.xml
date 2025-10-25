@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<preference for="Sway\VietnamLocation\Api\VietnamLocationRepositoryInterface" type="Sway\VietnamLocation\Model\VietnamLocationRepository"/>
+	<preference for="Sway\VietnamLocation\Api\Data\VietnamLocationInterface" type="Sway\VietnamLocation\Model\VietnamLocation"/>
+	<preference for="Sway\VietnamLocation\Api\Data\VietnamLocationSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+    <type name="Magento\Eav\Model\TypeLocator\ComplexType">
+        <arguments>
+            <argument name="backendModelToAttributeTypeMap" xsi:type="array">
+                <item name="Sway\VietnamLocation\Model\Product\Attribute\Backend\Location" xsi:type="string">int[]</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Catalog\Helper\Product">
+        <arguments>
+            <argument name="catalogSession" xsi:type="object">Magento\Catalog\Model\Session\Proxy</argument>
+            <argument name="reindexProductCategoryIndexerData" xsi:type="array">
+                <item name="byDataChange" xsi:type="array">
+                    <item name="sway_vietnam_location" xsi:type="string">sway_vietnam_location</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Eav\Model\Config">
+        <arguments>
+            <argument name="attributesForPreload" xsi:type="array">
+                <item name="catalog_product" xsi:type="array">
+                    <item name="sway_vietnam_location" xsi:type="string">catalog_product</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

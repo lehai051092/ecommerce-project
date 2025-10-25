@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <referenceBlock name="content">
+        <block class="Sway\AddressPopup\Block\Customer\Address" name="customer_address"
+               template="Sway_AddressPopup::customer/select_address.phtml"/>
+        <block class="Sway\AddressPopup\Block\Address\Create" name="create_new_address"
+               template="Sway_AddressPopup::customer/create_address.phtml"/>
+    </referenceBlock>
+
+    <referenceBlock name="product.info.addtocart">
+        <block class="Sway\DoveExpressShipping\Block\Catalog\Product\Location" name="product.info.addtocart.selected.address"
+               template="Sway_AddressPopup::product/view/selected-address.phtml" >
+        </block>
+    </referenceBlock>
+    <referenceBlock name="product.info.addtocart.additional">
+        <block class="Sway\DoveExpressShipping\Block\Catalog\Product\Location" name="product.info.addtocart.additional.selected.address"
+               template="Sway_AddressPopup::product/view/selected-address.phtml" >
+        </block>
+    </referenceBlock>
+</page>

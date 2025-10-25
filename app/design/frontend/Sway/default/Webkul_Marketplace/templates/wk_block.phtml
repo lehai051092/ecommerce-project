@@ -1,0 +1,318 @@
+<?php
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Marketplace
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+$viewModel = $block->getViewModel();
+$orderHelper = $viewModel->getOrderHelper();
+$helper = $viewModel->getHelper();
+$product = $block->getProduct();
+$sellerId = '';
+$marketplaceProduct = $helper->getSellerProductDataByProductId($product['entity_id']);
+foreach ($marketplaceProduct as $value) {
+    $sellerId = $value['seller_id'];
+}
+$flagReasons = $block->getProductFlagReasons();
+$cardType = $helper->getDisplayCardType();
+?>
+<?php if ($sellerId!=""): ?>
+    <?php
+    $analyticStatus = $helper->getAnalyticStatus();
+    if ($analyticStatus) {
+        $analyticId = $helper->getSellerAnalyticId($sellerId);
+    }
+    $captchenable = $helper->getCaptchaEnable();
+    $sellerInfo = $helper->getSellerInfo($sellerId);
+    $shopTitle = $sellerInfo['shop_title'];
+    $shopUrl = $sellerInfo['shop_url'];
+    $logo = $sellerInfo['logo_pic'];
+    $productCount = $sellerInfo['product_count'];
+    $locality = isset($sellerInfo['company_locality']) ?$sellerInfo['company_locality'] :'';
+    $companyLocality = trim($locality);
+    $companyLocality = $escaper->escapeHtml($companyLocality);
+    if (!$shopTitle) {
+        $shopTitle = $shopUrl;
+    }
+
+    if ($productCount > 1) {
+        $productLabel = __("%1 Products", $productCount);
+    } else {
+        $productLabel = __("%1 Product", $productCount);
+    }
+
+    $logo = $logo != ''
+        ? $helper->getMediaUrl() . 'avatar/' . $logo
+        : $block->getViewFileUrl('images/sway.png');
+    $shopTitle = $escaper->escapeHtml($shopTitle);
+    $feeds = $helper->getFeedTotal($sellerId);
+    $rating = $helper->getSelleRating($sellerId);
+    $collectionPageUrl = $helper->getRewriteUrl('marketplace/seller/collection/shop/'.$shopUrl);
+    $profilePageUrl = $helper->getRewriteUrl('marketplace/seller/profile/shop/'.$shopUrl);
+    ?>
+    <div class="wk-seller-card-container wk-card-type<?= $escaper->escapeHtml($cardType); ?>">
+        <div class="store-description">
+            <img class="seller-logo" src="<?= $logo ?>" alt="<?= $block->escapeHtml(__('avatar')) ?>">
+            <div>
+                <div class="product-location">
+                    <a href="<?= $escaper->escapeUrl($profilePageUrl); ?>" id="profileconnect" target="_blank" class="wk-seller-location-link">
+                        <?= $escaper->escapeHtml($shopTitle); ?>
+                    </a>
+                    </br>
+                    
+                </div>
+                <?php if ($sellerId != "" && $companyLocality ):  ?>
+                    <div class="product-location">
+                        <a class="wk-seller-location-link"
+                            title="<?= $escaper->escapeHtml(__($companyLocality)); ?>"
+                            href="<?= $escaper->escapeUrl($helper->getRewriteUrl('marketplace/seller/location/shop/'.$shopUrl)
+                                ."?loc=".$companyLocality)?>" target="_blank">
+                            <?= $escaper->escapeHtml(__($companyLocality)); ?>
+                        </a>
+                    </div>
+                <?php endif; ?>
+                <div class="store-infor">
+                    <div class="store-infor-item">
+                        <?= $escaper->escapeHtml(__('Products:'))?>
+                        <span class="store_infor-item_detail"><?= $productCount ?></span>
+                    </div>
+                    <div class="store-infor-item">
+                        <?= $escaper->escapeHtml(__('Followers:'))?>
+                        <span class="store_infor-item_detail"><?= $helper->getFollowers($sellerId)->count() ?? 0 ?></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        require([
+            "jquery",
+            "Magento_Ui/js/modal/alert",
+            "mage/mage"
+        ], function($, alert) {
+            var askDataForm = $('#ask-form');
+            var cardType = <?= $escaper->escapeHtml($cardType); ?>;
+
+            askDataForm.mage('validation', {});
+            var flagDataForm = $('#flag-form');
+            flagDataForm.mage('validation', {});
+            if (cardType == 2) {
+                $('.product-info-main').before($('#mp-wk-block'));
+            } else {
+                // Not append again => keep position in layout
+                // $('.product-info-main').append($('#mp-wk-block'));
+            }
+            $('#mp-wk-block').removeClass('no-display');
+            $('#mp-wk-block').addClass('wk-display-block');
+
+            $('body').append($('#wk-mp-ask-data'));
+            $('body').append($('#wk-mp-flag-data'));
+            $(".wk-seller-rating-number" ).mouseover(function() {
+                $( ".wk-seller-rating" ).show();
+            }).mouseout(function() {
+                $( ".wk-seller-rating" ).hide();
+            });
+
+            $('#askque').click(function() {
+                $('#ask-form input,#ask-form textarea').removeClass('mage-error');
+                $('.page-wrapper').css('opacity','0.4');
+                $('.wk-mp-model-popup').addClass('_show');
+                $('#wk-mp-ask-data').show();
+            });
+            $('.wk-close').click(function() {
+                $('.page-wrapper').css('opacity','1');
+                $('#resetbtn').trigger('click');
+                $('#wk-mp-ask-data').hide();
+                $('#ask-form .validation-failed').each(function() {
+                    $(this).removeClass('validation-failed');
+                });
+                $('#ask-form .validation-advice').each(function() {
+                    $(this).remove();
+                });
+            });
+            $('#askbtn').click(function() {
+                if (askDataForm.valid()!=false) {
+                    var thisthis = $(this);
+                    if (thisthis.hasClass("clickask")) {
+                        <?php if ($captchenable) { ?>
+                        var total = parseInt($('#wk-mp-captchalable1').text())
+                            + parseInt($('#wk-mp-captchalable2').text());
+                        var wk_mp_captcha = $('#wk-mp-captcha').val();
+                        if (total != wk_mp_captcha) {
+                            $('#wk-mp-captchalable1').text(Math.floor((Math.random()*10)+1));
+                            $('#wk-mp-captchalable2').text(Math.floor((Math.random()*100)+1));
+                            $('#wk-mp-captcha').val('');
+                            $('#wk-mp-captcha').addClass('mage-error');
+                            $(this).addClass('mage-error');
+                            $('#ask_form .errormail').text("<?= $escaper
+                                ->escapeHtml(__(' Wrong verification number. ')) ?>")
+                                .slideDown('slow').delay(2000).slideUp('slow');
+                        } else {
+                            thisthis.removeClass('clickask');
+                            $('#wk-mp-ask-data').addClass('mail-procss');
+                            $.ajax({
+                                url:'<?= $escaper->escapeUrl($block
+                                    ->getUrl("marketplace/seller/sendmail", ["_secure" => $block
+                                        ->getRequest()->isSecure()])) ?>',
+                                data:$('#ask-form').serialize(),
+                                type:'post',
+                                dataType:'json',
+                                success:function(d) {
+                                    thisthis.addClass('clickask');
+                                    $('#wk-mp-ask-data').removeClass('mail-procss')
+                                    alert({
+                                        title: $.mage.__('Success Message'),
+                                        content: $.mage.__('Your mail has been sent...'),
+                                        actions: {
+                                            always: function(){
+                                                $('.wk-close,#resetbtn').trigger('click');
+                                            }
+                                        },
+                                        buttons: [{
+                                            text: $.mage.__('Close'),
+                                            class: 'action primary close',
+                                            click: function () {
+                                                this.closeModal(true);
+                                            }
+                                        }]
+                                    });
+                                    $('.wk-close,#resetbtn').trigger('click');
+                                }
+                            });
+                        }
+                        <?php } else { ?>
+                        thisthis.removeClass('clickask');
+                        $('#wk-mp-ask-data').addClass('mail-procss');
+                        $.ajax({
+                            url:'<?= $escaper->escapeUrl($block
+                                ->getUrl("marketplace/seller/sendmail", ["_secure" => $block
+                                    ->getRequest()->isSecure()])) ?>',
+                            data:$('#ask-form').serialize(),
+                            type:'post',
+                            dataType:'json',
+                            success:function(d) {
+                                thisthis.addClass('clickask');
+                                $('#wk-mp-ask-data').removeClass('mail-procss');
+                                alert({
+                                    title: $.mage.__('Success Message'),
+                                    content: $.mage.__('Your mail has been sent...'),
+                                    actions: {
+                                        always: function(){
+                                            $('.wk-close,#resetbtn').trigger('click');
+                                        }
+                                    },
+                                    buttons: [{
+                                        text: $.mage.__('Close'),
+                                        class: 'action primary close',
+                                        click: function () {
+                                            this.closeModal(true);
+                                        }
+                                    }]
+                                });
+                                $('.wk-close,#resetbtn').trigger('click');
+                            }
+                        });
+                        <?php
+                        } ?>
+                    }
+                    return false;
+                }
+            });
+            $('#reportflag').click(function() {
+                $('#flag-form input,#flag-form textarea').removeClass('mage-error');
+                $('.page-wrapper').css('opacity','0.4');
+                $('.wk-mp-model-flag-popup').addClass('_show');
+                $('#wk-mp-flag-data').show();
+            });
+            $('.wk-product-flag-close').click(function() {
+                $('.page-wrapper').css('opacity','1');
+                $('#resetflagbtn').trigger('click');
+                $('#wk-mp-flag-data').hide();
+                $('#flag-form .validation-failed').each(function() {
+                    $(this).removeClass('validation-failed');
+                });
+                $('#flag-form .validation-advice').each(function() {
+                    $(this).remove();
+                });
+            });
+            $('.flag-reason').on('change',function(e) {
+                if($(this).val() == "other_value") {
+                    $('.wk-flag-other-reason').show();
+                    $('.wk-flag-other-reason').addClass('required-entry');
+                } else {
+                    $('.wk-flag-other-reason').hide();
+                    $('.wk-flag-other-reason').removeClass('required-entry');
+                }
+            });
+            $('#resetflagbtn').on('click', function(e) {
+                $('.wk-flag-other-reason').show();
+                $('.wk-flag-other-reason').addClass('required-entry');
+            });
+            $('#flagbtn').click(function() {
+                if (flagDataForm.valid()!=false) {
+                    var thisthis = $(this);
+                    if (thisthis.hasClass("clickflag")) {
+                        thisthis.removeClass('clickflag');
+                        $('#wk-mp-flag-data').addClass('mail-procss');
+                        $.ajax({
+                            url:'<?= $escaper->escapeUrl($block
+                                ->getUrl("marketplace/product/reportflag", ["_secure" => $block
+                                    ->getRequest()->isSecure()]))?>',
+                            data:$('#flag-form').serialize(),
+                            type:'post',
+                            dataType:'json',
+                            success:function(content) {
+                                var messageContent = $('.wk-alert-modal-content').html();
+                                thisthis.addClass('clickflag');
+                                $('#wk-mp-flag-data').removeClass('mail-procss')
+                                alert({
+                                    title: $.mage.__('Report Product'),
+                                    content: $('.wk-flag-status-content'),
+                                    actions: {
+                                        always: function(){
+                                            $('.wk-product-flag-close,#resetflagbtn').trigger('click');
+                                            $('.wk-flag-other-reason').show();
+                                            $('.wk-flag-other-reason').addClass('required-entry');
+                                        }
+                                    },
+                                    buttons: [{
+                                        text: $.mage.__('Close'),
+                                        class: 'action primary close',
+                                        click: function () {
+                                            this.closeModal(true);
+                                        }
+                                    }]
+                                });
+                                $('.wk-alert-modal-content').append(messageContent);
+                            }
+                        });
+                    }
+                    return false;
+                }
+            });
+        });
+    </script>
+<?php else: ?>
+    <div class="wk-seller-card-container">
+        <div class="store-description">
+            <img class="seller-logo" src="<?=  $block->getViewFileUrl('images/sway.png') ?>" alt="<?= $block->escapeHtml(__('avatar')) ?>">
+            <div>
+                <div class="product-location">
+                    <a href="/" id="profileconnect" target="_blank" class="wk-seller-location-link">
+                        Sway - Con Đường Đặc Sản
+                    </a>
+                    </br>
+                </div>
+                <div class="product-location">
+                    <span class="wk-seller-location-link">
+                        Đường Trần Thủ Độ, Phường Hoàng Liệt, Quận Hoàng Mai, Thành Phố Hà Nội, Việt Nam
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>

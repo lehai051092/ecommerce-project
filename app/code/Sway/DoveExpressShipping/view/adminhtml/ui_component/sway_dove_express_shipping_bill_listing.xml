@@ -1,0 +1,146 @@
+<?xml version="1.0" ?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">sway_dove_express_shipping_bill_listing.sway_dove_express_shipping_history_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>sway_dove_express_shipping_bill_listing_columns</spinner>
+        <deps>
+            <dep>sway_dove_express_shipping_bill_listing.sway_dove_express_shipping_history_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="sway_dove_express_shipping_history_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">history_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <dataProvider name="sway_dove_express_shipping_history_listing_data_source" class="Sway\DoveExpressShipping\Ui\DataProvider\History\Listing\HistoryDataProvider">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>history_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters"/>
+        <massaction name="listing_massaction" component="Sway_DoveExpressShipping/js/grid/refund">
+            <action name="refund">
+                <settings>
+                    <url path="sway_dove_express_shipping/bill/refund"/>
+                    <type>refund</type>
+                    <label translate="true">Hoàn Tiền</label>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="sway_dove_express_shipping_bill_listing_columns">
+        <settings>
+            <childDefaults>
+                <param name="fieldAction" xsi:type="array">
+                    <item name="provider" xsi:type="string">sway_dove_express_shipping_bill_listing.sway_dove_express_shipping_bill_listing.sway_dove_express_shipping_bill_listing_columns_editor</item>
+                    <item name="target" xsi:type="string">startEdit</item>
+                    <item name="params" xsi:type="array">
+                        <item name="0" xsi:type="string">${ $.$data.rowIndex }</item>
+                        <item name="1" xsi:type="boolean">true</item>
+                    </item>
+                </param>
+            </childDefaults>
+        </settings>
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>history_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="history_id">
+            <settings>
+                <filter>text</filter>
+                <sorting>asc</sorting>
+                <label translate="true">ID</label>
+            </settings>
+        </column>
+        <column name="order_id">
+            <settings>
+                <filter>text</filter>
+                <sorting>asc</sorting>
+                <label translate="true">Order ID</label>
+            </settings>
+        </column>
+        <column name="c_bill">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Mã Bill</label>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <column name="c_tienhangvat">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Tiền hàng VAT</label>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <column name="message">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Thông điệp</label>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <column name="tracking">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Theo Dõi</label>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <column name="is_review_refund">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Đang Được Xem Xét Hoàn Lại Tiền</label>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="Sway\DoveExpressShipping\Ui\Component\Listing\Column\BillActions">
+            <settings>
+                <indexField>history_id</indexField>
+                <resizeEnabled>false</resizeEnabled>
+                <resizeDefaultWidth>107</resizeDefaultWidth>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

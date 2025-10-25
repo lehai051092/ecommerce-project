@@ -1,0 +1,102 @@
+<?php
+/* @var Create $block   */
+
+use Sway\AddressPopup\Block\Address\Create;
+$locationData = $block->modifyData();
+?>
+<div id="modal-address-add" class="modal-address-add" style="display: none">
+    <form class="address_add_form" data-mage-init='{"validation": {}}'>
+        <div class="name_input">
+            <div class="w-50">
+                <input name="firstname" id="firstname" class="required-entry" placeholder="<?= __('First Name') ?>" />
+            </div>
+            <div class="w-50">
+                <input name="lastname" id="lastname" class="required-entry" placeholder="<?= __('Last Name') ?>"/>
+            </div>
+        </div>
+        <div class="phone_input">
+            <div class="w-100">
+                <input name="phone"  data-validate="{required:true, 'validate-number':true}" id="phone" class="required-entry" placeholder="<?= __('Mobile Number') ?>"/>
+            </div>
+        </div>
+        <div class="select_address">
+            <div class="form-select-sm mb-3">
+                <select class="form-select required-entry" id="city" aria-label=".form-select-sm">
+                    <option value=""><?= __("Select province") ?></option>
+                </select>
+            </div>
+            <div class="form-select-sm mb-3">
+                <select class="form-select  required-entry " id="district" aria-label=".form-select-sm">
+                    <option value=""><?= __("Select district") ?></option>
+                </select>
+            </div>
+            <div class="form-select-sm mb-3">
+                <select class="form-select required-entry" id="ward" aria-label=".form-select-sm">
+                    <option value=""><?= __("Select ward") ?></option>
+                </select>
+            </div>
+
+        </div>
+        <div class="street" >
+            <label for="street" class=""><?= __("Please insert address") ?></label>
+            <textarea required name="street" id="street" cols="30" rows="10" class="required-entry"></textarea>
+        </div>
+    </form>
+</div>
+<script>
+    require([
+        'jquery',
+        'mage/translate',
+        'jquery/ui'
+    ], function($,$t){
+        "use strict";
+        $(document).ready( function() {
+            renderCity(<?= $locationData ?>);
+            function renderCity(data) {
+                for (const x of data.province) {
+                    $("#city").append($("<option></option>")
+                        .attr({"value": x.id, "data-name": x.name,'data-regions':x.parent_id,'data-codename': x.codename,'data-code': x.code})
+                            .text(x.name));
+                }
+                $("#city").change(function(){
+                    if(this.value !=="") {
+                        $("#district").html('');
+                        $("#ward").html('');
+                        const result = data.district.filter(n => n.parent_id === this.value)
+                        let i = 1;
+                        for (const k of result) {
+                            $("#district").append($("<option></option>")
+                                .attr({"value": k.id, "data-name": k.name,'selected': i===1,'data-codename': k.codename,'data-code': k.code})
+                                .text(k.name));
+                            if (i===1) {
+                                const dataWardFirstOption = data.ward.filter((n) => n.parent_id === k.id);
+                                let j =1;
+                                for (const y of dataWardFirstOption) {
+                                    $("#ward").append($("<option></option>")
+                                        .attr({"value": y.id, "data-name": y.name,'selected': j===1,'data-codename': y.codename,'data-code': y.code})
+                                        .text(y.name))
+                                    j++;
+                                }
+                            }
+                            i++;
+
+                        }
+                    }
+                });
+                $("#district").change(function(){
+                    if (this.value !== "") {
+                        $("#ward").html('');
+                        const dataWard = data.ward.filter((n) => n.parent_id === this.value);
+                        let i = 1;
+                        for (const w of dataWard) {
+                            $("#ward").append($("<option></option>")
+                                .attr({"value": w.id, "data-name": w.name,'selected': i===1,'data-codename':w.codename,'data-code': w.code})
+                                .text(w.name))
+                            i++;
+                        }
+                    }
+                });
+            }
+        });
+    })
+</script>

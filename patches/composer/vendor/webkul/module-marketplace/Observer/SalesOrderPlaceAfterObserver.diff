@@ -1,0 +1,46 @@
+diff --git a/vendor/webkul/module-marketplace/Observer/SalesOrderPlaceAfterObserver.php b/vendor/webkul/module-marketplace/Observer/SalesOrderPlaceAfterObserver.php
+index 8f32d4db..c5d9ceb1 100644
+--- a/vendor/webkul/module-marketplace/Observer/SalesOrderPlaceAfterObserver.php
++++ b/vendor/webkul/module-marketplace/Observer/SalesOrderPlaceAfterObserver.php
+@@ -437,6 +437,32 @@ class SalesOrderPlaceAfterObserver implements ObserverInterface
+                 $codRow = '';
+             }
+ 
++            $depositInfo = '';
++            if ($order->getData(\Sway\PrepaymentDeposit\Helper\Data::USE_PREPAYMENT_DEPOSIT)
++                && $order->getData(\Sway\PrepaymentDeposit\Helper\Data::TOTAL_DEPOSIT_AMOUNT)
++            ) {
++                $depositAmount = $order->getData(\Sway\PrepaymentDeposit\Helper\Data::TOTAL_DEPOSIT_AMOUNT);
++                $amountPayLate = $order->getGrandTotal() - $depositAmount;
++                $depositAmount = $this->_marketplaceHelper->getCurrentCurrencyPrice(
++                    $currencyRate,
++                    $depositAmount
++                );
++                $depositAmount = $order->formatPrice($depositAmount);
++                $amountPayLate = $this->_marketplaceHelper->getCurrentCurrencyPrice(
++                    $currencyRate,
++                    $amountPayLate
++                );
++                $amountPayLate = $order->formatPrice($amountPayLate);
++                $depositInfo = "<tr class='deposit'>
++                    <th colspan='3'>Cọc trước</th>
++                    <th colspan='3'>$depositAmount</th>
++                </tr>
++                <tr class='deposit_paylate'>
++                    <th colspan='3'>Còn lại</th>
++                    <th colspan='3'>$amountPayLate</th>
++                </tr>";
++            }
++
+             $orderinfo = $orderinfo."<tfoot class='order-totals'>
+                                 <tr class='subtotal'>
+                                     <th colspan='3'>".__('Shipping & Handling Charges')."</th>
+@@ -469,7 +495,7 @@ class SalesOrderPlaceAfterObserver implements ObserverInterface
+                                         $totalCod -
+                                         $couponAmount
+                                     )).'</span></td>
+-                                </tr></tfoot>';
++                                </tr>' . $depositInfo . '</tfoot>';
+ 
+             $emailTemplateVariables = [];
+             if ($shippingInfo != '') {

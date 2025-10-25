@@ -1,0 +1,157 @@
+@bg-color-btn-auth: #bea634;
+& when (@media-common = true) {
+    .catalog-product-view {
+        a:not(.primary), .alink {
+            color: black;
+            &.amreview-button {
+                color: white;
+            }
+        }
+        .amreview-review-items {
+            .amreview-author {
+                font-weight: 600;
+            }
+        }
+        .amreview-submit-form {
+            display: none;
+            &.active {
+                display: block;
+            }
+        }
+        .popup-authentication {
+            .modal-header {
+                display: none;
+            }
+            .block-authentication {
+                .block-title strong{
+                    font-weight: 700;
+                }
+                .text {
+                    text-align: right;
+                    margin-bottom: 20px;
+                }
+                .popup-action-register {
+                    color: #9F8A2B;
+                    font-size: 20px;
+                }
+                .action-login {
+                    background-color: @bg-color-btn-auth;
+                    color: white;
+                }
+                .secondary {
+                    padding-top: 0;
+                }
+                .action-close-popup {
+                    margin-left: 15px;
+                    line-height: 2.2rem;
+                    padding: 14px 17px;
+                    font-size: 1.8rem;
+                    border: solid 2px @bg-color-btn-auth;
+                }
+            }
+            .password {
+                position: relative;
+                .show-password {
+                    position: absolute;
+                    top: 50%;
+                    right: 10px;
+                    transform: translateY(-50%);
+                    cursor: pointer;
+                    font-size: 18px;
+                    z-index: 10;
+                    &::before {
+                        content: "";
+                        background-image: url(../images/icons/eye-open.png);
+                        width: 20px;
+                        height: 20px;
+                        display: block;
+                        background-size: contain;
+                    }
+                }
+                &.password-visible .show-password::before {
+                    background-image: url(../images/icons/eye-close.png);
+                }
+            }
+        }
+        .review-list {
+            border: solid 1px @bg-color-btn-auth;
+            border-radius: 10px;
+            > p {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .amreview-review-wrapper {
+                padding: 16px 12px;
+                background-color: #F3F3F3;
+                margin-bottom: 20px;
+                border: none;
+            }
+            .amreview-description {
+                span {
+                    padding: 10px;
+                }
+            }
+        }
+    }
+}
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__m) {
+    .catalog-product-view {
+        .amreview-review-items {
+            .customer-name .customer-image {
+                border-radius: 50%;
+                height: 85px;
+                width: 85px;
+            }
+        }
+    }
+}
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+    .catalog-product-view {
+        .sidebar-additional {
+            width: 25%;
+        }
+        .column.main {
+            width: 74.5%;
+        }
+        .customer-reviews,
+        .review-list {
+            margin-bottom: 20px;
+        }
+        .popup-authentication .modal-inner-wrap {
+            min-width: 500px;
+            width: 30%;
+        }
+        .amreview-review-items {
+            .amreview-author-details {
+                display: block;
+            }
+            .customer-name .customer-image {
+                border-radius: 50%;
+                height: 85px;
+                width: 85px;
+            }
+        }
+        .product-items {
+            .product-item-info {
+                .rewards__product-points {
+                    margin-top: 10px;
+                }
+            }
+        }
+    }
+}
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__xl) {
+    .catalog-product-view {
+        .amreview-review-items {
+            .amreview-author-details {
+                display: flex;
+            }
+            .customer-name .customer-image {
+                height: 85px;
+                width: 85px;
+            }
+        }
+    }
+}

@@ -1,0 +1,79 @@
+diff --git a/src/Rewards/Model/Earning/Rule/Condition/Customer.php b/src/Rewards/Model/Earning/Rule/Condition/Customer.php
+index 0ae80b6..184ef69 100644
+--- a/src/Rewards/Model/Earning/Rule/Condition/Customer.php
++++ b/src/Rewards/Model/Earning/Rule/Condition/Customer.php
+@@ -363,11 +363,11 @@ class Customer extends \Magento\Rule\Model\Condition\AbstractCondition
+     protected function isReferee($customer)
+     {
+         return $this->referralCollectionFactory->create()
+-            ->addFieldToFilter('customer_id', $customer->getId())
+-            ->addFieldToFilter('status', [
+-                \Mirasvit\Rewards\Model\Config::REFERRAL_STATUS_SIGNUP,
+-            ])
+-            ->count() > 0;
++                ->addFieldToFilter('customer_id', $customer->getId())
++                ->addFieldToFilter('status', [
++                    \Mirasvit\Rewards\Model\Config::REFERRAL_STATUS_SIGNUP,
++                ])
++                ->count() > 0;
+     }
+ 
+     /**
+@@ -378,12 +378,12 @@ class Customer extends \Magento\Rule\Model\Condition\AbstractCondition
+     protected function isReferral($customer)
+     {
+         return $this->referralCollectionFactory->create()
+-            ->addFieldToFilter('new_customer_id', $customer->getId())
+-            ->addFieldToFilter('status', [
+-                \Mirasvit\Rewards\Model\Config::REFERRAL_STATUS_SIGNUP,
+-                \Mirasvit\Rewards\Model\Config::REFERRAL_STATUS_MADE_ORDER,
+-            ])
+-            ->count() > 0;
++                ->addFieldToFilter('new_customer_id', $customer->getId())
++                ->addFieldToFilter('status', [
++                    \Mirasvit\Rewards\Model\Config::REFERRAL_STATUS_SIGNUP,
++                    \Mirasvit\Rewards\Model\Config::REFERRAL_STATUS_MADE_ORDER,
++                ])
++                ->count() > 0;
+     }
+ 
+     /**
+@@ -399,6 +399,7 @@ class Customer extends \Magento\Rule\Model\Condition\AbstractCondition
+             $numberOfOrders->addFieldToFilter('total_invoiced', ['notnull' => 0]);
+         } else {
+             $numberOfOrders->addFieldToFilter('status', $this->getConfig()->getGeneralEarnInStatuses());
++            $numberOfOrders->addFieldToFilter('is_customer_received', "true");
+         }
+ 
+         return $numberOfOrders->count();
+@@ -417,6 +418,7 @@ class Customer extends \Magento\Rule\Model\Condition\AbstractCondition
+             ->addFieldToFilter('customer_email', $customer->getEmail())
+             ->setOrderStateFilter(\Magento\Sales\Model\Order::STATE_CANCELED, true)
+             ->addFieldToFilter('status', $this->getConfig()->getGeneralEarnInStatuses())
++            ->addFieldToFilter('is_customer_received', "true")
+             ->load();
+         $customerTotals = $customerTotals->getTotals();
+         $lifetimeSales = floatval($customerTotals['lifetime']);
+diff --git a/src/Rewards/Observer/Order/OrderSaveAfter.php b/src/Rewards/Observer/Order/OrderSaveAfter.php
+index 766bb65..3d9b19c 100644
+--- a/src/Rewards/Observer/Order/OrderSaveAfter.php
++++ b/src/Rewards/Observer/Order/OrderSaveAfter.php
+@@ -65,9 +65,15 @@ class OrderSaveAfter implements \Magento\Framework\Event\ObserverInterface
+             $this->customerTierService->updateCustomerTier($order->getCustomerId());
+         }
+         if (in_array($status, $this->config->getGeneralEarnInStatuses())) {
+-            $this->earnCartPoints->add($order);
+-            $this->earnBehaviorPoints->add($order);
+-            $this->earnReferralPoints->add($order);
++            if ($status == "complete" && $order->getIsCustomerReceived()) {
++                $this->earnCartPoints->add($order);
++                $this->earnBehaviorPoints->add($order);
++                $this->earnReferralPoints->add($order);
++            } else if ($status != "complete") {
++                $this->earnCartPoints->add($order);
++                $this->earnBehaviorPoints->add($order);
++                $this->earnReferralPoints->add($order);
++            }
+         }
+ 
+         /** compatibility with PSP MultiSafepay. They do not call order cancel event */

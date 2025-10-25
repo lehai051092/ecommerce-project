@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Sway\PrepaymentDeposit\Api\DepositInterface" type="Sway\PrepaymentDeposit\Model\Api\Deposit"/>
+    <type name="Magento\Quote\Model\Cart\CartTotalRepository">
+        <plugin name="Sway_PrepaymentDeposit::Plugin_CartTotalRepository"
+                type="Sway\PrepaymentDeposit\Plugin\Quote\TotalsPlugin" sortOrder="10" disabled="false"/>
+    </type>
+    <type name="Magento\Payment\Model\Checks\SpecificationFactory">
+        <arguments>
+            <argument name="mapping" xsi:type="array">
+                <item name="prepayment_deposit_allowed_method" xsi:type="object">Sway\PrepaymentDeposit\Model\Checks\PrepaymentDepositAllowedMethod</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Payment\Model\MethodList">
+        <arguments>
+            <argument name="additionalChecks" xsi:type="array">
+                <item name="prepayment_deposit_allowed_method" xsi:type="string">prepayment_deposit_allowed_method</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

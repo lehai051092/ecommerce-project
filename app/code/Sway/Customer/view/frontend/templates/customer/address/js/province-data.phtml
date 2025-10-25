@@ -1,0 +1,14 @@
+<?php
+/**
+ * @var \Sway\Customer\Block\Account\Address\ProvinceInformation $block
+ */
+?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Sway_Customer/js/model/province-data": {
+                "provinceData": <?= $block->getProvinceDataJson() ?>
+            }
+        }
+    }
+</script>

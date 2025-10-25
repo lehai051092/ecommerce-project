@@ -1,0 +1,27 @@
+<div class="opc-checkout-footer sticky">
+    <div class="opc-checkout-footer-container">
+        <div class="block-order-summary left">
+            <div class="block-discount">
+                <!-- <div class="block-discount-title">
+                    <span class="title" data-bind="i18n: 'Voucher'"></span>
+                </div>
+                <div class="block-discount-form">
+                    <span class="action" data-bind="i18n: 'Nhập voucher'"></span>
+                </div> -->
+            </div>
+            <div class="opc-block-order-summary totals">
+                <!-- ko fastForEach: getRegion('totalCartItems') -->
+                    <!-- ko template: getTemplate() --><!-- /ko -->
+                <!--/ko-->
+                <!-- ko fastForEach: getRegion('totals') -->
+                    <!-- ko template: getTemplate() --><!-- /ko -->
+                <!--/ko-->
+            </div>
+
+        </div>
+
+        <!-- ko fastForEach: getRegion('actionsToolbar') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+        <!--/ko-->
+    </div>
+</div>

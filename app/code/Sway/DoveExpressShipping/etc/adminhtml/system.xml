@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="carriers">
+            <group id="dove_express_config" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Cấu hình Dove Express</label>
+                <field id="active_dove_express" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bật Tắt</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="token" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Token</label>
+                    <depends>
+                        <field id="active_dove_express">1</field>
+                    </depends>
+                </field>
+                <field id="api_url" type="text" translate="label" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Api Url</label>
+                    <validate>validate-url</validate>
+                    <depends>
+                        <field id="active_dove_express">1</field>
+                    </depends>
+                </field>
+                <field id="disable_ssl_verification" translate="label" type="select" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Tắt xác minh SSL</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="active_dove_express">1</field>
+                    </depends>
+                </field>
+                <include path="Sway_DoveExpressShipping::components/customer_received.xml"/>
+                <include path="Sway_DoveExpressShipping::components/tracking_bill.xml"/>
+                <include path="Sway_DoveExpressShipping::components/edit_bill.xml"/>
+                <include path="Sway_DoveExpressShipping::components/cancel_bill.xml"/>
+                <include path="Sway_DoveExpressShipping::components/create_bill.xml"/>
+                <include path="Sway_DoveExpressShipping::components/check_price.xml"/>
+                <include path="Sway_DoveExpressShipping::components/dove_express_delivery.xml"/>
+                <include path="Sway_DoveExpressShipping::components/dove_express.xml"/>
+                <include path="Sway_DoveExpressShipping::components/dove_land_transport.xml"/>
+            </group>
+        </section>
+    </system>
+</config>

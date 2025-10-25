@@ -1,0 +1,132 @@
+{
+    "name": "magento/project-community-edition",
+    "description": "eCommerce Platform for Growth (Community Edition)",
+    "type": "project",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "laminas/laminas-dependency-plugin": true,
+            "magento/*": true,
+            "php-http/discovery": true,
+            "cweagans/composer-patches": true
+        },
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "version": "2.4.6-p1",
+    "require": {
+        "ext-curl": "*",
+        "ext-iconv": "*",
+        "cweagans/composer-patches": "^1.7",
+        "experius/module-emailcatcher": "^3.5",
+        "magento/composer-dependency-version-audit-plugin": "~0.1",
+        "magento/composer-root-update-plugin": "~2.0",
+        "magento/product-community-edition": "2.4.6-p1",
+        "mageplaza/module-smtp": "^4.7",
+        "mirasvit/module-rewards": "*",
+        "ninja/module-couponlist": "v1.0.0",
+        "webkul/module-customoption": "5.0.3",
+        "webkul/module-marketplace": "v5.0.7-p1"
+    },
+    "autoload": {
+        "exclude-from-classmap": [
+            "**/dev/**",
+            "**/update/**",
+            "**/Test/**"
+        ],
+        "files": [
+            "app/etc/NonComposerComponentRegistration.php"
+        ],
+        "psr-0": {
+            "": [
+                "app/code/",
+                "generated/code/"
+            ]
+        },
+        "psr-4": {
+            "Magento\\": "app/code/Magento/",
+            "Magento\\Framework\\": "lib/internal/Magento/Framework/",
+            "Magento\\Setup\\": "setup/src/Magento/Setup/"
+        }
+    },
+    "require-dev": {
+        "allure-framework/allure-phpunit": "^2",
+        "dealerdirect/phpcodesniffer-composer-installer": "^0.7",
+        "dg/bypass-finals": "^1.4",
+        "friendsofphp/php-cs-fixer": "^3.8",
+        "lusitanian/oauth": "^0.8",
+        "magento/magento-coding-standard": "*",
+        "magento/magento2-functional-testing-framework": "^4.2.1",
+        "pdepend/pdepend": "^2.10",
+        "phpmd/phpmd": "^2.12",
+        "phpstan/phpstan": "^1.9",
+        "phpunit/phpunit": "^9.5",
+        "sebastian/phpcpd": "^6.0",
+        "symfony/finder": "^5.4"
+    },
+    "conflict": {
+        "gene/bluefoot": "*"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Magento\\PhpStan\\": "dev/tests/static/framework/Magento/PhpStan/",
+            "Magento\\Sniffs\\": "dev/tests/static/framework/Magento/Sniffs/",
+            "Magento\\TestFramework\\Inspection\\": "dev/tests/static/framework/Magento/TestFramework/Inspection/",
+            "Magento\\TestFramework\\Utility\\": "dev/tests/static/framework/Magento/TestFramework/Utility/",
+            "Magento\\Tools\\": "dev/tools/Magento/Tools/",
+            "Magento\\Tools\\Sanity\\": "dev/build/publication/sanity/Magento/Tools/Sanity/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "repositories": {
+        "mirasvit-rwp2": {
+            "type": "composer",
+            "url": "https://63250:RIKVZEJWNA@packages.mirasvit.com/63250:RIKVZEJWNA/"
+        },
+        "0": {
+            "type": "composer",
+            "url": "https://repo.magento.com/"
+        }
+    },
+    "extra": {
+        "magento-force": "override",
+        "patches": {
+            "webkul/module-marketplace": {
+                "Controller/Product/Save.php": "patches/composer/vendor/webkul/module-marketplace/Controller/Product/Save.diff",
+                "Controller/Product/SaveProduct.php": "patches/composer/vendor/webkul/module-marketplace/Controller/Product/SaveProduct.diff",
+                "layout_template_block_name": "patches/composer/vendor/webkul/module-marketplace/fix_template_name_layout.diff",
+                "fix_sku_product": "patches/composer/vendor/webkul/module-marketplace/fix_sku_product_creat_by_seller.diff",
+                "update_status_when_invoice_create": "patches/composer/vendor/webkul/module-marketplace/fix_logic_create_invoice_status.diff",
+                "Observer/SalesOrderInvoiceSaveAfterObserver.php": "patches/composer/vendor/webkul/module-marketplace/Observer/SalesOrderInvoiceSaveAfterObserver.diff",
+                "Observer/SalesOrderPlaceAfterObserver.php": "patches/composer/vendor/webkul/module-marketplace/Observer/SalesOrderPlaceAfterObserver.diff",
+                "fix_bug_change_order_status_when_refund": "patches/composer/vendor/webkul/module-marketplace/fix_bug_change_order_status_when_refund.diff",
+                "fix_logic_update_chart": "patches/composer/vendor/webkul/module-marketplace/fix_logic_chart.diff",
+                "create_view_model_update_chart": "patches/composer/vendor/webkul/module-marketplace/create_view_model.diff",
+                "Controller_Mui_Bookmark_Save": "patches/composer/vendor/webkul/module-marketplace/fix_bug_critical_when_in_contructor_Controller_Mui_Bookmark_Save.diff",
+                "seller_listing_page_fix_bug": "patches/composer/vendor/webkul/module-marketplace/seller_listing_page_fix_bug.diff"
+            },
+            "webkul/module-customoption": {
+                "add_custom_weight_to_custom_option": "patches/composer/vendor/webkul/module-customoption/add_custom_weight_to_custom_option.diff"
+            },
+            "mirasvit/module-rewards": {
+                "update_logic_add_point_when_customer_recived_order": "patches/composer/vendor/mirasvit/module-rewards/update_logic_add_point.diff",
+                "notify_for_customer_when_order_is_cancel_or_refund": "patches/composer/vendor/mirasvit/module-rewards/notify_reward_point_when_cancel_refund_order.diff"
+            },
+            "magento/framework": {
+                "ACPT-1742-fix_redis_session_use_503_page_trarce_bug_area_code": "patches/composer/vendor/magento/fix_redis_session_use_503_page_trarce_bug_area_code.diff",
+                "remove_price_decimal": "patches/composer/vendor/magento/remove_decimal_in_price_input.diff"
+            },
+            "magento/module-sales": {
+                "disable_change_order_status_in_admin_be": "patches/composer/vendor/magento/disable_change_order_status_in_admin_be.diff"
+            },
+            "magento/module-sales-rule": {
+                "disable_apply_coupon_for_shipping": "patches/composer/vendor/magento/disable_apply_coupon_for_shipping.diff"
+            }
+        }
+    }
+}

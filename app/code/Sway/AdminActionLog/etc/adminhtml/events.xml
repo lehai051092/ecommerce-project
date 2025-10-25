@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="mp_approve_product">
+        <observer name="sway_adminactionlog_observer_backend_mp_approveproduct_mp_approve_product" instance="Sway\AdminActionLog\Observer\Backend\Mp\ApproveProduct"/>
+    </event>
+    <event name="mp_disapprove_product">
+        <observer name="sway_adminactionlog_observer_backend_mp_disapproveproduct_mp_disapprove_product" instance="Sway\AdminActionLog\Observer\Backend\Mp\DisapproveProduct"/>
+    </event>
+    <event name="mp_deny_product">
+        <observer name="sway_adminactionlog_observer_backend_mp_denyproduct_mp_deny_product" instance="Sway\AdminActionLog\Observer\Backend\Mp\DenyProduct"/>
+    </event>
+    <event name="catalog_product_delete_after_done">
+        <observer name="sway_adminactionlog_observer_backend_catalog_productdeleteafterdone_catalog_product_delete_after_done" instance="Sway\AdminActionLog\Observer\Backend\Catalog\ProductDeleteAfterDone"/>
+    </event>
+    <event name="mp_approve_order">
+        <observer name="sway_adminactionlog_observer_backend_mp_approveorder_mp_approve_order" instance="Sway\AdminActionLog\Observer\Backend\Mp\ApproveOrder"/>
+    </event>
+    <event name="order_cancel_after">
+        <observer name="sway_adminactionlog_observer_backend_order_cancelafter_order_cancel_after" instance="Sway\AdminActionLog\Observer\Backend\Order\CancelAfter"/>
+    </event>
+    <event name="sales_order_invoice_save_after">
+        <observer name="sway_adminactionlog_observer_backend_sales_orderinvoicesaveafter_sales_order_invoice_save_after" instance="Sway\AdminActionLog\Observer\Backend\Sales\OrderInvoiceSaveAfter"/>
+    </event>
+    <event name="sales_order_creditmemo_save_after">
+        <observer name="sway_adminactionlog_observer_backend_sales_ordercreditmemosaveafter_sales_order_creditmemo_save_after" instance="Sway\AdminActionLog\Observer\Backend\Sales\OrderCreditmemoSaveAfter"/>
+    </event>
+</config>

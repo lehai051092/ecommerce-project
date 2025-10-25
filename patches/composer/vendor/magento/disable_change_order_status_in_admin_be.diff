@@ -1,0 +1,13 @@
+diff --git a/module-sales/view/adminhtml/templates/order/view/history.phtml b/module-sales/view/adminhtml/templates/order/view/history.phtml
+index a168a89ed..cf751dc37 100644
+--- a/module-sales/view/adminhtml/templates/order/view/history.phtml
++++ b/module-sales/view/adminhtml/templates/order/view/history.phtml
+@@ -14,7 +14,7 @@
+             <div class="admin__field">
+                 <label for="history_status" class="admin__field-label"><?= $block->escapeHtml(__('Status')) ?></label>
+                 <div class="admin__field-control">
+-                    <select name="history[status]" id="history_status" class="admin__control-select">
++                    <select name="history[status]" id="history_status" class="admin__control-select" disabled>
+                         <?php foreach ($block->getStatuses() as $_code => $_label): ?>
+                             <option value="<?= $block->escapeHtmlAttr($_code) ?>"
+                                 <?php if ($_code == $block->getOrder()->getStatus()): ?> selected="selected"

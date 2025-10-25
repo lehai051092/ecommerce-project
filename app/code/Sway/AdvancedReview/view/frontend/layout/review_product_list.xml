@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info.product_additional_data" remove="true" />
+        <referenceContainer name="content">
+            <block class="Sway\AdvancedReview\Block\Review\Product\View\ListView"
+                   name="Sway.product.info.product_additional_data"
+                   template="Sway_AdvancedReview::product/view/list.phtml"
+                   before="product_review_list.toolbar">
+                <arguments>
+                    <argument name="advanced-review-helper" xsi:type="object">Sway\AdvancedReview\Helper\BlockHelper</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

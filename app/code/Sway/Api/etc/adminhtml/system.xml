@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="report_gov" translate="label" type="text" sortOrder="350" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Gov Report</label>
+            <tab>sway</tab>
+            <resource>Sway_Api::report_gov</resource>
+            <group id="general" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Thông tin đăng nhập</label>
+                <field id="enable" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable</label>
+                    <config_path>report_gov/general/enable</config_path>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="user_name" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1"  canRestore="1">
+                    <label>Tên đăng nhập</label>
+                    <config_path>report_gov/general/user_name</config_path>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="password" translate="label" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Mật khẩu</label>
+                    <config_path>report_gov/general/password</config_path>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <frontend_model>Sway\Api\Block\Adminhtml\System\Config\Link</frontend_model>
+                    <comment>Thông tin đăng nhập ở đây chỉ phục vụ cho việc báo cáo với Bộ Công Thương, tham khảo <a href="https://dangkywebsitevoibocongthuong.com/huong-dan-thuc-hien-tich-hop-bao-cao-voi-he-thong-online-gov-vn" target="_blank"> ở đây </a> để biết thêm thông tin</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,19 @@
+<!--@subject {{var customer.name}} mời bạn sử dụng {{var store.getFrontendName()}} @-->
+
+{{template config_path="design/email/header_template"}}
+<div class="invite" style="display: flex; flex: 50%">
+    <div class="column">
+        Gửi {{var name}},<br><br>
+
+        {{var customer.name}} đã mời bạn sử dụng <a href="{{var invitation_url}}">{{var store.getFrontendName()}}</a>:<br><br>
+
+        {{depend message}}
+        {{var message|text}} <br>
+        {{/depend}}
+    </div>
+    <div class="column">
+        <img src="{{view url='Mirasvit_Rewards/images/invite.png'}}" alt="{{trans 'Rewards Referral System'}}" />
+    </div>
+</div>
+
+{{template config_path="design/email/footer_template"}}

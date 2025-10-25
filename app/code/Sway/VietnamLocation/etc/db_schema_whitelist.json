@@ -1,0 +1,20 @@
+{
+    "sway_vietnam_location": {
+        "column": {
+            "vietnamlocation_id": true,
+            "parent_id": true,
+            "code": true,
+            "name": true,
+            "codename": true,
+            "type": true,
+            "region_code": true,
+            "province_code": true,
+            "district_code": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

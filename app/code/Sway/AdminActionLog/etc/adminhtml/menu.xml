@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+	<menu>
+		<add
+            id="Sway_AdminActionLog::sway_adminactionlog_log"
+            title="Log"
+            module="Sway_AdminActionLog"
+            sortOrder="13"
+            resource="Sway_AdminActionLog::Log"
+            parent="Sway_Theme::menu"
+            action="sway_adminactionlog/log/index"
+        />
+    </menu>
+</config>

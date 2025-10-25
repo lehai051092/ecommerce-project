@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="vietqr_generate_qr_code" translate="Viet QR generate code" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="15">
+        <label>API tạo mã QR code bởi VietQR</label>
+        <depends>
+            <field id="active">1</field>
+            <field id="qr_code">vietQR</field>
+        </depends>
+        <field id="api_url" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="1" translate="label" type="text">
+            <label>API Url</label>
+            <config_path>payment/vietqr_generate_qr_code/api_url</config_path>
+        </field>
+        <field id="x_client_id" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="5" translate="label" type="text">
+            <label>Client ID</label>
+            <config_path>payment/vietqr_generate_qr_code/x_client_id</config_path>
+            <comment>Client Id để chứng thực. Truy cập My VietQR để lấy Client Id</comment>
+        </field>
+        <field id="x_api_key" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="9" translate="label" type="text">
+            <label>API Key</label>
+            <config_path>payment/vietqr_generate_qr_code/x_api_key</config_path>
+            <comment>Client Id để chứng thực. Truy cập My VietQR để lấy Client Id</comment>
+        </field>
+        <field id="acq_id" translate="label" type="select" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Acq Id</label>
+            <source_model>Sway\VietQR\Model\Config\Source\Banks</source_model>
+            <config_path>payment/vietqr_generate_qr_code/acq_id</config_path>
+            <comment>Mã định danh ngân hàng (thường gọi là BIN) 6 chữ số, quy đinh bởi ngân hàng nước</comment>
+        </field>
+        <field id="account_no" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="17" translate="label" type="text">
+            <label>Account No</label>
+            <config_path>payment/vietqr_generate_qr_code/account_no</config_path>
+            <comment>Số tài khoản ngân hàng thụ hưởng. Chỉ nhập số, tối thiểu 6 ký tự, tối đa 19 kí tự</comment>
+        </field>
+        <field id="account_name" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="21" translate="label" type="text">
+            <label>Account Name</label>
+            <config_path>payment/vietqr_generate_qr_code/account_name</config_path>
+            <comment>Tên tài khoản ngân hàng. Nhập tiếng Việt không dấu, viết hoa, tối thiểu 5 ký tự, tối đa 50 kí tự, không chứa các ký tự đặc biệt.</comment>
+        </field>
+        <field id="format" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="25" translate="label" type="text">
+            <label>Format</label>
+            <config_path>payment/vietqr_generate_qr_code/format</config_path>
+            <comment>Định dạng VietQR trả về</comment>
+        </field>
+        <field id="template" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="29" translate="label" type="text">
+            <label>Template</label>
+            <config_path>payment/vietqr_generate_qr_code/template</config_path>
+            <comment>Mẫu VietQR trả về</comment>
+        </field>
+    </group>
+</include>

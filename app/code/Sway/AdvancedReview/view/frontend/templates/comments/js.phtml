@@ -1,0 +1,18 @@
+<?php /** @var $block \Sway\AdvancedReview\Block\Comment\JsInit */ ?>
+
+<script type="text/x-magento-init" data-amreview-js="js-initialize">
+        {
+            "*": {
+                "Sway_AdvancedReview/js/comments/handler": {
+                    "updateUrl": "<?= $block->escapeUrl($block->getUpdateUrl()) ?>",
+                    "submitUrl": "<?= $block->escapeUrl($block->getSubmitUrl()) ?>"
+                }
+            }
+        }
+</script>
+<script>
+    // Magento 2.2.3 fix
+    require(['mage/apply/main'], function (mage) {
+        mage.apply('data-amreview-js="js-initialize"');
+    });
+</script>

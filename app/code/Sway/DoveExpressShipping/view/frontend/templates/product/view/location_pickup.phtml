@@ -1,0 +1,88 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+/** @var $escaper \Magento\Framework\Escaper */
+/** @var $block \Sway\DoveExpressShipping\Block\Catalog\Product\Location */
+$viewModel = $block->getViewModel();
+$orderHelper = $viewModel->getOrderHelper();
+$helper = $viewModel->getHelper();
+$product = $block->getProduct();
+$sellerId = '';
+$marketplaceProduct = $helper->getSellerProductDataByProductId($product['entity_id']);
+foreach ($marketplaceProduct as $value) {
+    $sellerId = $value['seller_id'];
+}
+$sellerInfo = $helper->getSellerInfo($sellerId);
+$shopUrl = $sellerInfo['shop_url'];
+$locality = $sellerInfo['company_locality'] ?? '';
+$companyLocality = trim($locality);
+$companyLocality = $escaper->escapeHtml($companyLocality);
+?>
+<?php if ($block->getSwayLocation()) : ?>
+<div class="sway-location-contain">
+    <span><?= __('Khu vực có thể vận chuyển: ') ?></span>
+    <?= $block->getSwayLocation() ?>
+</div>
+<?php endif; ?>
+<?php if (count($block->getSwayAllowShippingMethods())): ?>
+    <div class="product-allow-shipping-methods">
+        <?php foreach ($block->getSwayAllowShippingMethods() as $carrierCode => $title): ?>
+            <div class="product-method-item" data-method="<?= $carrierCode ?>">
+                <span>
+                    <?= $escaper->escapeHtml($title) ?>
+                </span>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <div id="delivery-modal">
+        <div class="w-100 d-flex">
+            <img src="<?= $escaper->escapeUrl($block->getViewFileUrl("images/icons/delivery.svg")) ?>" alt="">
+            <span class="delivery-policy"></span>
+        </div>
+    </div>
+
+<?php endif; ?>
+<div class="product-policy">
+    <a href="https://conduongdacsan.vn/chinh-sach-doi-tra">
+        <img src="<?= $escaper->escapeUrl($block->getViewFileUrl("images/icons/transfer.svg")) ?>" alt="">
+        <span>
+            <?= __('Chính sách đổi trả') ?>
+        </span>
+    </a>
+</div>
+<?php if (count($block->getSwayAllowShippingMethods())): ?>
+    <script type="text/javascript">
+        require([
+            "jquery",
+            "Magento_Ui/js/modal/modal"
+        ],function($, modal) {
+            const expressChangeTime = 19
+
+            var options = {
+                type: 'popup',
+                responsive: true,
+                title: 'Thông tin vận chuyển',
+                modalClass: 'delivery-modal-wrapper'
+            };
+
+            var popup = modal(options, $('#delivery-modal'));
+            $(".product-method-item").click(function() {
+                const carrierCode = $(this).data('method');
+                const today = new Date();
+                if (carrierCode == 'dove_express_delivery_shipping') {
+                    $('.delivery-policy').text('Giao hàng trong vòng 2-3 ngày');
+                    const estDate = (today.getHours() >= expressChangeTime) ?  new Date(today.setDate(today.getDate() + 4)) : new Date(today.setDate(today.getDate() + 3))
+                    $('.delivery-estimate').text(`Thời gian dự kiến: Ngày ${estDate.getDate()} tháng ${estDate.getMonth() + 1} năm ${estDate.getFullYear()}`);
+                }
+
+                if (carrierCode == 'dove_express_shipping') {
+                    $('.delivery-policy').text('Giao hàng trong vòng 24h kể từ ngày xuất hàng');
+                }
+
+                $('#delivery-modal').modal('openModal');
+            });
+        });
+    </script>
+<?php endif; ?>

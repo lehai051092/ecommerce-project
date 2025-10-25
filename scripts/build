@@ -1,0 +1,6 @@
+#! /bin/bash
+
+set -e
+
+echo -ne "\n==> Install Composer & Dump Autoload\n"
+php composer.phar install -n

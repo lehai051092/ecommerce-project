@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Home</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="Home" />
+    <meta name="keywords" content="Home" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script>
+      (function(d)
+      {
+        var config = {
+            kitId: 'nxp0vhb',
+            scriptTimeout: 3000,
+            async: true,
+          },
+          h = d.documentElement,
+          t = setTimeout(function()
+          {
+            h.className = h.className.replace(/\\bwf-loading\b/g, '') + ' wf-inactive';
+          }, config.scriptTimeout),
+          tk = d.createElement('script'),
+          f = false,
+          s = d.getElementsByTagName('script')[0],
+          a;
+        h.className += ' wf-loading';
+        tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+        tk.async = true;
+        tk.onload = tk.onreadystatechange = function()
+        {
+          a = this.readyState;
+          if (f || (a && a != 'complete' && a != 'loaded')) return;
+          f = true;
+          clearTimeout(t);
+          try
+          {
+            Typekit.load(config);
+          }
+          catch (e)
+          {}
+        };
+        s.parentNode.insertBefore(tk, s);
+      })(document);
+
+    </script>
+  </head>
+  <body>
+    <div class="header">
+      <div class="d-flex justify-content-between align-items-center"><img class="logo" src="images/logo-small.png" />
+        <div class="search">
+          <input class="form-control search__input" placeholder="Tìm kiếm sản phẩm" /><span class="search__icon"></span>
+        </div>
+        <div class="menu">
+          <div class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img class="avatar" src="https://placehold.co/32" /><span class="name">Mikelodic</span></div>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+            <li>
+              <hr class="dropdown-divider" />
+            </li>
+            <li><a class="dropdown-item" href="#">Separated link</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <h1>Homepage</h1>
+    <script src="js/main.js"></script>
+  </body>
+</html>

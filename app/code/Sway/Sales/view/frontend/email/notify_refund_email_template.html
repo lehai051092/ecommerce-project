@@ -1,0 +1,18 @@
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<!--@subject {{trans "Email order has been refund by customer."}} @-->
+{{template config_path="design/email/header_template"}}
+<table>
+    <tr class="email-intro">
+        <td>
+            <p> Khách hàng <a href = "mailto:{{var customer_email}}?subject = Feedback&body = Message">{{var customer_email}}</a>
+                có đơn hàng <a href="{{var base_url}}marketplace/order/view/id/{{var order_id}}/">#{{var increment_id}}</a> đang có nhu cầu muốn trả hàng.
+            </p>
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

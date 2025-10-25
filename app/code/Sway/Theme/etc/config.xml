@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <sway_theme>
+            <contact_buttons>
+                <call_to>908-523-0333</call_to>
+                <messenger_redirect_to>https://m.me/your-facebook-page</messenger_redirect_to>
+                <zalo_redirect_to>https://zalo.me/sdt</zalo_redirect_to>
+            </contact_buttons>
+        </sway_theme>
+    </default>
+</config>

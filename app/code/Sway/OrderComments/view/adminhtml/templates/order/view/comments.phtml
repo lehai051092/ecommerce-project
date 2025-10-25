@@ -1,0 +1,22 @@
+<?php
+/**
+ * @var $block \Sway\Sales\Preference\Block\Adminhtml\Order\View
+ * @var $escaper \Magento\Framework\Escaper
+ */
+?>
+<?php if (!empty($block->getOrder()->getSwayOrderComments())): ?>
+    <section class="admin__page-section">
+        <div class="admin__page-section-title">
+        <span class="title"><?= /* @noEscape */ __('Order Note') ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <div class="admin__page-section-item">
+                <div class="admin__page-section-item-content">
+                    <div class="order-payment-method-title Sway-order-comments-box" id="order-comments-label-div">
+                    <span><?= $escaper->escapeHtml(nl2br($block->getOrder()->getSwayOrderComments())); ?></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>

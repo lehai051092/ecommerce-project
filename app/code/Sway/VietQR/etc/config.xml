@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <vietqr>
+                <active>1</active>
+                <qr_code>sepay</qr_code>
+                <model>Sway\VietQR\Model\Payment\VietQR</model>
+                <order_status>pending</order_status>
+                <title>VietQR</title>
+                <allowspecific>0</allowspecific>
+                <group>offline</group>
+                <min_order_amount>5000</min_order_amount>
+            </vietqr>
+            <vietqr_generate_qr_code>
+                <api_url>https://api.vietqr.io/v2</api_url>
+                <format>text</format>
+                <template>compact</template>
+            </vietqr_generate_qr_code>
+            <sepay_generate_qr_code>
+                <bank_name>KienLongBank</bank_name>
+                <template>compact</template>
+            </sepay_generate_qr_code>
+        </payment>
+    </default>
+</config>

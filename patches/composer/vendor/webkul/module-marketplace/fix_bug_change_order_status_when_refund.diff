@@ -1,0 +1,13 @@
+diff --git a/Observer/SalesOrderCreditmemoSaveAfterObserver.php b/Observer/SalesOrderCreditmemoSaveAfterObserver.php
+index ab9e7f5..2ada481 100644
+--- a/Observer/SalesOrderCreditmemoSaveAfterObserver.php
++++ b/Observer/SalesOrderCreditmemoSaveAfterObserver.php
+@@ -384,6 +384,8 @@ class SalesOrderCreditmemoSaveAfterObserver implements ObserverInterface
+                 }
+                 if ($isAllRefunded) {
+                     $tracking->setOrderStatus('closed');
++                    $order->setStatus("closed");
++                    $order->setState("closed");
+                 } else {
+                     $tracking->setOrderStatus('complete');
+                 }

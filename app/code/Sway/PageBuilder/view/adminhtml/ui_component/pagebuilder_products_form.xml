@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd" extends="pagebuilder_base_form">
+    <fieldset name="appearance_fieldset" sortOrder="10" component="Magento_PageBuilder/js/form/element/dependent-fieldset">
+        <field name="condition_option" sortOrder="20" formElement="select" component="Magento_PageBuilder/js/form/element/condition-options">
+            <settings>
+                <exports>
+                    <link name="sway_best_sellingVisible">${$.parentName}.sway_best_selling:visible</link>
+                    <link name="sway_promotion_productsVisible">${$.parentName}.sway_promotion_products:visible</link>
+                    <link name="sway_recommended_productsVisible">${$.parentName}.sway_recommended_products:visible</link>
+                    <link name="sway_products_near_youVisible">${$.parentName}.sway_products_near_you:visible</link>
+                </exports>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options>
+                            <option name="3" xsi:type="array">
+                                <item name="size" xsi:type="string">small</item>
+                                <item name="value" xsi:type="string">sway_best_selling</item>
+                                <item name="title" xsi:type="string" translate="true">Sway best selling</item>
+                            </option>
+                            <option name="4" xsi:type="array">
+                                <item name="size" xsi:type="string">small</item>
+                                <item name="value" xsi:type="string">sway_promotion_products</item>
+                                <item name="title" xsi:type="string" translate="true">Sway promotion products</item>
+                            </option>
+                            <option name="5" xsi:type="array">
+                                <item name="size" xsi:type="string">small</item>
+                                <item name="value" xsi:type="string">sway_recommended_products</item>
+                                <item name="title" xsi:type="string" translate="true">Sway recommended products</item>
+                            </option>
+                            <option name="6" xsi:type="array">
+                                <item name="size" xsi:type="string">small</item>
+                                <item name="value" xsi:type="string">sway_products_near_you</item>
+                                <item name="title" xsi:type="string" translate="true">Sway products near you</item>
+                            </option>
+                        </options>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+</form>

@@ -1,0 +1,18 @@
+.wk-dash-label .status.successful_delivery {
+    background-color: rgb(90, 202, 90);
+}
+.wk-dash-label .status.delivering,
+.wk-dash-label .status.waiting_delivery,
+.wk-dash-label .status.need_confirm {
+    background-color: rgb(79, 158, 231);
+}
+.wk-mp-grid-status-delivering:before,
+.wk-mp-grid-status-waiting_delivery:before,
+.wk-mp-grid-status-need_confirm:before {
+    background-color: #007EFF;
+    border: 1px solid #007EFF;
+}
+.wk-mp-grid-status-successful_delivery:before {
+    background-color: #19A709;
+    border: 1px solid #19A709;
+}

@@ -1,0 +1,331 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../app/code/Magento/Webapi/etc/webapi.xsd">
+<!--    Home-->
+    <route method="GET" url="/V1/banner/get-banners">
+        <service class="Sway\Api\Banner\BannerInterface" method="getData" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route method="GET" url="/V1/categories/homepage">
+        <service class="Sway\Api\Category\CategoryInterface" method="listAll"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+<!--    Shop-->
+
+    <route method="GET" url="/V1/seller/get-categories/:store_id">
+        <service class="Sway\Api\Store\StoreInterface" method="getCategoriesByStoreId" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route method="GET" url="/V1/seller/get-products/:seller_id">
+        <service class="Sway\Api\Store\StoreInterface" method="getProductBySellerId" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route method="GET" url="/V1/seller/get-reports/:seller_id">
+        <service class="Sway\Api\Store\StoreInterface" method="getStoreReports" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+<!--    Seller -->
+    <route method="GET" url="/V1/seller/get-all">
+        <service class="Sway\Api\Seller\SellerInterface" method="getAll" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route method="GET" url="/V1/seller/get-store/:seller_id">
+        <service class="Sway\Api\Seller\SellerInterface" method="getById" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <route method="GET" url="/V1/seller/get-follower">
+        <service class="Sway\Api\Seller\SellerInterface" method="getFollowerById" />
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+<!--    Product-->
+    <route method="GET" url="/V1/product/get-categories/:product_id">
+        <service class="Sway\Api\Product\ProductInterface" method="getCategoriesByProductId" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route method="GET" url="/V1/product/get-all">
+        <service class="Sway\Api\Product\ProductInterface" method="getAll" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+<!--    Review-->
+    <route method="POST" url="/V1/product/review/save">
+        <service class="Sway\Api\Review\ReviewInterface" method="save" />
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+
+<!--    Voucher-->
+    <route method="GET" url="/V1/config/home-page">
+        <service class="Sway\Api\Api\ConfigInterface" method="getHomepageConfig" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+<!--    Search Guest-->
+    <route method="GET" url="/V1/search">
+        <service class="Sway\Api\Search\SearchInterface" method="search" />
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <!--    Login Search-->
+    <route method="GET" url="/V1/advanced/search">
+        <service class="Sway\Api\Search\SearchInterface" method="searchAdvanced" />
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+<!--    Cart-->
+    <route url="/V1/cart/information" method="GET">
+        <service class="Sway\Api\Cart\CartInterface" method="getCartInformation"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/cart/shipping-addresses" method="POST">
+        <service class="Sway\Api\Cart\CartInterface" method="getShippingAddressesForQuoteItem"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/cart/shipping-methods" method="POST">
+        <service class="Sway\Api\Cart\CartInterface" method="getShippingMethodsForQuoteItem"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/cart/coupons-list" method="GET">
+        <service class="Sway\Api\Cart\CartInterface" method="getCouponsListByQuoteId"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/cart/add-to-cart" method="POST">
+        <service class="Sway\Api\Cart\CartInterface" method="addToCart"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/cart/change-quantity" method="POST">
+        <service class="Sway\Api\Cart\CartInterface" method="changeQuantityCartItemByCustomer"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/cart/delete-item" method="POST">
+        <service class="Sway\Api\Cart\CartInterface" method="deleteCartItemByCustomer"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/cart/update-option-item" method="POST">
+        <service class="Sway\Api\Cart\CartInterface" method="updateOptionItem"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/cart/add-shipping-method" method="POST">
+        <service class="Sway\Api\Api\ShippingInformationManagementInterface" method="addShippingMethod"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <!-- Managing My payment information -->
+    <route url="/V1/cart/set-payment-information" method="POST">
+        <service class="Magento\Checkout\Api\PaymentInformationManagementInterface" method="savePaymentInformation"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="cartId" force="true">%cart_id%</parameter>
+        </data>
+    </route>
+    <!-- My place order with payment information saving -->
+    <route url="/V1/cart/place-order" method="POST">
+        <service class="Magento\Checkout\Api\PaymentInformationManagementInterface" method="savePaymentInformationAndPlaceOrder"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="cartId" force="true">%cart_id%</parameter>
+        </data>
+    </route>
+
+    <!-- My account filter order by status -->
+    <route url="/V1/customer/order/history" method="POST">
+        <service class="Sway\Api\Order\OrderHistoryInterface" method="getOrderCollectionByCustomerId"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <!-- My account cancel order by id -->
+    <route url="/V1/customer/order/:orderId/cancel" method="POST">
+        <service class="Sway\Api\Order\OrderHistoryInterface" method="cancel"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <!-- My account get order detail by id -->
+    <route url="/V1/customer/order/:orderId" method="POST">
+        <service class="Sway\Api\Order\OrderHistoryInterface" method="getOrderById"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <route url="/V1/customer/order-origin/:orderId" method="GET">
+        <service class="Sway\Api\Order\OrderHistoryInterface" method="getListOrderOrigin"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+<!--    Customer-->
+    <route url="/V1/customer/delete" method="GET">
+        <service class="Sway\Api\Customer\CustomerInterface" method="deleteCustomer"/>
+        <resources>
+            <resource ref="self" />
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/customers/me" method="GET">
+        <service class="Sway\Api\Customer\CustomerInterface" method="getById"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+
+    <!--HashTag-->
+    <route url="/V1/hashtag/get-all" method="GET">
+        <service class="Sway\Api\HashTag\HashTagInterface" method="getAll"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+
+    <route url="/V1/hashtag/product/:id" method="GET">
+        <service class="Sway\Api\HashTag\HashTagInterface" method="getProductById"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+
+    <!-- Rewards -->
+    <route url="/V1/rewards/customer/transactions" method="GET">
+        <service class="Sway\Api\Reward\RewardsInterface" method="getTransactions"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/cart/rewards/apply" method="POST">
+        <service class="Sway\Api\Reward\RewardsInterface" method="apply"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/rewards/product/points/get" method="POST">
+        <service class="Mirasvit\Rewards\Api\ProductPointsInterface" method="get"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+
+    <route url="/V1/sway/report/gov" method="POST">
+        <service class="Sway\Api\Api\ReportInterface" method="execute"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+</routes>

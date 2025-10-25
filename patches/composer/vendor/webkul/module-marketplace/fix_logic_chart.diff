@@ -1,0 +1,153 @@
+diff --git a/Controller/Account/Chart.php b/Controller/Account/Chart.php
+index 83f0fa6..243dd63 100644
+--- a/Controller/Account/Chart.php
++++ b/Controller/Account/Chart.php
+@@ -4,15 +4,13 @@
+  *
+  * @category  Webkul
+  * @package   Webkul_Marketplace
+- * @author    Webkul
+- * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
++ * @author    Webkul Software Private Limited
++ * @copyright Webkul Software Private Limited (https://webkul.com)
+  * @license   https://store.webkul.com/license.html
+  */
+ namespace Webkul\Marketplace\Controller\Account;
+
+ use Magento\Framework\App\Action\Context;
+-use Magento\Framework\View\Result\PageFactory;
+-use Magento\Customer\Model\Session;
+
+ /**
+  * Webkul Marketplace Chart Controller.
+@@ -20,49 +18,24 @@ use Magento\Customer\Model\Session;
+ class Chart extends \Magento\Framework\App\Action\Action
+ {
+     /**
+-     * @var \Magento\Customer\Model\Session
+-     */
+-    protected $_customerSession;
+-
+-    /**
+-     * @var \Webkul\Marketplace\Block\Account\Dashboard\Diagrams
+-     */
+-    protected $diagrams;
+-
+-    /**
+-     * @var \Webkul\Marketplace\Block\Account\Dashboard\LocationChart
++     * @var \Magento\Framework\Json\Helper\Data
+      */
+-    protected $locationChart;
+-
++    protected $jsonHelper;
+     /**
+-     * @var \Webkul\Marketplace\Block\Account\Dashboard\CategoryChart
++     * @var \Webkul\Marketplace\ViewModel\ChartViewModel
+      */
+-    protected $categoryChart;
++    protected $chart;
+
+     /**
+-     * @var \Magento\Framework\Json\Helper\Data
+-     */
+-    protected $jsonHelper;
+-    /**
+-     * @param Context                                                     $context
+-     * @param Session                                                     $customerSession
+-     * @param \Webkul\Marketplace\Block\Account\Dashboard\Diagrams        $diagrams
+-     * @param \Webkul\Marketplace\Block\Account\Dashboard\LocationChart   $locationChart
+-     * @param \Webkul\Marketplace\Block\Account\Dashboard\CategoryChart   $categoryChart
+-     * @param \Magento\Framework\Json\Helper\Data                         $jsonHelper
++     * @param Context $context
++     * @param \Magento\Framework\Json\Helper\Data $jsonHelper
+      */
+     public function __construct(
+         Context $context,
+-        Session $customerSession,
+-        \Webkul\Marketplace\Block\Account\Dashboard\Diagrams $diagrams,
+-        \Webkul\Marketplace\Block\Account\Dashboard\LocationChart $locationChart,
+-        \Webkul\Marketplace\Block\Account\Dashboard\CategoryChart $categoryChart,
+-        \Magento\Framework\Json\Helper\Data $jsonHelper
++        \Magento\Framework\Json\Helper\Data $jsonHelper,
++        \Webkul\Marketplace\ViewModel\ChartViewModel $chart
+     ) {
+-        $this->_customerSession = $customerSession;
+-        $this->diagrams = $diagrams;
+-        $this->locationChart = $locationChart;
+-        $this->categoryChart = $categoryChart;
++        $this->chart = $chart;
+         $this->jsonHelper = $jsonHelper;
+         parent::__construct($context);
+     }
+@@ -70,18 +43,18 @@ class Chart extends \Magento\Framework\App\Action\Action
+     /**
+      * Ask Query to seller action.
+      *
+-     * @return \Magento\Framework\App\ResponseInterface
++     * @return void
+      */
+     public function execute()
+     {
+         $data = $this->getRequest()->getParams();
+         $chartUrl = '';
+         if ($data['chartType'] == 'diagram') {
+-            $chartUrl = $this->diagrams->getSellerStatisticsGraphUrl($data['dateType']);
++            $chartUrl = $this->chart->getSellerStatisticsSalesBar($data['dateType']);
+         } elseif ($data['chartType'] == 'location') {
+-            $chartUrl = $this->locationChart->getSellerStatisticsGraphUrl($data['dateType']);
++            $chartUrl = $this->chart->getSellerStatisticsByLocation($data['dateType']);
+         } elseif ($data['chartType'] == 'category') {
+-            $chartUrl = $this->categoryChart->getSellerStatisticsGraphUrl($data['dateType']);
++            $chartUrl = $this->chart->getSellerStatisticsByCategory($data['dateType']);
+         }
+         $this->getResponse()->representJson(
+             $this->jsonHelper->jsonEncode($chartUrl)
+diff --git a/view/frontend/layout/marketplace_account_dashboard.xml b/view/frontend/layout/marketplace_account_dashboard.xml
+index 7711a0a..76a6829 100644
+--- a/view/frontend/layout/marketplace_account_dashboard.xml
++++ b/view/frontend/layout/marketplace_account_dashboard.xml
+@@ -28,9 +28,6 @@
+         </referenceContainer>
+
+         <referenceContainer name="marketplace_account_dashboard">
+-            <block class="Webkul\Marketplace\Block\Account\Dashboard\Diagrams" name="diagrams" template="Webkul_Marketplace::account/diagrams.phtml" cacheable="false"/>
+-            <block class="Webkul\Marketplace\Block\Account\Dashboard\LocationChart" name="locationChart" template="Webkul_Marketplace::account/locationChart.phtml" cacheable="false"/>
+-            <block class="Webkul\Marketplace\Block\Account\Dashboard\CategoryChart" name="categoryChart" template="Webkul_Marketplace::account/categoryChart.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Account\Dashboard" name="dashboard_additional_chart_block" template="Webkul_Marketplace::account/dashboard/additional_chart.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Account\Dashboard" name="dashboard_additional_total_block" template="Webkul_Marketplace::account/dashboard/additional_total.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Account\Dashboard" name="dashboard_additional_content_block" template="Webkul_Marketplace::account/dashboard/additional_content.phtml" cacheable="false"/>
+@@ -38,7 +35,7 @@
+
+         <referenceBlock name="marketplace_account_dashboard">
+             <arguments>
+-                <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>
++                <argument name="chart_view_model" xsi:type="object">Webkul\Marketplace\ViewModel\ChartViewModel</argument>
+             </arguments>
+         </referenceBlock>
+     </body>
+diff --git a/view/frontend/layout/marketplace_layout2_account_dashboard.xml b/view/frontend/layout/marketplace_layout2_account_dashboard.xml
+index 1cfd10a..1a4eea9 100644
+--- a/view/frontend/layout/marketplace_layout2_account_dashboard.xml
++++ b/view/frontend/layout/marketplace_layout2_account_dashboard.xml
+@@ -26,12 +26,6 @@
+         </referenceContainer>
+
+         <referenceContainer name="marketplace_account_dashboard">
+-            <block class="Webkul\Marketplace\Block\Account\Dashboard\Diagrams" name="diagrams" template="Webkul_Marketplace::account/diagrams.phtml" cacheable="false"/>
+-            <block class="Webkul\Marketplace\Block\Account\Dashboard\LocationChart" name="locationChart" template="Webkul_Marketplace::account/locationChart.phtml" cacheable="false"/>
+-            <block class="Webkul\Marketplace\Block\Account\Dashboard\ReviewChart" name="reviewPriceChart" template="Webkul_Marketplace::layout2/account/dashboard/reviewPriceChart.phtml" cacheable="false"/>
+-            <block class="Webkul\Marketplace\Block\Account\Dashboard\ReviewChart" name="reviewValueChart" template="Webkul_Marketplace::layout2/account/dashboard/reviewValueChart.phtml" cacheable="false"/>
+-            <block class="Webkul\Marketplace\Block\Account\Dashboard\ReviewChart" name="reviewQualityChart" template="Webkul_Marketplace::layout2/account/dashboard/reviewQualityChart.phtml" cacheable="false"/>
+-            <block class="Webkul\Marketplace\Block\Account\Dashboard\CategoryChart" name="categoryChart" template="Webkul_Marketplace::account/categoryChart.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Account\Dashboard" name="marketplace_dashboard_totals" template="Webkul_Marketplace::layout2/account/dashboard/totals.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Page\Notifications" name="marketplace_dashboard_notifications" template="Webkul_Marketplace::layout2/account/dashboard/notifications.phtml" cacheable="false"/>
+             <block class="Webkul\Marketplace\Block\Account\Dashboard" name="marketplace_dashboard_latest_orders" template="Webkul_Marketplace::layout2/account/dashboard/latest_orders.phtml" cacheable="false">
+@@ -43,7 +37,7 @@
+
+         <referenceBlock name="marketplace_account_dashboard">
+             <arguments>
+-                <argument name="view_model" xsi:type="object">Webkul\Marketplace\ViewModel\HelperViewModel</argument>
++                <argument name="chart_view_model" xsi:type="object">Webkul\Marketplace\ViewModel\ChartViewModel</argument>
+             </arguments>
+         </referenceBlock>
+     </body>

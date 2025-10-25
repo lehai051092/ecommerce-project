@@ -1,0 +1,110 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+use Magento\Framework\App\Action\Action;
+
+?>
+<?php
+/**
+ * Product list template
+ *
+ * @var $block \Magento\Catalog\Block\Product\ListProduct
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ */
+?>
+<?php
+$_productCollection = $block->getLoadedProductCollection();
+/** @var \Magento\Catalog\Helper\Output $_helper */
+$_helper = $block->getData('outputHelper');
+?>
+<?php if (!$_productCollection->count()): ?>
+    <div class="message info empty">
+        <div><?= $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?></div>
+    </div>
+<?php else: ?>
+    <?= $block->getToolbarHtml() ?>
+    <?= $block->getAdditionalHtml() ?>
+    <?php
+    if ($block->getMode() === 'grid') {
+        $viewMode = 'grid';
+        $imageDisplayArea = 'category_page_grid';
+        $showDescription = false;
+        $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW;
+    } else {
+        $viewMode = 'list';
+        $imageDisplayArea = 'category_page_list';
+        $showDescription = true;
+        $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::FULL_VIEW;
+    }
+    /**
+     * Position for actions regarding image size changing in vde if needed
+     */
+    $pos = $block->getPositioned();
+    ?>
+    <div class="products wrapper <?= /* @noEscape */ $viewMode ?> products-<?= /* @noEscape */ $viewMode ?>">
+        <ol class="products list items product-items">
+            <?php /** @var $_product \Magento\Catalog\Model\Product */ ?>
+            <?php foreach ($_productCollection as $_product): ?>
+            <li class="item product product-item">
+                <div class="product-item-info">
+                    <a href="<?= $block->escapeUrl($block->getProductUrl($_product)) ?>" class="product-item-photo">
+                        <?php if ($_product->getData('sway_products_image_homepage') !== null): ?>
+                            <?php $image = 'sway_products_content_widget_carousel' ?>
+                        <?php else: ?>
+                            <?php $image = 'new_products_content_widget_grid' ?>
+                            <?php $_product->setData('small_image', 'no_selection') ?>
+                        <?php endif; ?>
+                        <?= $block->getImage($_product, $image)->toHtml() ?>
+                    </a>
+                    <div class="product-item-details sway-product-details">
+                        <strong class="product-item-name">
+                            <a title="<?= $block->escapeHtml($_product->getName()) ?>"
+                            href="<?= $block->escapeUrl($block->getProductUrl($_product)) ?>"
+                            class="product-item-link">
+                                <?= $block->escapeHtml($_product->getName()) ?>
+                            </a>
+                        </strong>
+
+                        <div class="sway-product-info">
+                            <?php $shortDescription = $_product->getData('short_description') ? strip_tags($_product->getData('short_description')) : null ?>
+                            <div class="sway-product-description">
+                                <?php if ($shortDescription): ?>
+                                    <span class="tool-tip-text">
+                                        <?= $shortDescription ?>
+                                    </span>
+                                    <p><?= $shortDescription ?></p>
+                                <?php endif; ?>
+                            </div>
+                            <p class="sway-product-sold">
+                                <?= $block->escapeHtml(__('Đã bán %1',($_product->getNumberSell() > 10) ? $_product->getNumberSell() : '10+' )) ?>
+                            </p>
+                            <a class="action primary sway-product-detail-btn" href="<?= $block->escapeUrl($block->getProductUrl($_product)) ?>">
+                                <span>
+                                    <?= $block->escapeHtml(__('Xem chi tiết')) ?>
+                                </span>
+                            </a>
+                            <script type="text/x-magento-init">
+                            {
+                                ".sway-product-info": {
+                                    "swayWidgetBestSellerCarousel": {}
+                                }
+                            }
+                            </script>
+                        </div>
+                    </div>
+                </div>
+                <?= ($pos && strpos($pos, $viewMode . '-actions')) ?
+                /* @noEscape */ $secureRenderer->renderStyleAsTag(
+                    $position,
+                    'product-item-info_' . $_product->getId() . ' div.product-item-actions'
+                ) : '' ?>
+            </li>
+            <?php endforeach; ?>
+        </ol>
+    </div>
+    <?= $block->getChildBlock('toolbar')->setIsBottom(true)->toHtml() ?>
+    <?php // phpcs:ignore Magento2.Legacy.PhtmlTemplate ?>
+<?php endif; ?>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add
+            id="Sway_DoveExpressShipping::sway_configuration"
+            title="Cấu hình dịch vụ Dove Express"
+            module="Sway_DoveExpressShipping"
+            sortOrder="5"
+            parent="Sway_Theme::menu"
+            action="adminhtml/system_config/edit/section/carriers/dove_express_config"
+            resource="Sway_DoveExpressShipping::sway_configuration"
+        />
+        <add
+            id="Sway_DoveExpressShipping::sway_bill_list"
+            title="Danh sách Tracking Dove Express"
+            module="Sway_DoveExpressShipping"
+            sortOrder="9"
+            parent="Sway_Theme::menu"
+            action="sway_dove_express_shipping/bill/index"
+            resource="Sway_DoveExpressShipping::sway_bill_list"
+        />
+    </menu>
+</config>

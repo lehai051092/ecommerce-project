@@ -1,0 +1,56 @@
+diff --git a/view/frontend/ui_component/marketplace_products_listing.xml b/view/frontend/ui_component/marketplace_products_listing.xml
+index 01530f1..5eb3bfa 100644
+--- a/view/frontend/ui_component/marketplace_products_listing.xml
++++ b/view/frontend/ui_component/marketplace_products_listing.xml
+@@ -107,8 +107,8 @@
+                         </item>
+                     </item>
+                 </item>
+-                
+-                
++
++
+             </item>
+         </argument>
+         <selectionsColumn name="productIds">
+@@ -152,7 +152,7 @@
+                     <!-- <item name="add_field" xsi:type="boolean">true</item> -->
+                     <item name="label" xsi:type="string" translate="true">Name</item>
+                     <item name="sortOrder" xsi:type="number">30</item>
+-                   
++
+                 </item>
+             </argument>
+         </column>
+@@ -168,7 +168,7 @@
+                 </item>
+             </argument>
+         </column>
+-        <column name="is_approved">
++        <column name="status">
+             <argument name="data" xsi:type="array">
+                 <item name="options" xsi:type="object">Webkul\Marketplace\Model\Product\Source\ProductStatus</item>
+                 <item name="config" xsi:type="array">
+@@ -177,11 +177,11 @@
+                     <item name="dataType" xsi:type="string">select</item>
+                     <item name="label" xsi:type="string" translate="true">Status</item>
+                     <item name="sortOrder" xsi:type="number">50</item>
+-                     
++
+                 </item>
+             </argument>
+         </column>
+-        <column name="status">
++        <column name="product_status">
+             <argument name="data" xsi:type="array">
+                 <item name="options" xsi:type="object">Webkul\Marketplace\Model\Product\Source\ProductListStatus</item>
+                 <item name="config" xsi:type="array">
+@@ -192,7 +192,7 @@
+                     <item name="sortOrder" xsi:type="number">50</item>
+                     <item name="editor" xsi:type="array">
+                         <item name="editorType" xsi:type="string">select</item>
+-                       
++
+                     </item>
+                 </item>
+             </argument>

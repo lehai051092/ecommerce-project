@@ -1,0 +1,15 @@
+<!--@subject {{var customer.name}} mời bạn sử dụng {{var store.getFrontendName()}} @-->
+
+{{template config_path="design/email/header_template"}}
+
+Gửi {{var name}},<br><br>
+
+{{var customer.name}} đã mời bạn sử dụng <a href="{{var store_url}}">{{var store.getFrontendName()}}</a><br><br>
+Đây là mã giới thiệu: {{var referral_code}}
+
+{{depend message}}
+{{var message|text}} <br>
+{{/depend}}
+
+
+{{template config_path="design/email/footer_template"}}

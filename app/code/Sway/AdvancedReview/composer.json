@@ -1,0 +1,28 @@
+{
+    "name": "Sway\/advanced-review",
+    "description": "Advanced Review by Sway",
+    "require": {
+        "php": ">=7.3.0",
+        "Sway\/base": ">=1.13.3",
+        "Sway\/aminvisiblecaptcha": ">=2.4.5",
+        "Sway\/cron-schedule-list": ">=1.0.6"
+    },
+    "suggest": {
+        "Sway\/advanced-reviews-page-builder": "Install advanced-reviews-page-builder module to activate PageBuilder and Advanced Review integration.",
+        "Sway\/advanced-review-graphql": "Install advanced-review-graphql module to activate GraphQl and Advanced Review integration.",
+        "Sway\/advanced-review-mftf-3": "Install advanced-review-mftf-3 module to implement module's mftf-tests for Magento 2.4.0+ version."
+    },
+    "type": "magento2-module",
+    "version": "1.15.5",
+    "license": [
+        "Commercial"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Sway\\AdvancedReview\\": ""
+        }
+    }
+}

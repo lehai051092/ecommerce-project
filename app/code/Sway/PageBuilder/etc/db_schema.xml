@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sway_pagebuilder_ipv4" resource="default" engine="innodb" comment="sway_pagebuilder_ipv4 Table">
+        <column xsi:type="int" name="ipv4_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Entity Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="ipv4_id"/>
+        </constraint>
+        <column name="country_code" nullable="true" xsi:type="varchar" comment="country_code" length="255"/>
+        <column name="start_range" nullable="true" xsi:type="int" comment="start_range" identity="false"/>
+        <column name="end_range" nullable="true" xsi:type="int" comment="end_range" identity="false"/>
+        <column name="public_key" nullable="true" xsi:type="varchar" comment="public_key" length="255"/>
+        <column name="country_name" nullable="true" xsi:type="varchar" comment="country_name" length="255"/>
+        <column name="state_name" nullable="true" xsi:type="varchar" comment="state_name" length="255"/>
+        <column name="city_name" nullable="true" xsi:type="varchar" comment="city_name" length="255"/>
+        <column name="lat" nullable="true" xsi:type="decimal" comment="lat" precision="9" scale="6"/>
+        <column name="long" nullable="true" xsi:type="decimal" comment="long" precision="9" scale="6"/>
+        <column name="zip_code" nullable="true" xsi:type="varchar" comment="zip_code" length="255"/>
+        <column name="timezone" nullable="true" xsi:type="varchar" comment="timezone" length="255"/>
+    </table>
+</schema>

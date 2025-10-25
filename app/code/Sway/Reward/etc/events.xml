@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sway_child_order_submit_before">
+        <observer name="Sway_Reward::split_spend_point_to_child_order" instance="Sway\Reward\Observer\SplitSpendPointToChildOrder" />
+        <observer name="rewards" instance="\Mirasvit\RewardsCheckout\Observer\SpendOnOrderPlaceAfter"/>
+<!--        <observer name="rewardsSagePayCheckout" instance="\Mirasvit\RewardsCheckout\Observer\ProcessReferrals"/>-->
+    </event>
+</config>

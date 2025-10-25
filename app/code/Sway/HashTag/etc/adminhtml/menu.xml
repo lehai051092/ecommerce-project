@@ -1,0 +1,6 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Sway_HashTag::list" title="HashTag" translate="title" module="Sway_HashTag" parent="Magento_Catalog::catalog" sortOrder="50" dependsOnModule="Sway_HashTag" resource="Sway_HashTag::index"/>
+        <add id="Sway_HashTag::index" title="HashTags" translate="title" module="Sway_HashTag" parent="Sway_HashTag::list" sortOrder="10" dependsOnModule="Sway_HashTag" action="hashtag/hashtag" resource="Sway_HashTag::index"/>
+    </menu>
+</config>

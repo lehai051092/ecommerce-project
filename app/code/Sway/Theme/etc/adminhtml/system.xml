@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="sway_theme" translate="label" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Theme</label>
+            <tab>sway</tab>
+            <resource>Sway_Theme::config_sway_theme</resource>
+            <group id="contact_buttons" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Contact Buttons Configuration</label>
+                <field id="call_to" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Call To</label>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                </field>
+                <field id="messenger_redirect_to" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Messenger Redirect To</label>
+                    <validate>validate-url</validate>
+                </field>
+                <field id="zalo_redirect_to" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Zalo Redirect To</label>
+                    <validate>validate-url</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <sway_catalog>
+            <product>
+                <active>0</active>
+                <set_period_product_list_best_sellers>month</set_period_product_list_best_sellers>
+                <set_period_hotkeys_best_sellers>month</set_period_hotkeys_best_sellers>
+                <set_hotkeys_count>5</set_hotkeys_count>
+            </product>
+        </sway_catalog>
+    </default>
+</config>

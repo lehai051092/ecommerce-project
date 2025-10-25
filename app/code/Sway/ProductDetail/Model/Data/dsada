@@ -1,0 +1,88 @@
+<?php
+declare(strict_types=1);
+
+namespace Bss\ImportPriceProView\Model;
+
+use Bss\ProductViewCustomize\Model\ResourceModel\ProviewKind\CollectionFactory as ProviewKindCollectionFactory;
+use Bss\ProductViewCustomize\Model\ResourceModel\ProviewType\CollectionFactory as ProviewTypeCollectionFactory;
+use Magento\Catalog\Model\Product;
+use Magento\Eav\Api\AttributeRepositoryInterface;
+use Magento\Eav\Model\ResourceModel\Entity\Attribute;
+use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\App\ResourceConnection;
+use Magento\Framework\Serialize\SerializerInterface;
+use Magento\Store\Model\ScopeInterface;
+
+class Data
+{
+    const ATTRIBUTE_WHOLESALE = 'wholesaler';
+    const TABLE_BSS_KIND = "bss_proview_kind";
+    const TABLE_BSS_TYPE = "bss_proview_type";
+
+    /**
+     * @var \Bss\ProductViewCustomize\Model\ResourceModel\ProviewType\CollectionFactory
+     */
+    protected $proviewTypeFactory;
+    /**
+     * @var \Bss\ProductViewCustomize\Model\ResourceModel\ProviewKind\CollectionFactory
+     */
+    protected $proviewKindFactory;
+    /**
+     * @var \Magento\Eav\Model\ResourceModel\Entity\Attribute
+     */
+    protected $eavAttribute;
+    /**
+     * @var \Magento\Framework\App\ResourceConnection
+     */
+    protected $resourceConnection;
+    /**
+     * @var \Magento\Framework\App\Config\ScopeConfigInterface
+     */
+    protected $scopeConfig;
+    /**
+     * @var \Magento\Eav\Api\AttributeRepositoryInterface
+     */
+    protected $attributeRepository;
+    /**
+     * @var \Magento\Framework\Serialize\SerializerInterface
+     */
+    protected $serializer;
+
+    /**
+     * @param \Bss\ProductViewCustomize\Model\ResourceModel\ProviewType\CollectionFactory $proviewTypeFactory
+     * @param \Bss\ProductViewCustomize\Model\ResourceModel\ProviewKind\CollectionFactory $proviewKindFactory
+     * @param \Magento\Eav\Model\ResourceModel\Entity\Attribute $eavAttribute
+     * @param \Magento\Framework\App\ResourceConnection $resourceConnection
+     * @param \Magento\Framework\App\Config\ScopeConfigInterface $scopeInterface
+     * @param \Magento\Eav\Api\AttributeRepositoryInterface $attributeRepository
+     * @param \Magento\Framework\Serialize\SerializerInterface $serializer
+     */
+    public function __construct(
+        ResourceConnection           $resourceConnection,
+        ScopeConfigInterface         $scopeInterface,
+        AttributeRepositoryInterface $attributeRepository,
+        SerializerInterface          $serializer
+    ) {
+        $this->resourceConnection = $resourceConnection;
+    }
+
+    /**
+     * @return \Magento\Framework\DB\Adapter\AdapterInterface
+     */
+    public function getConnection()
+    {
+        return $this->resourceConnection->getConnection();
+    }
+
+    /**
+     * @param $table
+     * @param $data
+     */
+    public function save($table, $data)
+    {
+        $this->getConnection()->insertMultiple($table, $data);
+    }
+
+
+
+}

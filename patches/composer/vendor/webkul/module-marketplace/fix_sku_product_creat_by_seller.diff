@@ -1,0 +1,13 @@
+diff --git a/Controller/Product/Save.php b/Controller/Product/Save.php
+index d873f3e..1956f3f 100644
+--- a/Controller/Product/Save.php
++++ b/Controller/Product/Save.php
+@@ -133,7 +133,7 @@ class Save extends \Magento\Customer\Controller\AbstractAccount
+                     $skuType = $helper->getSkuType();
+                     $skuPrefix = $helper->getSkuPrefix();
+                     if ($skuType == 'dynamic' && !$productId) {
+-                        $sku = $skuPrefix.$wholedata['product']['name'];
++                        $sku = $skuPrefix.$wholedata['product']['sku'];
+                         $wholedata['product']['sku'] = $this->checkSkuExist($sku);
+                     }
+                     if ($skuType == 'dynamic' && $productId) {

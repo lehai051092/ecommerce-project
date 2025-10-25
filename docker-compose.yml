@@ -1,0 +1,101 @@
+version: '3'
+services:
+  app:
+    build:
+      context: .docker/nginx
+      dockerfile: ./Dockerfile
+    image: sway/magento-nginx:1.22
+    ports:
+      - "80:80"
+    volumes: &appvolumes
+      - ~/.composer:/var/www/.composer:cached
+      - ~/.ssh/id_rsa:/var/www/.ssh/id_rsa:cached
+      - ~/.ssh/known_hosts:/var/www/.ssh/known_hosts:cached
+      - ./:/var/www/html
+      - sockdata:/socket
+      - ssldata:/etc/nginx/certs
+    restart: &restart unless-stopped
+    logging: &logging
+      options:
+        max-size: "10m"
+        max-file: "3"
+    depends_on:
+      - phpfpm
+      - opensearch
+  phpfpm:
+    build:
+      context: .docker/php
+      dockerfile: ./Dockerfile
+    image: sway/magento-php:8.2-fpm
+    volumes: *appvolumes
+    env_file: .docker/env/phpfpm.env
+    restart: *restart
+    logging: *logging
+  db:
+    image: mariadb:10.6
+    command:
+      --max_allowed_packet=64M
+      --optimizer_use_condition_selectivity=1
+      --optimizer_switch="rowid_filter=off"
+    ports:
+      - "3306:3306"
+    env_file: .docker/env/db.env
+    volumes:
+      - dbdata:/var/lib/mysql
+    restart: *restart
+    logging: *logging
+  redis:
+    image: redis:7.0-alpine
+    ports:
+      - "6379:6379"
+    env_file:
+      - .docker/env/redis.env
+    restart: *restart
+    logging: *logging
+  opensearch:
+    build:
+      context: .docker/opensearch
+      dockerfile: ./Dockerfile
+    image: sway/magento-opensearch:2.5
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    env_file: .docker/env/opensearch.env
+    environment:
+      - "discovery.type=single-node"
+      - "cluster.routing.allocation.disk.threshold_enabled=false"
+      - "index.blocks.read_only_allow_delete"
+    restart: *restart
+    logging: *logging
+  rabbitmq:
+    build:
+      context: .docker/rabbitmq
+      dockerfile: ./Dockerfile
+    image: sway/magento-rabbitmq:3.11
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+    volumes:
+      - rabbitmqdata:/var/lib/rabbitmq
+    env_file: .docker/env/rabbitmq.env
+    restart: *restart
+    logging: *logging
+  mailcatcher:
+    image: sj26/mailcatcher
+    ports:
+      - "1080:1080"
+    restart: *restart
+    logging: *logging
+  adminer:
+    image: adminer
+    environment:
+      ADMINER_PLUGINS: tables-filter json-column table-indexes-structure
+    ports:
+      - "81:8080"
+    restart: *restart
+    logging: *logging
+volumes:
+  dbdata:
+  rabbitmqdata:
+  sockdata:
+  ssldata:

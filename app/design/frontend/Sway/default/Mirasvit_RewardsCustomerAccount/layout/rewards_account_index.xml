@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="rewards.account.list">
+            <block class="Mirasvit\RewardsCustomerAccount\Block\Account\Listing\PendingTransactions"
+                name="rewards.customer.pending_transactions"
+                ifconfig="rewards/display_options/is_show_pending_transactions"
+                template="account/list/pending_transactions.phtml">
+            </block>
+            <block class="Mirasvit\RewardsCustomerAccount\Block\Account\Listing\ActiveTransactions"
+                name="rewards.customer.active_transactions"
+                template="account/list/active_transactions.phtml">
+            </block>
+            <block class="Mirasvit\RewardsCustomerAccount\Block\Account\Listing\InactiveTransactions"
+                name="rewards.customer.inactive_transactions"
+                template="account/list/inactive_transactions.phtml">
+            </block>
+        </referenceBlock>
+    </body>
+</page>

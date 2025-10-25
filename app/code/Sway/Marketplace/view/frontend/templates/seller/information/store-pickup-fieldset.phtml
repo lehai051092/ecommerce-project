@@ -1,0 +1,24 @@
+<?php
+/**
+ * @var \Sway\Marketplace\Block\Seller\Information $block
+ */
+?>
+<div class="field required profile">
+    <label class="label" for="store_pickup"><?= /* @noEscape */ __('Sway Dove Express Pickup Store') ?></label>
+    <div class="control">
+        <fieldset id="seller-pickup-information" class="fieldset seller-pickup-information" data-bind="scope:'seller-pickup-information'">
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <script type="text/x-magento-init">
+                {
+                    "#seller-pickup-information": {
+                        "Magento_Ui/js/core/app": <?= /* @noEscape */ $block->getJsLayout() ?>
+                }
+            }
+            </script>
+        </fieldset>
+
+        <?= $block->getChildHtml('seller_pickup_data') ?>
+    </div>
+</div>
+
+

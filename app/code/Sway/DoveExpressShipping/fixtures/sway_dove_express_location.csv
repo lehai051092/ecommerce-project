@@ -1,0 +1,792 @@
+﻿pickup_location_id,parent_id,code,tt_id,name,codename,type,region_code,province_code,created_at,updated_at
+1,"0","0","0",root,root,root,"0","0",2023-09-16 08:17:33,2023-09-16 08:17:33
+2,1,"0","0",Miền Bắc,mien_bac,regions,"0","0",2023-09-16 08:17:33,2023-09-16 08:17:33
+3,1,"0","0",Miền Trung,mien_trung,regions,"0","0",2023-09-16 08:17:33,2023-09-16 08:17:33
+4,1,"0","0",Miền Nam,mien_nam,regions,"0","0",2023-09-16 08:17:33,2023-09-16 08:17:33
+5,"0",73,"0",Quốc Tế,quoc_te,province,"0","0",2023-09-16 08:17:35,2023-09-16 08:17:35
+6,5,100,73,Quốc Tế ,quoc_te,district,"0",5,2023-09-16 08:17:35,2023-09-16 08:17:39
+7,4,72,4,Thành phố Cần Thơ,thanh_pho_can_tho,province,4,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+8,7,6503,72,Quận Cái Răng,quan_cai_rang,district,4,7,2023-09-16 08:17:36,2023-09-16 08:17:39
+9,7,6501,72,Quận Ninh Kiều,quan_ninh_kieu,district,4,7,2023-09-16 08:17:36,2023-09-16 08:17:39
+10,7,6521,72,Huyện Phong Điền,huyen_phong_dien,district,4,7,2023-09-16 08:17:36,2023-09-16 08:17:39
+11,7,6522,72,Huyện Cờ Đỏ,huyen_co_do,district,4,7,2023-09-16 08:17:36,2023-09-16 08:17:39
+12,7,6523,72,Huyện Thới Lai,huyen_thoi_lai,district,4,7,2023-09-16 08:17:36,2023-09-16 08:17:39
+13,7,6534,72,Huyện Vĩnh Thạnh,huyen_vinh_thanh,district,4,7,2023-09-16 08:17:36,2023-09-16 08:17:39
+14,7,6502,72,Quận Bình Thuỷ,quan_binh_thuy,district,4,7,2023-09-16 08:17:36,2023-09-16 08:17:39
+15,7,6512,72,Quận Thốt Nốt,quan_thot_not,district,4,7,2023-09-16 08:17:36,2023-09-16 08:17:39
+16,7,6511,72,Quận Ô Môn,quan_o_mon,district,4,7,2023-09-16 08:17:36,2023-09-16 08:17:39
+17,3,71,3,Thành phố Đà Nẵng,thanh_pho_da_nang,province,3,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+18,17,7109,71,Huyện Mỏ Cày Bắc,huyen_mo_cay_bac,district,3,17,2023-09-16 08:17:36,2023-09-16 08:17:39
+19,17,4305,71,Quận Cẩm Lệ,quan_cam_le,district,3,17,2023-09-16 08:17:36,2023-09-16 08:17:39
+20,17,4312,71,Huyện Hoàng Sa,huyen_hoang_sa,district,3,17,2023-09-16 08:17:36,2023-09-16 08:17:39
+21,17,4301,71,Quận Hải Châu,quan_hai_chau,district,3,17,2023-09-16 08:17:36,2023-09-16 08:17:39
+22,17,4311,71,Huyện Hòa Vang,huyen_hoa_vang,district,3,17,2023-09-16 08:17:36,2023-09-16 08:17:39
+23,17,4304,71,Quận Liên Chiểu,quan_lien_chieu,district,3,17,2023-09-16 08:17:36,2023-09-16 08:17:39
+24,17,4306,71,Quận Ngũ Hành Sơn,quan_ngu_hanh_son,district,3,17,2023-09-16 08:17:36,2023-09-16 08:17:39
+25,17,4303,71,Quận Sơn Trà,quan_son_tra,district,3,17,2023-09-16 08:17:36,2023-09-16 08:17:39
+26,17,4302,71,Quận Thanh Khê,quan_thanh_khe,district,3,17,2023-09-16 08:17:36,2023-09-16 08:17:39
+27,2,2,2,Thành phố Hà Nội,thanh_pho_ha_noi,province,2,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+28,27,2914,2,Quận Bắc Từ Liêm 1,quan_bac_tu_liem_1,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+29,27,2935,2,Huyện Thanh Trì,huyen_thanh_tri,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+30,27,2931,2,Huyện Sóc Sơn,huyen_soc_son,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+31,27,2925,2,Huyện Gia Lâm,huyen_gia_lam,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+32,27,2924,2,Huyện Đông Anh,huyen_dong_anh,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+33,27,2912,2,Quận Long Biên 1,quan_long_bien_1,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+34,27,2906,2,Quận Hoàng Mai,quan_hoang_mai,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+35,27,2902,2,Quận Cầu Giấy,quan_cau_giay,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+36,27,2907,2,Quận Tây Hồ,quan_tay_ho,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+37,27,2908,2,Quận Thanh Xuân,quan_thanh_xuan,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+38,27,2904,2,Quận Hai Bà Trưng,quan_hai_ba_trung,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+39,27,2903,2,Quận Đống Đa,quan_dong_da,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+40,27,2901,2,Quận Ba Đình,quan_ba_dinh,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+41,27,2905,2,Quận Hoàn Kiếm,quan_hoan_kiem,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+42,27,2913,2,Huyện Mê Linh,huyen_me_linh,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+43,27,2921,2,Huyện Ba Vì,huyen_ba_vi,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+44,27,2922,2,Huyện Chương Mỹ,huyen_chuong_my,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+45,27,2923,2,Huyện Đan Phượng,huyen_dan_phuong,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+46,27,2911,2,Quận Hà Đông 1,quan_ha_dong_1,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+47,27,2926,2,Huyện Hoài Đức,huyen_hoai_duc,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+48,27,2927,2,Huyện Mỹ Đức,huyen_my_duc,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+49,27,2928,2,Huyện Phú Xuyên,huyen_phu_xuyen,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+50,27,2929,2,Huyện Phúc Thọ,huyen_phuc_tho,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+51,27,2930,2,Huyện Quốc Oai,huyen_quoc_oai,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+52,27,2932,2,Thị xã Sơn Tây,thi_xa_son_tay,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+53,27,2933,2,Huyện Thạch Thất,huyen_thach_that,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+54,27,2934,2,Huyện Thanh Oai,huyen_thanh_oai,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+55,27,2936,2,Huyện Thường Tín,huyen_thuong_tin,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+56,27,2937,2,Huyện Ứng Hòa,huyen_ung_hoa,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+57,27,2941,2,Quận Hà Đông 2,quan_ha_dong_2,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+58,27,2942,2,Quận Long Biên 2,quan_long_bien_2,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+59,27,2943,2,Quận Bắc Từ Liêm 2,quan_bac_tu_liem_2,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+60,27,2945,2,Quận Nam Từ Liêm 2,quan_nam_tu_liem_2,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+61,27,2939,2,Quận Nam Từ Liêm 1,quan_nam_tu_liem_1,district,2,27,2023-09-16 08:17:36,2023-09-16 08:17:39
+62,2,70,2,Thành phố Hải Phòng,thanh_pho_hai_phong,province,2,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+63,62,1514,70,Quận Dương Kinh,quan_duong_kinh,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+64,62,1518,70,Huyện Cát Hải,huyen_cat_hai,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+65,62,1501,70,Quận Hải An,quan_hai_an,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+66,62,1502,70,Huyện An Lão,huyen_an_lao,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+67,62,1511,70,Huyện Bạch Long Vĩ,huyen_bach_long_vi,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+68,62,1512,70,Quận Đồ Sơn,quan_do_son,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+69,62,1503,70,Quận Hồng Bàng,quan_hong_bang,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+70,62,1504,70,Quận Kiến An,quan_kien_an,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+71,62,1505,70,Huyện Kiến Thuỵ,huyen_kien_thuy,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+72,62,1506,70,Quận Lê Chân,quan_le_chan,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+73,62,1507,70,Quận Ngô Quyền,quan_ngo_quyen,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+74,62,1515,70,Huyện Thuỷ Nguyên,huyen_thuy_nguyen,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+75,62,1516,70,Huyện Tiên Lãng,huyen_tien_lang,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+76,62,1517,70,Huyện Vĩnh Bảo,huyen_vinh_bao,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+77,62,1519,70,Huyện An Dương,huyen_an_duong,district,2,62,2023-09-16 08:17:36,2023-09-16 08:17:39
+78,4,3,4,Thành phố Hồ Chí Minh,thanh_pho_ho_chi_minh,province,4,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+79,78,5034,3,Huyện Hóc Môn,huyen_hoc_mon,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+80,78,5001,3,Quận 1,quan_1,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+81,78,5021,3,Quận 2,quan_2,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+82,78,5002,3,Quận 3,quan_3,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+83,78,5003,3,Quận 4,quan_4,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+84,78,5004,3,Quận 5,quan_5,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+85,78,5005,3,Quận 6,quan_6,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+86,78,5023,3,Quận 7,quan_7,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+87,78,5024,3,Quận 8,quan_8,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+88,78,5025,3,Quận 9,quan_9,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+89,78,5011,3,Quận 10,quan_10,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+90,78,5012,3,Quận 11,quan_11,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+91,78,5022,3,Quận 12,quan_12,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+92,78,5008,3,Quận Phú Nhuận,quan_phu_nhuan,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+93,78,5006,3,Quận Bình Thạnh,quan_binh_thanh,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+94,78,5009,3,Quận Tân Bình,quan_tan_binh,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+95,78,5010,3,Quận Tân Phú,quan_tan_phu,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+96,78,5007,3,Quận Gò Vấp,quan_go_vap,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+97,78,5027,3,Thành phố Thủ Đức,thanh_pho_thu_duc,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+98,78,5026,3,Quận Bình Tân,quan_binh_tan,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+99,78,5031,3,Huyện Bình Chánh,huyen_binh_chanh,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+100,78,5033,3,Huyện Củ Chi,huyen_cu_chi,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+101,78,5035,3,Huyện Nhà Bè,huyen_nha_be,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+102,78,5032,3,Huyện Cần Giờ,huyen_can_gio,district,4,78,2023-09-16 08:17:36,2023-09-16 08:17:39
+103,4,69,4,Tỉnh An Giang,tinh_an_giang,province,4,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+104,103,6702,69,Huyện An Phú,huyen_an_phu,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+105,103,6703,69,Thành phố Châu Đốc,thanh_pho_chau_doc,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+106,103,6704,69,Huyện Châu Phú,huyen_chau_phu,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+107,103,6705,69,Huyện Châu Thành,huyen_chau_thanh,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+108,103,6706,69,Huyện Chợ Mới,huyen_cho_moi,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+109,103,6701,69,Thành phố Long Xuyên,thanh_pho_long_xuyen,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+110,103,6707,69,Huyện Phú Tân,huyen_phu_tan,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+111,103,6708,69,Thị xã Tân Châu,thi_xa_tan_chau,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+112,103,6709,69,Huyện Thoại Sơn,huyen_thoai_son,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+113,103,6710,69,Huyện Tịnh Biên,huyen_tinh_bien,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+114,103,6711,69,Huyện Tri Tôn,huyen_tri_ton,district,4,103,2023-09-16 08:17:36,2023-09-16 08:17:39
+115,4,68,4,Tỉnh Bà Rịa - Vũng Tàu,tinh_ba_ria_vung_tau,province,4,"0",2023-09-16 08:17:36,2023-09-21 07:48:36
+116,115,7207,68,Huyện Long Điền,huyen_long_dien,district,4,115,2023-09-16 08:17:36,2023-09-21 07:49:39
+117,115,7205,68,Huyện Đất Đỏ,huyen_dat_do,district,4,115,2023-09-16 08:17:36,2023-09-21 07:49:39
+118,115,7203,68,Huyện Châu Đức,huyen_chau_duc,district,4,115,2023-09-16 08:17:36,2023-09-21 07:49:39
+119,115,7204,68,Huyện Côn Đảo,huyen_con_dao,district,4,115,2023-09-16 08:17:36,2023-09-21 07:49:39
+120,115,7208,68,Thị xã Phú Mỹ,thi_xa_phu_my,district,4,115,2023-09-16 08:17:36,2023-09-21 07:49:39
+121,115,7201,68,Thành phố Vũng Tàu,thanh_pho_vung_tau,district,4,115,2023-09-16 08:17:36,2023-09-21 07:49:39
+122,115,7209,68,Huyện Xuyên Mộc,huyen_xuyen_moc,district,4,115,2023-09-16 08:17:36,2023-09-21 07:49:39
+123,115,7202,68,Thành phố Bà Rịa,thanh_pho_ba_ria,district,4,115,2023-09-16 08:17:36,2023-09-21 07:49:39
+124,2,67,2,Tỉnh Bắc Giang,tinh_bac_giang,province,2,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+125,124,9801,67,Thành phố Bắc Giang,thanh_pho_bac_giang,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+126,124,9802,67,Huyện Hiệp Hòa,huyen_hiep_hoa,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+127,124,9803,67,Huyện Lạng Giang,huyen_lang_giang,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+128,124,9804,67,Huyện Lục Nam,huyen_luc_nam,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+129,124,9805,67,Huyện Lục Ngạn,huyen_luc_ngan,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+130,124,9806,67,Huyện Sơn Động,huyen_son_dong,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+131,124,9807,67,Huyện Tân Yên,huyen_tan_yen,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+132,124,9808,67,Huyện Việt Yên,huyen_viet_yen,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+133,124,9809,67,Huyện Yên Dũng,huyen_yen_dung,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+134,124,9810,67,Huyện Yên Thế,huyen_yen_the,district,2,124,2023-09-16 08:17:36,2023-09-16 08:17:39
+135,2,66,2,Tỉnh Bắc Kạn,tinh_bac_kan,province,2,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+136,135,9702,66,Huyện Ba Bể,huyen_ba_be,district,2,135,2023-09-16 08:17:36,2023-09-16 08:17:39
+137,135,9701,66,Thành Phố Bắc Kạn,thanh_pho_bac_kan,district,2,135,2023-09-16 08:17:36,2023-09-16 08:17:39
+138,135,9703,66,Huyện Bạch Thông,huyen_bach_thong,district,2,135,2023-09-16 08:17:36,2023-09-16 08:17:39
+139,135,9704,66,Huyện Chợ Đồn,huyen_cho_don,district,2,135,2023-09-16 08:17:36,2023-09-16 08:17:39
+140,135,9705,66,Huyện Chợ Mới,huyen_cho_moi,district,2,135,2023-09-16 08:17:36,2023-09-16 08:17:39
+141,135,9706,66,Huyện Na Rì,huyen_na_ri,district,2,135,2023-09-16 08:17:36,2023-09-16 08:17:39
+142,135,9707,66,Huyện Ngân Sơn,huyen_ngan_son,district,2,135,2023-09-16 08:17:36,2023-09-16 08:17:39
+143,135,9708,66,Huyện Pác Nặm,huyen_pac_nam,district,2,135,2023-09-16 08:17:36,2023-09-16 08:17:39
+144,4,65,4,Tỉnh Bạc Liêu,tinh_bac_lieu,province,4,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+145,144,9401,65,Thành phố Bạc Liêu,thanh_pho_bac_lieu,district,4,144,2023-09-16 08:17:36,2023-09-16 08:17:39
+146,144,9402,65,Thị xã Giá Rai,thi_xa_gia_rai,district,4,144,2023-09-16 08:17:36,2023-09-16 08:17:39
+147,144,9405,65,Huyện Hồng Dân,huyen_hong_dan,district,4,144,2023-09-16 08:17:36,2023-09-16 08:17:39
+148,144,9407,65,Huyện Vĩnh Lợi,huyen_vinh_loi,district,4,144,2023-09-16 08:17:36,2023-09-16 08:17:39
+149,144,9406,65,Huyện Phước Long,huyen_phuoc_long,district,4,144,2023-09-16 08:17:36,2023-09-16 08:17:39
+150,144,9404,65,Huyện Đông Hải,huyen_dong_hai,district,4,144,2023-09-16 08:17:36,2023-09-16 08:17:39
+151,144,9403,65,Huyện Hoà Bình,huyen_hoa_binh,district,4,144,2023-09-16 08:17:36,2023-09-16 08:17:39
+152,2,64,2,Tỉnh Bắc Ninh,tinh_bac_ninh,province,2,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+153,152,9901,64,Thành phố Bắc Ninh,thanh_pho_bac_ninh,district,2,152,2023-09-16 08:17:36,2023-09-16 08:17:39
+154,152,9904,64,Huyện Gia Bình,huyen_gia_binh,district,2,152,2023-09-16 08:17:36,2023-09-16 08:17:39
+155,152,9902,64,Huyện Lương Tài,huyen_luong_tai,district,2,152,2023-09-16 08:17:36,2023-09-16 08:17:39
+156,152,9903,64,Huyện Quế Võ,huyen_que_vo,district,2,152,2023-09-16 08:17:36,2023-09-16 08:17:39
+157,152,9905,64,Huyện Thuận Thành,huyen_thuan_thanh,district,2,152,2023-09-16 08:17:36,2023-09-16 08:17:39
+158,152,9906,64,Huyện Tiên Du,huyen_tien_du,district,2,152,2023-09-16 08:17:36,2023-09-16 08:17:39
+159,152,9907,64,Thành phố Từ Sơn,thanh_pho_tu_son,district,2,152,2023-09-16 08:17:36,2023-09-16 08:17:39
+160,152,9908,64,Huyện Yên Phong,huyen_yen_phong,district,2,152,2023-09-16 08:17:36,2023-09-16 08:17:39
+161,4,63,4,Tỉnh Bến Tre,tinh_ben_tre,province,4,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+162,161,7102,63,Huyện Ba Tri,huyen_ba_tri,district,4,161,2023-09-16 08:17:36,2023-09-16 08:17:39
+163,161,7101,63,Thành phố Bến Tre,thanh_pho_ben_tre,district,4,161,2023-09-16 08:17:36,2023-09-16 08:17:39
+164,161,7103,63,Huyện Bình Đại,huyen_binh_dai,district,4,161,2023-09-16 08:17:36,2023-09-16 08:17:39
+165,161,7104,63,Huyện Châu Thành,huyen_chau_thanh,district,4,161,2023-09-16 08:17:36,2023-09-16 08:17:39
+166,161,7105,63,Huyện Chợ Lách,huyen_cho_lach,district,4,161,2023-09-16 08:17:36,2023-09-16 08:17:39
+167,161,7106,63,Huyện Giồng Trôm,huyen_giong_trom,district,4,161,2023-09-16 08:17:36,2023-09-16 08:17:39
+168,161,7107,63,Huyện Mỏ Cày Nam,huyen_mo_cay_nam,district,4,161,2023-09-16 08:17:36,2023-09-16 08:17:39
+169,161,7108,63,Huyện Thạnh Phú,huyen_thanh_phu,district,4,161,2023-09-16 08:17:36,2023-09-16 08:17:39
+170,161,7110,63,Huyện Mỏ Cày Bắc,huyen_mo_cay_bac,district,4,161,2023-09-16 08:17:36,2023-09-16 08:17:39
+171,3,62,3,Tỉnh Bình Định,tinh_binh_dinh,province,3,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+172,171,7702,62,Huyện An Lão,huyen_an_lao,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+173,171,7703,62,Thị xã An Nhơn,thi_xa_an_nhon,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+174,171,7704,62,Huyện Hoài Ân,huyen_hoai_an,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+175,171,7705,62,Thị xã Hoài Nhơn,thi_xa_hoai_nhon,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+176,171,7706,62,Huyện Phù Cát,huyen_phu_cat,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+177,171,7707,62,Huyện Phù Mỹ,huyen_phu_my,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+178,171,7701,62,Thành phố Quy Nhơn,thanh_pho_quy_nhon,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+179,171,7708,62,Huyện Tây Sơn,huyen_tay_son,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+180,171,7709,62,Huyện Tuy Phước,huyen_tuy_phuoc,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+181,171,7710,62,Huyện Vân Canh,huyen_van_canh,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+182,171,7711,62,Huyện Vĩnh Thạnh,huyen_vinh_thanh,district,3,171,2023-09-16 08:17:36,2023-09-16 08:17:39
+183,4,61,4,Tỉnh Bình Dương,tinh_binh_duong,province,4,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+184,183,6109,61,Huyện Bàu Bàng,huyen_bau_bang,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+185,183,6110,61,Huyện Bắc Tân Uyên,huyen_bac_tan_uyen,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+186,183,6105,61,Phường Lái Thiêu,phuong_lai_thieu,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+187,183,6106,61,Huyện Phú Giáo,huyen_phu_giao,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+188,183,6102,61,Thị xã Bến Cát,thi_xa_ben_cat,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+189,183,6103,61,Huyện Dầu Tiếng,huyen_dau_tieng,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+190,183,6104,61,Thành phố Dĩ An,thanh_pho_di_an,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+191,183,6107,61,Thị xã Tân Uyên,thi_xa_tan_uyen,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+192,183,6101,61,Thành phố Thủ Dầu Một,thanh_pho_thu_dau_mot,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+193,183,6108,61,Thành phố Thuận An,thanh_pho_thuan_an,district,4,183,2023-09-16 08:17:36,2023-09-16 08:17:39
+194,4,60,4,Tỉnh Bình Phước,tinh_binh_phuoc,province,4,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+195,194,9301,60,Thành phố Đồng Xoài,thanh_pho_dong_xoai,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+196,194,9306,60,Huyện Bù Đốp,huyen_bu_dop,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+197,194,9307,60,Huyện Bù Gia Mập,huyen_bu_gia_map,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+198,194,9308,60,Huyện Đồng Phú,huyen_dong_phu,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+199,194,9309,60,Huyện Hớn Quản,huyen_hon_quan,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+200,194,9310,60,Huyện Lộc Ninh,huyen_loc_ninh,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+201,194,9304,60,Huyện Bù Đăng,huyen_bu_dang,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+202,194,9305,60,Huyện Chơn Thành,huyen_chon_thanh,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+203,194,9303,60,Thị xã Phước Long,thi_xa_phuoc_long,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+204,194,9302,60,Thị xã Bình Long,thi_xa_binh_long,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+205,194,9311,60,Huyện Phú Riềng,huyen_phu_rieng,district,4,194,2023-09-16 08:17:36,2023-09-16 08:17:39
+206,3,59,3,Tỉnh Bình Thuận,tinh_binh_thuan,province,3,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+207,206,8602,59,Huyện Bắc Bình,huyen_bac_binh,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+208,206,8603,59,Huyện Đức Linh,huyen_duc_linh,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+209,206,8604,59,Huyện Hàm Tân,huyen_ham_tan,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+210,206,8605,59,Huyện Hàm Thuận Bắc,huyen_ham_thuan_bac,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+211,206,8606,59,Huyện Hàm Thuận Nam,huyen_ham_thuan_nam,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+212,206,8601,59,Thành phố Phan Thiết,thanh_pho_phan_thiet,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+213,206,8608,59,Huyện Phú Quí,huyen_phu_qui,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+214,206,8609,59,Huyện Tánh Linh,huyen_tanh_linh,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+215,206,8610,59,Huyện Tuy Phong,huyen_tuy_phong,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+216,206,8607,59,Thị xã La Gi,thi_xa_la_gi,district,3,206,2023-09-16 08:17:36,2023-09-16 08:17:39
+217,4,58,4,Tỉnh Cà Mau,tinh_ca_mau,province,4,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+218,217,6904,58,Huyện Năm Căn,huyen_nam_can,district,4,217,2023-09-16 08:17:36,2023-09-16 08:17:39
+219,217,6906,58,Huyện Phú Tân,huyen_phu_tan,district,4,217,2023-09-16 08:17:36,2023-09-16 08:17:39
+220,217,6901,58,Thành phố Cà Mau,thanh_pho_ca_mau,district,4,217,2023-09-16 08:17:36,2023-09-16 08:17:39
+221,217,6902,58,Huyện Cái Nước,huyen_cai_nuoc,district,4,217,2023-09-16 08:17:36,2023-09-16 08:17:39
+222,217,6903,58,Huyện Đầm Dơi,huyen_dam_doi,district,4,217,2023-09-16 08:17:36,2023-09-16 08:17:39
+223,217,6905,58,Huyện Ngọc Hiển,huyen_ngoc_hien,district,4,217,2023-09-16 08:17:36,2023-09-16 08:17:39
+224,217,6907,58,Huyện Thới Bình,huyen_thoi_binh,district,4,217,2023-09-16 08:17:36,2023-09-16 08:17:39
+225,217,6908,58,Huyện Trần Văn Thời,huyen_tran_van_thoi,district,4,217,2023-09-16 08:17:36,2023-09-16 08:17:39
+226,217,6909,58,Huyện U Minh,huyen_u_minh,district,4,217,2023-09-16 08:17:36,2023-09-16 08:17:39
+227,2,57,2,Tỉnh Cao Bằng,tinh_cao_bang,province,2,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+228,227,1102,57,Huyện Bảo Lạc,huyen_bao_lac,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+229,227,1101,57,Thành phố Cao Bằng,thanh_pho_cao_bang,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+230,227,1103,57,Huyện Hạ Lang,huyen_ha_lang,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+231,227,1104,57,Huyện Hà Quảng,huyen_ha_quang,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+232,227,1105,57,Huyện Hoà An,huyen_hoa_an,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+233,227,1106,57,Huyện Nguyên Bình,huyen_nguyen_binh,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+234,227,1107,57,Huyện Quảng Hòa,huyen_quang_hoa,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+235,227,1108,57,Huyện Thạch An,huyen_thach_an,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+236,227,1109,57,Huyện Thông Nông,huyen_thong_nong,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+237,227,1110,57,Huyện Trà Lĩnh,huyen_tra_linh,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+238,227,1111,57,Huyện Trùng Khánh,huyen_trung_khanh,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+239,227,1112,57,Huyện Phục Hòa,huyen_phuc_hoa,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+240,227,1113,57,Huyện Quảng Uyên,huyen_quang_uyen,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+241,227,1114,57,Huyện Bảo Lâm,huyen_bao_lam,district,2,227,2023-09-16 08:17:36,2023-09-16 08:17:39
+242,3,56,3,Tỉnh Đắk Lắk,tinh_dak_lak,province,3,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+243,242,4706,56,Huyện Krông Pắc,huyen_krong_pac,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+244,242,4709,56,Huyện M đrắk,huyen_m_drak,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+245,242,4702,56,Thị Xã Buôn Hồ,thi_xa_buon_ho,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+246,242,4710,56,Huyện Lắk,huyen_lak,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+247,242,4714,56,Huyện Cư Kuin,huyen_cu_kuin,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+248,242,4712,56,Huyện Ea Hleo,huyen_ea_hleo,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+249,242,4711,56,Huyện Ea Kar,huyen_ea_kar,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+250,242,4703,56,Huyện Ea Súp,huyen_ea_sup,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+251,242,4708,56,Huyện Krông A Na,huyen_krong_a_na,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+252,242,4704,56,Huyện Krông Bông,huyen_krong_bong,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+253,242,4705,56,Huyện Krông Búk,huyen_krong_buk,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+254,242,4707,56,Huyện Krông Năng,huyen_krong_nang,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+255,242,4713,56,Huyện Cư Mgar,huyen_cu_mgar,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+256,242,4715,56,Huyện Buôn Đôn,huyen_buon_don,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+257,242,4701,56,Thành phố Buôn Ma Thuột,thanh_pho_buon_ma_thuot,district,3,242,2023-09-16 08:17:36,2023-09-16 08:17:39
+258,3,55,3,Tỉnh Đắk Nông,tinh_dak_nong,province,3,"0",2023-09-16 08:17:36,2023-09-16 08:17:39
+259,258,4802,55,Huyện Cư Jút,huyen_cu_jut,district,3,258,2023-09-16 08:17:36,2023-09-16 08:17:39
+260,258,4803,55,Huyện Đắk Mil,huyen_dak_mil,district,3,258,2023-09-16 08:17:36,2023-09-16 08:17:39
+261,258,4801,55,Thành phố Gia Nghĩa,thanh_pho_gia_nghia,district,3,258,2023-09-16 08:17:36,2023-09-16 08:17:39
+262,258,4804,55,Huyện Đắk RLấp,huyen_dak_rlap,district,3,258,2023-09-16 08:17:36,2023-09-16 08:17:39
+263,258,4806,55,Huyện Đăk Glong,huyen_dak_glong,district,3,258,2023-09-16 08:17:36,2023-09-16 08:17:39
+264,258,4807,55,Huyện Đắk Song,huyen_dak_song,district,3,258,2023-09-16 08:17:36,2023-09-16 08:17:39
+265,258,4808,55,Huyện Tuy Đức,huyen_tuy_duc,district,3,258,2023-09-16 08:17:37,2023-09-16 08:17:39
+266,258,4805,55,Huyện Krông Nô,huyen_krong_no,district,3,258,2023-09-16 08:17:37,2023-09-16 08:17:39
+267,2,54,2,Tỉnh Điện Biên,tinh_dien_bien,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+268,267,2704,54,Huyện Mường Ảng,huyen_muong_ang,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+269,267,2708,54,Huyện Mường Chà,huyen_muong_cha,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+270,267,2709,54,Huyện Mường Nhé,huyen_muong_nhe,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+271,267,2710,54,Huyện Nậm Pồ,huyen_nam_po,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+272,267,2707,54,Huyện Điện Biên,huyen_dien_bien,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+273,267,2702,54,Huyện Điện Biên Đông,huyen_dien_bien_dong,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+274,267,2701,54,Thành phố Điện Biên Phủ,thanh_pho_dien_bien_phu,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+275,267,2705,54,Huyện Tủa Chùa,huyen_tua_chua,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+276,267,2703,54,Huyện Tuần Giáo,huyen_tuan_giao,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+277,267,2706,54,Thị Xã Mường Lay,thi_xa_muong_lay,district,2,267,2023-09-16 08:17:37,2023-09-16 08:17:39
+278,4,53,4,Tỉnh Đồng Nai,tinh_dong_nai,province,4,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+279,278,6011,53,Huyện Cẩm Mỹ,huyen_cam_my,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+280,278,6008,53,Huyện Trảng Bom,huyen_trang_bom,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+281,278,6001,53,Thành phố Biên Hòa,thanh_pho_bien_hoa,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+282,278,6002,53,Huyện Định Quán,huyen_dinh_quan,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+283,278,6003,53,Thành phố Long Khánh,thanh_pho_long_khanh,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+284,278,6004,53,Huyện Long Thành,huyen_long_thanh,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+285,278,6005,53,Huyện Nhơn Trạch,huyen_nhon_trach,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+286,278,6006,53,Huyện Tân Phú,huyen_tan_phu,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+287,278,6007,53,Huyện Thống Nhất,huyen_thong_nhat,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+288,278,6009,53,Huyện Vĩnh Cửu,huyen_vinh_cuu,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+289,278,6010,53,Huyện Xuân Lộc,huyen_xuan_loc,district,4,278,2023-09-16 08:17:37,2023-09-16 08:17:39
+290,4,52,4,Tỉnh Đồng Tháp,tinh_dong_thap,province,4,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+291,290,6601,52,Thành phố Cao Lãnh,thanh_pho_cao_lanh,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+292,290,6602,52,Huyện Châu Thành,huyen_chau_thanh,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+293,290,6603,52,Thành phố Hồng Ngự,thanh_pho_hong_ngu,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+294,290,6604,52,Huyện Lai Vung,huyen_lai_vung,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+295,290,6605,52,Huyện Lấp Vò,huyen_lap_vo,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+296,290,6606,52,Huyện Tam Nông,huyen_tam_nong,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+297,290,6607,52,Huyện Tân Hồng,huyen_tan_hong,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+298,290,6608,52,Huyện Thanh Bình,huyen_thanh_binh,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+299,290,6609,52,Huyện Tháp Mười,huyen_thap_muoi,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+300,290,6610,52,Thành phố Sa Đéc,thanh_pho_sa_dec,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+301,290,6611,52,Huyện Hồng Ngự,huyen_hong_ngu,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+302,290,6612,52,Huyện Cao Lãnh,huyen_cao_lanh,district,4,290,2023-09-16 08:17:37,2023-09-16 08:17:39
+303,3,51,3,Tỉnh Gia Lai,tinh_gia_lai,province,3,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+304,303,8113,51,Huyện Phú Thiện,huyen_phu_thien,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+305,303,8115,51,Huyện Chư Pưh,huyen_chu_puh,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+306,303,8114,51,Huyện Đăk Đoa,huyen_dak_doa,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+307,303,8117,51,Huyện Phú Thiện,huyen_phu_thien,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+308,303,8116,51,Huyện Ia Pa,huyen_ia_pa,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+309,303,3815,51,Huyện Đăk Pơ,huyen_dak_po,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+310,303,8102,51,Thị xã An Khê,thi_xa_an_khe,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+311,303,8103,51,Thị xã Ayun Pa,thi_xa_ayun_pa,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+312,303,8104,51,Huyện Chư Păh,huyen_chu_pah,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+313,303,8105,51,Huyện Chư Prông,huyen_chu_prong,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+314,303,8106,51,Huyện Chư Sê,huyen_chu_se,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+315,303,8107,51,Huyện Đức Cơ,huyen_duc_co,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+316,303,8108,51,Huyện KBang,huyen_kbang,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+317,303,8109,51,Huyện Kông Chro,huyen_kong_chro,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+318,303,8110,51,Huyện Krông Pa,huyen_krong_pa,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+319,303,8111,51,Huyện Ia Grai,huyen_ia_grai,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+320,303,8112,51,Huyện Mang Yang,huyen_mang_yang,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+321,303,8101,51,Thành phố Pleiku,thanh_pho_pleiku,district,3,303,2023-09-16 08:17:37,2023-09-16 08:17:39
+322,2,50,2,Tỉnh Hà Giang,tinh_ha_giang,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+323,322,2302,50,Huyện Bắc Mê,huyen_bac_me,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:39
+324,322,2303,50,Huyện Bắc Quang,huyen_bac_quang,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:39
+325,322,2304,50,Huyện Đồng Văn,huyen_dong_van,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:39
+326,322,2301,50,Thành phố Hà Giang,thanh_pho_ha_giang,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:39
+327,322,2305,50,Huyện Hoàng Su Phì,huyen_hoang_su_phi,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:39
+328,322,2306,50,Huyện Mèo Vạc,huyen_meo_vac,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:39
+329,322,2307,50,Huyện Quản Bạ,huyen_quan_ba,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:40
+330,322,2308,50,Huyện Vị Xuyên,huyen_vi_xuyen,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:40
+331,322,2309,50,Huyện Xín Mần,huyen_xin_man,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:40
+332,322,2310,50,Huyện Yên Minh,huyen_yen_minh,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:40
+333,322,2311,50,Huyện Quang Bình,huyen_quang_binh,district,2,322,2023-09-16 08:17:37,2023-09-16 08:17:40
+334,2,49,2,Tỉnh Hà Nam,tinh_ha_nam,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+335,334,9002,49,Huyện Bình Lục,huyen_binh_luc,district,2,334,2023-09-16 08:17:37,2023-09-16 08:17:40
+336,334,9003,49,Thị xã Duy Tiên,thi_xa_duy_tien,district,2,334,2023-09-16 08:17:37,2023-09-16 08:17:40
+337,334,9004,49,Huyện Kim Bảng,huyen_kim_bang,district,2,334,2023-09-16 08:17:37,2023-09-16 08:17:40
+338,334,9005,49,Huyện Lý Nhân,huyen_ly_nhan,district,2,334,2023-09-16 08:17:37,2023-09-16 08:17:40
+339,334,9001,49,Thành phố Phủ Lý,thanh_pho_phu_ly,district,2,334,2023-09-16 08:17:37,2023-09-16 08:17:40
+340,334,9006,49,Huyện Thanh Liêm,huyen_thanh_liem,district,2,334,2023-09-16 08:17:37,2023-09-16 08:17:40
+341,3,47,3,Tỉnh Hà Tĩnh,tinh_ha_tinh,province,3,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+342,341,3802,47,Huyện Cẩm Xuyên,huyen_cam_xuyen,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+343,341,3803,47,Huyện Can Lộc,huyen_can_loc,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+344,341,3804,47,Huyện Đức Thọ,huyen_duc_tho,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+345,341,3801,47,Thành phố Hà Tĩnh,thanh_pho_ha_tinh,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+346,341,3805,47,Thị xã Hồng Lĩnh,thi_xa_hong_linh,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+347,341,3806,47,Huyện Hương Khê,huyen_huong_khe,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+348,341,3807,47,Huyện Hương Sơn,huyen_huong_son,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+349,341,3808,47,Huyện Kỳ Anh,huyen_ky_anh,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+350,341,3810,47,Huyện Nghi Xuân,huyen_nghi_xuan,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+351,341,3811,47,Huyện Thạch Hà,huyen_thach_ha,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+352,341,3812,47,Huyện Vũ Quang,huyen_vu_quang,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+353,341,3809,47,Huyện Lộc Hà,huyen_loc_ha,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+354,341,3813,47,Thị xã Kỳ Anh,thi_xa_ky_anh,district,3,341,2023-09-16 08:17:37,2023-09-16 08:17:40
+355,2,46,2,Tỉnh Hải Dương,tinh_hai_duong,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+356,355,3402,46,Huyện Bình Giang,huyen_binh_giang,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+357,355,3403,46,Huyện Cẩm Giàng,huyen_cam_giang,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+358,355,3404,46,Thành phố Chí Linh,thanh_pho_chi_linh,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+359,355,3405,46,Huyện Gia Lộc,huyen_gia_loc,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+360,355,3401,46,Thành phố Hải Dương,thanh_pho_hai_duong,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+361,355,3406,46,Huyện Kim Thành,huyen_kim_thanh,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+362,355,3408,46,Huyện Nam Sách,huyen_nam_sach,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+363,355,3407,46,Thị xã Kinh Môn,thi_xa_kinh_mon,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+364,355,3409,46,Huyện Ninh Giang,huyen_ninh_giang,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+365,355,3410,46,Huyện Thanh Hà,huyen_thanh_ha,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+366,355,3411,46,Huyện Thanh Miện,huyen_thanh_mien,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+367,355,3412,46,Huyện Tứ Kỳ,huyen_tu_ky,district,2,355,2023-09-16 08:17:37,2023-09-16 08:17:40
+368,4,45,4,Tỉnh Hậu Giang,tinh_hau_giang,province,4,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+369,368,9503,45,Huyện Châu Thành A,huyen_huyen_chau_thanh_a,district,4,368,2023-09-16 08:17:37,2023-09-16 08:17:40
+370,368,9505,45,Thành phố Ngã Bảy,thanh_pho_nga_bay,district,4,368,2023-09-16 08:17:37,2023-09-16 08:17:40
+371,368,9501,45,Thành phố Vị Thanh,thanh_pho_vi_thanh,district,4,368,2023-09-16 08:17:37,2023-09-16 08:17:40
+372,368,9502,45,Huyện Châu Thành,huyen_chau_thanh,district,4,368,2023-09-16 08:17:37,2023-09-16 08:17:40
+373,368,9504,45,Huyện Long Mỹ,huyen_long_my,district,4,368,2023-09-16 08:17:37,2023-09-16 08:17:40
+374,368,9506,45,Huyện Phụng Hiệp,huyen_phung_hiep,district,4,368,2023-09-16 08:17:37,2023-09-16 08:17:40
+375,368,9507,45,Huyện Vị Thuỷ,huyen_vi_thuy,district,4,368,2023-09-16 08:17:37,2023-09-16 08:17:40
+376,368,9508,45,Thị xã Long Mỹ,thi_xa_long_my,district,4,368,2023-09-16 08:17:37,2023-09-16 08:17:40
+377,2,44,2,Tỉnh Hoà Bình,tinh_hoa_binh,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+378,377,2802,44,Huyện Cao Phong,huyen_cao_phong,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+379,377,2803,44,Huyện Đà Bắc,huyen_da_bac,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+380,377,2801,44,Thành phố Hòa Bình,thanh_pho_hoa_binh,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+381,377,2804,44,Huyện Kim Bôi,huyen_kim_boi,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+382,377,2805,44,Huyện Kỳ Sơn,huyen_ky_son,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+383,377,2806,44,Huyện Lạc Sơn,huyen_lac_son,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+384,377,2807,44,Huyện Lạc Thủy,huyen_lac_thuy,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+385,377,2808,44,Huyện Lương Sơn,huyen_luong_son,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+386,377,2809,44,Huyện Mai Châu,huyen_mai_chau,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+387,377,2810,44,Huyện Tân Lạc,huyen_tan_lac,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+388,377,2811,44,Huyện Yên Thủy,huyen_yen_thuy,district,2,377,2023-09-16 08:17:37,2023-09-16 08:17:40
+389,2,43,2,Tỉnh Hưng Yên,tinh_hung_yen,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+390,389,8901,43,Thành phố Hưng Yên,thanh_pho_hung_yen,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+391,389,8907,43,Huyện Tiên Lữ,huyen_tien_lu,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+392,389,8908,43,Huyện Văn Giang,huyen_van_giang,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+393,389,8909,43,Huyện Văn Lâm,huyen_van_lam,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+394,389,8910,43,Huyện Yên Mỹ,huyen_yen_my,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+395,389,8902,43,Huyện Ân Thi,huyen_an_thi,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+396,389,8903,43,Huyện Khoái Châu,huyen_khoai_chau,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+397,389,8904,43,Huyện Kim Động,huyen_kim_dong,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+398,389,8905,43,Thị xã Mỹ Hào,thi_xa_my_hao,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+399,389,8906,43,Huyện Phù Cừ,huyen_phu_cu,district,2,389,2023-09-16 08:17:37,2023-09-16 08:17:40
+400,3,42,3,Tỉnh Khánh Hòa,tinh_khanh_hoa,province,3,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+401,400,7901,42,Thành phố Nha Trang,thanh_pho_nha_trang,district,3,400,2023-09-16 08:17:37,2023-09-16 08:17:40
+402,400,7905,42,Huyện Khánh Vĩnh,huyen_khanh_vinh,district,3,400,2023-09-16 08:17:37,2023-09-16 08:17:40
+403,400,7903,42,Huyện Diên Khánh,huyen_dien_khanh,district,3,400,2023-09-16 08:17:37,2023-09-16 08:17:40
+404,400,7906,42,Thị xã Ninh Hòa,thi_xa_ninh_hoa,district,3,400,2023-09-16 08:17:37,2023-09-16 08:17:40
+405,400,7904,42,Huyện Khánh Sơn,huyen_khanh_son,district,3,400,2023-09-16 08:17:37,2023-09-16 08:17:40
+406,400,7902,42,Thành phố Cam Ranh,thanh_pho_cam_ranh,district,3,400,2023-09-16 08:17:37,2023-09-16 08:17:40
+407,400,7907,42,Huyện Trường Sa,huyen_truong_sa,district,3,400,2023-09-16 08:17:37,2023-09-16 08:17:40
+408,400,7908,42,Huyện Vạn Ninh,huyen_van_ninh,district,3,400,2023-09-16 08:17:37,2023-09-16 08:17:40
+409,400,7909,42,Huyện Cam Lâm,huyen_cam_lam,district,3,400,2023-09-16 08:17:37,2023-09-16 08:17:40
+410,4,41,4,Tỉnh Kiên Giang,tinh_kien_giang,province,4,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+411,410,6815,41,Huyện U Minh Thượng,huyen_u_minh_thuong,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+412,410,6813,41,Huyện Giang Thành,huyen_giang_thanh,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+413,410,613,41,Huyện Kiên Lương,huyen_kien_luong,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+414,410,6802,41,Huyện An Biên,huyen_an_bien,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+415,410,6803,41,Huyện An Minh,huyen_an_minh,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+416,410,6804,41,Huyện Châu Thành,huyen_chau_thanh,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+417,410,6805,41,Huyện Gò Quao,huyen_go_quao,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+418,410,6806,41,Huyện Giồng Riềng,huyen_giong_rieng,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+419,410,6807,41,Thành phố Hà Tiên,thanh_pho_ha_tien,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+420,410,6808,41,Huyện Hòn Đất,huyen_hon_dat,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+421,410,6809,41,Huyện Kiên Hải,huyen_kien_hai,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+422,410,6810,41,Thành phố Phú Quốc,thanh_pho_phu_quoc,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+423,410,6801,41,Thành phố Rạch Giá,thanh_pho_rach_gia,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+424,410,6811,41,Huyện Tân Hiệp,huyen_tan_hiep,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+425,410,6812,41,Huyện Vĩnh Thuận,huyen_vinh_thuan,district,4,410,2023-09-16 08:17:37,2023-09-16 08:17:40
+426,3,40,3,Tỉnh Kon Tum,tinh_kon_tum,province,3,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+427,426,8206,40,Huyện Kon Rẫy,huyen_kon_ray,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+428,426,8209,40,Huyện Tu Mơ Rông,huyen_tu_mo_rong,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+429,426,8202,40,Huyện Đắk Glei,huyen_dak_glei,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+430,426,8203,40,Huyện Đắk Hà,huyen_dak_ha,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+431,426,8205,40,Huyện Kon Plông,huyen_kon_plong,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+432,426,8201,40,Thành phố Kon Tum,thanh_pho_kon_tum,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+433,426,8208,40,Huyện Sa Thầy,huyen_sa_thay,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+434,426,8204,40,Huyện Đắk Tô,huyen_dak_to,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+435,426,8207,40,Huyện Ngọc Hồi,huyen_ngoc_hoi,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+436,426,8210,40,Huyện Ia HDrai,huyen_ia_hdrai,district,3,426,2023-09-16 08:17:37,2023-09-16 08:17:40
+437,2,39,2,Tỉnh Lai Châu,tinh_lai_chau,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+438,437,2501,39,Thành phố Lai Châu,thanh_pho_lai_chau,district,2,437,2023-09-16 08:17:37,2023-09-16 08:17:40
+439,437,2503,39,Huyện Mường Tè,huyen_muong_te,district,2,437,2023-09-16 08:17:37,2023-09-16 08:17:40
+440,437,2502,39,Huyện Phong Thổ,huyen_phong_tho,district,2,437,2023-09-16 08:17:37,2023-09-16 08:17:40
+441,437,2504,39,Huyện Sìn Hồ,huyen_sin_ho,district,2,437,2023-09-16 08:17:37,2023-09-16 08:17:40
+442,437,2505,39,Huyện Tam Đường,huyen_tam_duong,district,2,437,2023-09-16 08:17:37,2023-09-16 08:17:40
+443,437,2506,39,Huyện Than Uyên,huyen_than_uyen,district,2,437,2023-09-16 08:17:37,2023-09-16 08:17:40
+444,437,2507,39,Huyện Tân Uyên,huyen_tan_uyen,district,2,437,2023-09-16 08:17:37,2023-09-16 08:17:40
+445,437,2508,39,Huyện Nậm Nhùn,huyen_nam_nhun,district,2,437,2023-09-16 08:17:37,2023-09-16 08:17:40
+446,3,38,3,Tỉnh Lâm Đồng,tinh_lam_dong,province,3,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+447,446,4912,38,Huyện Đam Rông,huyen_dam_rong,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+448,446,4902,38,Huyện Bảo Lâm,huyen_bao_lam,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+449,446,4903,38,Thành phố Bảo Lộc,thanh_pho_bao_loc,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+450,446,4904,38,Huyện Cát Tiên,huyen_cat_tien,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+451,446,4901,38,Thành phố Đà Lạt,thanh_pho_da_lat,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+452,446,4911,38,Huyện Đạ Tẻh,huyen_da_teh,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+453,446,4910,38,Huyện Đạ Huoai,huyen_da_huoai,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+454,446,4905,38,Huyện Di Linh,huyen_di_linh,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+455,446,4906,38,Huyện Đơn Dương,huyen_don_duong,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+456,446,4907,38,Huyện Đức Trọng,huyen_duc_trong,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+457,446,4908,38,Huyện Lạc Dương,huyen_lac_duong,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+458,446,4909,38,Huyện Lâm Hà,huyen_lam_ha,district,3,446,2023-09-16 08:17:37,2023-09-16 08:17:40
+459,2,37,2,Tỉnh Lạng Sơn,tinh_lang_son,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+460,459,1210,37,Huyện Văn Lãng,huyen_van_lang,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+461,459,1202,37,Huyện Bắc Sơn,huyen_bac_son,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+462,459,1203,37,Huyện Bình Gia,huyen_binh_gia,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+463,459,1205,37,Huyện Cao Lộc,huyen_cao_loc,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+464,459,1206,37,Huyện Đình Lập,huyen_dinh_lap,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+465,459,1207,37,Huyện Hữu Lũng,huyen_huu_lung,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+466,459,1201,37,Thành phố Lạng Sơn,thanh_pho_lang_son,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+467,459,1208,37,Huyện Lộc Bình,huyen_loc_binh,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+468,459,1209,37,Huyện Tràng Định,huyen_trang_dinh,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+469,459,1213,37,Huyện Văn Quan,huyen_van_quan,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+470,459,1212,37,Huyện Chi Lăng,huyen_chi_lang,district,2,459,2023-09-16 08:17:37,2023-09-16 08:17:40
+471,2,36,2,Tỉnh Lào Cai,tinh_lao_cai,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+472,471,2402,36,Huyện Bắc Hà,huyen_bac_ha,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+473,471,2403,36,Huyện Bảo Thắng,huyen_bao_thang,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+474,471,2404,36,Huyện Bảo Yên,huyen_bao_yen,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+475,471,2405,36,Huyện Bát Xát,huyen_bat_xat,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+476,471,2406,36,Cam Đường,tinh_cam_duong,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+477,471,2401,36,Thành phố Lào Cai,thanh_pho_lao_cai,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+478,471,2407,36,Huyện Mường Khương,huyen_muong_khuong,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+479,471,2408,36,Thị xã Sa Pa,thi_xa_sa_pa,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+480,471,2409,36,Huyện Than Uyên,huyen_than_uyen,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+481,471,2410,36,Huyện Văn Bàn,huyen_van_ban,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+482,471,2411,36,Huyện Si Ma Cai,huyen_si_ma_cai,district,2,471,2023-09-16 08:17:37,2023-09-16 08:17:40
+483,4,35,4,Tỉnh Long An,tinh_long_an,province,4,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+484,483,6203,35,Huyện Cần Đước,huyen_can_duoc,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+485,483,6204,35,Huyện Cần Giuộc,huyen_can_giuoc,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+486,483,6205,35,Huyện Châu Thành,huyen_chau_thanh,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+487,483,6206,35,Huyện Đức Hòa,huyen_duc_hoa,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+488,483,6207,35,Huyện Đức Huệ,huyen_duc_hue,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+489,483,6209,35,Huyện Mộc Hóa,huyen_moc_hoa,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+490,483,6201,35,Thành phố Tân An,thanh_pho_tan_an,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+491,483,6210,35,Huyện Tân Hưng,huyen_tan_hung,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+492,483,6211,35,Huyện Tân Thạnh,huyen_tan_thanh,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+493,483,6212,35,Huyện Tân Trụ,huyen_tan_tru,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+494,483,6213,35,Huyện Thạnh Hóa,huyen_thanh_hoa,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+495,483,6214,35,Huyện Thủ Thừa,huyen_thu_thua,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+496,483,6215,35,Huyện Vĩnh Hưng,huyen_vinh_hung,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+497,483,6202,35,Huyện Bến Lức,huyen_ben_luc,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+498,483,6216,35,Thị xã Kiến Tường,thi_xa_kien_tuong,district,4,483,2023-09-16 08:17:37,2023-09-16 08:17:40
+499,2,34,2,Tỉnh Nam Định,tinh_nam_dinh,province,2,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+500,499,1802,34,Huyện Giao Thủy,huyen_giao_thuy,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+501,499,1803,34,Huyện Hải Hậu,huyen_hai_hau,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+502,499,1804,34,Huyện Mỹ Lộc,huyen_my_loc,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+503,499,1801,34,Thành phố Nam Định,thanh_pho_nam_dinh,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+504,499,1805,34,Huyện Nam Trực,huyen_nam_truc,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+505,499,1806,34,Huyện Nghĩa Hưng,huyen_nghia_hung,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+506,499,1807,34,Huyện Trực Ninh,huyen_truc_ninh,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+507,499,1808,34,Huyện Vụ Bản,huyen_vu_ban,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+508,499,1809,34,Huyện Xuân Trường,huyen_xuan_truong,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+509,499,1810,34,Huyện Ý Yên,huyen_y_yen,district,2,499,2023-09-16 08:17:37,2023-09-16 08:17:40
+510,3,33,3,Tỉnh Nghệ An,tinh_nghe_an,province,3,"0",2023-09-16 08:17:37,2023-09-16 08:17:39
+511,510,3717,33,Thị xã Thái Hoà,thi_xa_thai_hoa,district,3,510,2023-09-16 08:17:37,2023-09-16 08:17:40
+512,510,3702,33,Huyện Anh Sơn,huyen_anh_son,district,3,510,2023-09-16 08:17:37,2023-09-16 08:17:40
+513,510,3703,33,Huyện Con Cuông,huyen_con_cuong,district,3,510,2023-09-16 08:17:37,2023-09-16 08:17:40
+514,510,3704,33,Thị xã Cửa Lò,thi_xa_cua_lo,district,3,510,2023-09-16 08:17:37,2023-09-16 08:17:40
+515,510,3705,33,Huyện Diễn Châu,huyen_dien_chau,district,3,510,2023-09-16 08:17:37,2023-09-16 08:17:40
+516,510,3706,33,Huyện Đô Lương,huyen_do_luong,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+517,510,3707,33,Huyện Hưng Nguyên,huyen_hung_nguyen,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+518,510,3708,33,Huyện Kỳ Sơn,huyen_ky_son,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+519,510,3709,33,Huyện Nam Đàn,huyen_nam_dan,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+520,510,3710,33,Huyện Nghi Lộc,huyen_nghi_loc,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+521,510,3711,33,Huyện Nghĩa Đàn,huyen_nghia_dan,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+522,510,3712,33,Huyện Quế Phong,huyen_que_phong,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+523,510,3713,33,Huyện Quỳ Châu,huyen_quy_chau,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+524,510,3714,33,Huyện Quỳ Hợp,huyen_quy_hop,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+525,510,3715,33,Huyện Quỳnh Lưu,huyen_quynh_luu,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+526,510,3716,33,Huyện Tân Kỳ,huyen_tan_ky,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+527,510,3718,33,Huyện Thanh Chương,huyen_thanh_chuong,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+528,510,3719,33,Huyện Tương Dương,huyen_tuong_duong,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+529,510,3701,33,Thành phố Vinh,thanh_pho_vinh,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+530,510,3720,33,Huyện Yên Thành,huyen_yen_thanh,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+531,510,3721,33,Thị xã Hoàng Mai,thi_xa_hoang_mai,district,3,510,2023-09-16 08:17:38,2023-09-16 08:17:40
+532,2,32,2,Tỉnh Ninh Bình,tinh_ninh_binh,province,2,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+533,532,3503,32,Huyện Hoa Lư,huyen_hoa_lu,district,2,532,2023-09-16 08:17:38,2023-09-16 08:17:40
+534,532,3504,32,Huyện Kim Sơn,huyen_kim_son,district,2,532,2023-09-16 08:17:38,2023-09-16 08:17:40
+535,532,3505,32,Huyện Nho Quan,huyen_nho_quan,district,2,532,2023-09-16 08:17:38,2023-09-16 08:17:40
+536,532,3501,32,Thành phố Ninh Bình,thanh_pho_ninh_binh,district,2,532,2023-09-16 08:17:38,2023-09-16 08:17:40
+537,532,3506,32,Thành phố Tam Điệp,thanh_pho_tam_diep,district,2,532,2023-09-16 08:17:38,2023-09-16 08:17:40
+538,532,3507,32,Huyện Yên Khánh,huyen_yen_khanh,district,2,532,2023-09-16 08:17:38,2023-09-16 08:17:40
+539,532,3508,32,Huyện Yên Mô,huyen_yen_mo,district,2,532,2023-09-16 08:17:38,2023-09-16 08:17:40
+540,532,3502,32,Huyện Gia Viễn,huyen_gia_vien,district,2,532,2023-09-16 08:17:38,2023-09-16 08:17:40
+541,3,31,3,Tỉnh Ninh Thuận,tinh_ninh_thuan,province,3,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+542,541,8505,31,Huyện Bác Ái,huyen_bac_ai,district,3,541,2023-09-16 08:17:38,2023-09-16 08:17:40
+543,541,8506,31,Huyện Thuận Bắc,huyen_thuan_bac,district,3,541,2023-09-16 08:17:38,2023-09-16 08:17:40
+544,541,8507,31,Huyện Thuận Nam,huyen_thuan_nam,district,3,541,2023-09-16 08:17:38,2023-09-16 08:17:40
+545,541,8502,31,Huyện Ninh Hải,huyen_ninh_hai,district,3,541,2023-09-16 08:17:38,2023-09-16 08:17:40
+546,541,8503,31,Huyện Ninh Phước,huyen_ninh_phuoc,district,3,541,2023-09-16 08:17:38,2023-09-16 08:17:40
+547,541,8504,31,Huyện Ninh Sơn,huyen_ninh_son,district,3,541,2023-09-16 08:17:38,2023-09-16 08:17:40
+548,541,8501,31,Thành phố Phan Rang-Tháp Chàm,pthanh_pho_han_rang_thap_cham,district,3,541,2023-09-16 08:17:38,2023-09-16 08:17:40
+549,2,30,2,Tỉnh Phú Thọ,tinh_phu_tho,province,2,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+550,549,1902,30,Huyện Cẩm Khê,huyen_cam_khe,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+551,549,1910,30,Huyện Tân Sơn,huyen_tan_son,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+552,549,1903,30,Huyện Đoan Hùng,huyen_doan_hung,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+553,549,1904,30,Huyện Hạ Hoà,huyen_ha_hoa,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+554,549,1905,30,Huyện Lâm Thao,huyen_lam_thao,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+555,549,1906,30,Huyện Phù Ninh,huyen_phu_ninh,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+556,549,1907,30,Thị xã Phú Thọ,thi_xa_phu_tho,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+557,549,1909,30,Huyện Tam Nông,huyen_tam_nong,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+558,549,1911,30,Huyện Thanh Ba,huyen_thanh_ba,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+559,549,1912,30,Huyện Thanh Sơn,huyen_thanh_son,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+560,549,1913,30,Huyện Thanh Thuỷ,huyen_thanh_thuy,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+561,549,1901,30,Thành phố Việt Trì,thanh_pho_viet_tri,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+562,549,1914,30,Huyện Yên Lập,huyen_yen_lap,district,2,549,2023-09-16 08:17:38,2023-09-16 08:17:40
+563,3,29,3,Tỉnh Phú Yên,tinh_phu_yen,province,3,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+564,563,7802,29,Thị xã Đông Hòa,thi_xa_dong_hoa,district,3,563,2023-09-16 08:17:38,2023-09-16 08:17:40
+565,563,7808,29,Huyện Tây Hoà,huyen_tay_hoa,district,3,563,2023-09-16 08:17:38,2023-09-16 08:17:40
+566,563,7804,29,Huyện Phú Hoà,huyen_phu_hoa,district,3,563,2023-09-16 08:17:38,2023-09-16 08:17:40
+567,563,7803,29,Huyện Đồng Xuân,huyen_dong_xuan,district,3,563,2023-09-16 08:17:38,2023-09-16 08:17:40
+568,563,7805,29,Huyện Sơn Hòa,huyen_son_hoa,district,3,563,2023-09-16 08:17:38,2023-09-16 08:17:40
+569,563,7806,29,Thị xã Sông Cầu,thi_xa_song_cau,district,3,563,2023-09-16 08:17:38,2023-09-16 08:17:40
+570,563,7807,29,Huyện Sông Hinh,huyen_song_hinh,district,3,563,2023-09-16 08:17:38,2023-09-16 08:17:40
+571,563,7809,29,Huyện Tuy An,huyen_tuy_an,district,3,563,2023-09-16 08:17:38,2023-09-16 08:17:40
+572,563,7801,29,Thành phố Tuy Hoà,thanh_pho_tuy_hoa,district,3,563,2023-09-16 08:17:38,2023-09-16 08:17:40
+573,3,28,3,Tỉnh Quảng Bình,tinh_quang_binh,province,3,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+574,573,7308,28,Thị xã Ba Đồn,thi_xa_ba_don,district,3,573,2023-09-16 08:17:38,2023-09-16 08:17:40
+575,573,7304,28,Huyện Minh Hóa,huyen_minh_hoa,district,3,573,2023-09-16 08:17:38,2023-09-16 08:17:40
+576,573,7302,28,Huyện Bố Trạch,huyen_bo_trach,district,3,573,2023-09-16 08:17:38,2023-09-16 08:17:40
+577,573,7301,28,Thành Phố Đồng Hới,thanh_pho_dong_hoi,district,3,573,2023-09-16 08:17:38,2023-09-16 08:17:40
+578,573,7303,28,Huyện Lệ Thủy,huyen_le_thuy,district,3,573,2023-09-16 08:17:38,2023-09-16 08:17:40
+579,573,7305,28,Huyện Quảng Ninh,huyen_quang_ninh,district,3,573,2023-09-16 08:17:38,2023-09-16 08:17:40
+580,573,7306,28,Huyện Quảng Trạch,huyen_quang_trach,district,3,573,2023-09-16 08:17:38,2023-09-16 08:17:40
+581,573,7307,28,Huyện Tuyên Hóa,huyen_tuyen_hoa,district,3,573,2023-09-16 08:17:38,2023-09-16 08:17:40
+582,3,27,3,Tỉnh Quảng Nam,tinh_quang_nam,province,3,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+583,582,9214,27,Huyện Nông Sơn,huyen_nong_son,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+584,582,9203,27,Huyện Đại Lộc,huyen_dai_loc,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+585,582,9204,27,Thị xã Điện Bàn,thi_xa_dien_ban,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+586,582,9205,27,Huyện Duy Xuyên,huyen_duy_xuyen,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+587,582,9206,27,Huyện Hiệp Đức,huyen_hiep_duc,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+588,582,9202,27,Thành phố Hội An,thanh_pho_hoi_an,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+589,582,9207,27,Huyện Nam Giang,huyen_nam_giang,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+590,582,9208,27,Huyện Núi Thành,huyen_nui_thanh,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+591,582,9209,27,Huyện Phước Sơn,huyen_phuoc_son,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+592,582,9210,27,Huyện Quế Sơn,huyen_que_son,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+593,582,9201,27,Thành phố Tam Kỳ,thanh_pho_tam_ky,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+594,582,9211,27,Huyện Thăng Bình,huyen_thang_binh,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+595,582,9212,27,Huyện Tiên Phước,huyen_tien_phuoc,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+596,582,9213,27,Huyện Nam Trà My,huyen_nam_tra_my,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+597,582,9218,27,Huyện Đông Giang,huyen_dong_giang,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+598,582,9215,27,Huyện Bắc Trà My,huyen_bac_tra_my,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+599,582,9216,27,Huyện Tây Giang,huyen_tay_giang,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+600,582,9217,27,Huyện Phú Ninh,huyen_phu_ninh,district,3,582,2023-09-16 08:17:38,2023-09-16 08:17:40
+601,3,26,3,Tỉnh Quảng Ngãi,tinh_quang_ngai,province,3,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+602,601,7615,26,Huyện Tây Trà,huyen_tay_tra,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+603,601,7602,26,Huyện Ba Tơ,huyen_ba_to,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+604,601,7603,26,Huyện Bình Sơn,huyen_binh_son,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+605,601,7604,26,Thị xã Đức Phổ,thi_xa_duc_pho,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+606,601,7605,26,Huyện Lý Sơn,huyen_ly_son,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+607,601,7606,26,Huyện Minh Long,huyen_minh_long,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+608,601,7607,26,Huyện Mộ Đức,huyen_mo_duc,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+609,601,7608,26,Huyện Nghĩa Hành,huyen_nghia_hanh,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+610,601,7601,26,Thành phố Quảng Ngãi,thanh_pho_quang_ngai,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+611,601,7609,26,Huyện Sơn Hà,huyen_son_ha,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+612,601,7610,26,Huyện Sơn Tây,huyen_son_tay,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+613,601,7611,26,Huyện Sơn Tịnh,huyen_son_tinh,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+614,601,7612,26,Huyện Trà Bồng,huyen_tra_bong,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+615,601,7613,26,Huyện Tư Nghĩa,huyen_tu_nghia,district,3,601,2023-09-16 08:17:38,2023-09-16 08:17:40
+616,2,25,2,Tỉnh Quảng Ninh,tinh_quang_ninh,province,2,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+617,616,1402,25,Huyện Ba Chẽ,huyen_ba_che,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+618,616,1403,25,Huyện Bình Liêu,huyen_binh_lieu,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+619,616,1404,25,Thành phố Cẩm Phả,thanh_pho_cam_pha,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+620,616,1405,25,Huyện Cô Tô,huyen_co_to,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+621,616,1406,25,Thị xã Đông Triều,thi_xa_dong_trieu,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+622,616,1401,25,Thành phố Hạ Long,thanh_pho_ha_long,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+623,616,1407,25,Huyện Hoành Bồ,huyen_hoanh_bo,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+624,616,1408,25,Thành phố Móng Cái,thanh_pho_mong_cai,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+625,616,1410,25,Huyện Tiên Yên,huyen_tien_yen,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+626,616,1411,25,Thành phố Uông Bí,thanh_pho_uong_bi,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+627,616,1412,25,Huyện Vân Đồn,huyen_van_don,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+628,616,1415,25,Thị xã Quảng Yên,thi_xa_quang_yen,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+629,616,1414,25,Huyện Đầm Hà,huyen_dam_ha,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+630,616,1416,25,Huyện Hải Hà,huyen_hai_ha,district,2,616,2023-09-16 08:17:38,2023-09-16 08:17:40
+631,3,24,3,Tỉnh Quảng Trị,tinh_quang_tri,province,3,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+632,631,7410,24,Huyện Cồn Cỏ,huyen_con_co,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+633,631,7402,24,Huyện Cam Lộ,huyen_cam_lo,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+634,631,7403,24,Huyện Đa Krông,huyen_da_krong,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+635,631,7401,24,Thành phố Đông Hà,thanh_pho_dong_ha,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+636,631,7404,24,Huyện Gio Linh,huyen_gio_linh,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+637,631,7405,24,Huyện Hải Lăng,huyen_hai_lang,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+638,631,7406,24,Huyện Hướng Hóa,huyen_huong_hoa,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+639,631,7407,24,Thị xã Quảng Trị,thi_xa_quang_tri,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+640,631,7408,24,Huyện Triệu Phong,huyen_trieu_phong,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+641,631,7409,24,Huyện Vĩnh Linh,huyen_vinh_linh,district,3,631,2023-09-16 08:17:38,2023-09-16 08:17:40
+642,4,23,4,Tỉnh Sóc Trăng,tinh_soc_trang,province,4,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+643,642,8302,23,Huyện Kế Sách,huyen_ke_sach,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+644,642,8303,23,Huyện Long Phú,huyen_long_phu,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+645,642,8304,23,Huyện Mỹ Tú,huyen_my_tu,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+646,642,8305,23,Huyện Mỹ Xuyên,huyen_my_xuyen,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+647,642,8301,23,Thành phố Sóc Trăng,thanh_pho_soc_trang,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+648,642,8306,23,Huyện Thạnh Trị,huyen_thanh_tri,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+649,642,8307,23,Thị xã Vĩnh Châu,thi_xa_vinh_chau,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+650,642,8308,23,Huyện Cù Lao Dung,huyen_cu_lao_dung,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+651,642,8309,23,Huyện Trần Đề,huyen_tran_de,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+652,642,8311,23,Thị xã Ngã Năm,thi_xa_nga_nam,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+653,642,8310,23,Huyện Châu Thành,huyen_chau_thanh,district,4,642,2023-09-16 08:17:38,2023-09-16 08:17:40
+654,2,22,2,Tỉnh Sơn La,tinh_son_la,province,2,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+655,654,2612,22,Huyện Vân Hồ,huyen_van_ho,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+656,654,2602,22,Huyện Bắc Yên,huyen_bac_yen,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+657,654,2603,22,Huyện Mai Sơn,huyen_mai_son,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+658,654,2604,22,Huyện Mộc Châu,huyen_moc_chau,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+659,654,2605,22,Huyện Mường La,huyen_muong_la,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+660,654,2606,22,Huyện Phù Yên,huyen_phu_yen,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+661,654,2607,22,Huyện Quỳnh Nhai,huyen_quynh_nhai,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+662,654,2601,22,Thành phố Sơn La,thanh_pho_son_la,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+663,654,2608,22,Huyện Sông Mã,huyen_song_ma,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+664,654,2610,22,Huyện Thuận Châu,huyen_thuan_chau,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+665,654,2611,22,Huyện Yên Châu,huyen_yen_chau,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+666,654,2609,22,Huyện Sốp Cộp,huyen_sop_cop,district,2,654,2023-09-16 08:17:38,2023-09-16 08:17:40
+667,4,21,4,Tỉnh Tây Ninh,tinh_tay_ninh,province,4,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+668,667,7002,21,Huyện Bến Cầu,huyen_ben_cau,district,4,667,2023-09-16 08:17:38,2023-09-16 08:17:40
+669,667,7009,21,Huyện Châu Thành,huyen_chau_thanh,district,4,667,2023-09-16 08:17:38,2023-09-16 08:17:40
+670,667,7003,21,Huyện Dương Minh Châu,huyen_duong_minh_chau,district,4,667,2023-09-16 08:17:38,2023-09-16 08:17:40
+671,667,7004,21,Huyện Gò Dầu,huyen_go_dau,district,4,667,2023-09-16 08:17:38,2023-09-16 08:17:40
+672,667,7005,21,Thị xã Hòa Thành,thi_xa_hoa_thanh,district,4,667,2023-09-16 08:17:38,2023-09-16 08:17:40
+673,667,7006,21,Huyện Tân Biên,huyen_tan_bien,district,4,667,2023-09-16 08:17:38,2023-09-16 08:17:40
+674,667,7001,21,Thành phố Tây Ninh,thanh_pho_tay_ninh,district,4,667,2023-09-16 08:17:38,2023-09-16 08:17:40
+675,667,7008,21,Thị xã Trảng Bàng,thi_xa_trang_bang,district,4,667,2023-09-16 08:17:38,2023-09-16 08:17:40
+676,667,7010,21,Huyện Tân Châu,huyen_tan_chau,district,4,667,2023-09-16 08:17:38,2023-09-16 08:17:40
+677,2,19,2,Tỉnh Thái Bình,tinh_thai_binh,province,2,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+678,677,1702,19,Huyện Đông Hưng,huyen_dong_hung,district,2,677,2023-09-16 08:17:38,2023-09-16 08:17:40
+679,677,1703,19,Huyện Hưng Hà,huyen_hung_ha,district,2,677,2023-09-16 08:17:38,2023-09-16 08:17:40
+680,677,1704,19,Huyện Kiến Xương,huyen_kien_xuong,district,2,677,2023-09-16 08:17:38,2023-09-16 08:17:40
+681,677,1705,19,Huyện Quỳnh Phụ,huyen_quynh_phu,district,2,677,2023-09-16 08:17:38,2023-09-16 08:17:40
+682,677,1701,19,Thành phố Thái Bình,thanh_pho_thai_binh,district,2,677,2023-09-16 08:17:38,2023-09-16 08:17:40
+683,677,1706,19,Huyện Thái Thụy,huyen_thai_thuy,district,2,677,2023-09-16 08:17:38,2023-09-16 08:17:40
+684,677,1707,19,Huyện Tiền Hải,huyen_tien_hai,district,2,677,2023-09-16 08:17:38,2023-09-16 08:17:40
+685,677,1708,19,Huyện Vũ Thư,huyen_vu_thu,district,2,677,2023-09-16 08:17:38,2023-09-16 08:17:40
+686,2,18,2,Tỉnh Thái Nguyên,tinh_thai_nguyen,province,2,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+687,686,2002,18,Huyện Đại Từ,huyen_dai_tu,district,2,686,2023-09-16 08:17:38,2023-09-16 08:17:40
+688,686,2003,18,Huyện Định Hóa,huyen_dinh_hoa,district,2,686,2023-09-16 08:17:38,2023-09-16 08:17:40
+689,686,2004,18,Huyện Đồng Hỷ,huyen_dong_hy,district,2,686,2023-09-16 08:17:38,2023-09-16 08:17:40
+690,686,2005,18,Thành phố Phổ Yên,thanh_pho_pho_yen,district,2,686,2023-09-16 08:17:38,2023-09-16 08:17:40
+691,686,2006,18,Huyện Phú Bình,huyen_phu_binh,district,2,686,2023-09-16 08:17:38,2023-09-16 08:17:40
+692,686,2007,18,Huyện Phú Lương,huyen_phu_luong,district,2,686,2023-09-16 08:17:38,2023-09-16 08:17:40
+693,686,2008,18,Thành phố Sông Công,thanh_pho_song_cong,district,2,686,2023-09-16 08:17:38,2023-09-16 08:17:40
+694,686,2001,18,Thành phố Thái Nguyên,thanh_pho_thai_nguyen,district,2,686,2023-09-16 08:17:38,2023-09-16 08:17:40
+695,686,2009,18,Huyện Võ Nhai,huyen_vo_nhai,district,2,686,2023-09-16 08:17:38,2023-09-16 08:17:40
+696,3,17,3,Tỉnh Thanh Hóa,tinh_thanh_hoa,province,3,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+697,696,3602,17,Huyện Bá Thước,huyen_ba_thuoc,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+698,696,3603,17,Thị xã Bỉm Sơn,thi_xa_bim_son,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+699,696,3604,17,Huyện Cẩm Thủy,huyen_cam_thuy,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+700,696,3605,17,Huyện Đông Sơn,huyen_dong_son,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+701,696,3606,17,Huyện Hà Trung,huyen_ha_trung,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+702,696,3607,17,Huyện Hậu Lộc,huyen_hau_loc,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+703,696,3608,17,Huyện Hoằng Hóa,huyen_hoang_hoa,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+704,696,3609,17,Huyện Lang Chánh,huyen_lang_chanh,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+705,696,3610,17,Huyện Mường Lát,huyen_muong_lat,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+706,696,3611,17,Huyện Nga Sơn,huyen_nga_son,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+707,696,3612,17,Huyện Ngọc Lặc,huyen_ngoc_lac,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+708,696,3613,17,Huyện Như Thanh,huyen_nhu_thanh,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+709,696,3614,17,Huyện Như Xuân,huyen_nhu_xuan,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+710,696,3615,17,Huyện Nông Cống,huyen_nong_cong,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+711,696,3616,17,Huyện Quan Hóa,huyen_quan_hoa,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+712,696,3617,17,Huyện Quan Sơn,huyen_quan_son,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+713,696,3618,17,Huyện Quảng Xương,huyen_quang_xuong,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+714,696,3619,17,Thành phố Sầm Sơn,thanh_pho_sam_son,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+715,696,3620,17,Huyện Thạch Thành,huyen_thach_thanh,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+716,696,3601,17,Thành phố Thanh Hóa,thanh_pho_thanh_hoa,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+717,696,3622,17,Huyện Thọ Xuân,huyen_tho_xuan,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+718,696,3623,17,Huyện Thường Xuân,huyen_thuong_xuan,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+719,696,3624,17,Huyện Tĩnh Gia,huyen_tinh_gia,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+720,696,3621,17,Huyện Thiệu Hóa,huyen_thieu_hoa,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+721,696,3625,17,Huyện Triệu Sơn,huyen_trieu_son,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+722,696,3626,17,Huyện Vĩnh Lộc,huyen_vinh_loc,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+723,696,3627,17,Huyện Yên Định,huyen_yen_dinh,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+724,696,3628,17,Thị xã Nghi Sơn,thi_xa_nghi_son,district,3,696,2023-09-16 08:17:38,2023-09-16 08:17:40
+725,3,16,3,Tỉnh Thừa Thiên Huế,tinh_thua_thien_hue,province,3,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+726,725,7502,16,Huyện A Lưới,huyen_a_luoi,district,3,725,2023-09-16 08:17:38,2023-09-16 08:17:40
+727,725,7501,16,Thành phố Huế,thanh_pho_hue,district,3,725,2023-09-16 08:17:38,2023-09-16 08:17:40
+728,725,7503,16,Thị xã Hương Thủy,thi_xa_huong_thuy,district,3,725,2023-09-16 08:17:38,2023-09-16 08:17:40
+729,725,7504,16,Thị xã Hương Trà,thi_xa_huong_tra,district,3,725,2023-09-16 08:17:38,2023-09-16 08:17:40
+730,725,7505,16,Huyện Nam Đông,huyen_nam_dong,district,3,725,2023-09-16 08:17:38,2023-09-16 08:17:40
+731,725,7506,16,Huyện Phong Điền,huyen_phong_dien,district,3,725,2023-09-16 08:17:38,2023-09-16 08:17:40
+732,725,7507,16,Huyện Phú Lộc,huyen_phu_loc,district,3,725,2023-09-16 08:17:38,2023-09-16 08:17:40
+733,725,7508,16,Huyện Phú Vang,huyen_phu_vang,district,3,725,2023-09-16 08:17:38,2023-09-16 08:17:40
+734,725,7509,16,Huyện Quảng Điền,huyen_quang_dien,district,3,725,2023-09-16 08:17:38,2023-09-16 08:17:40
+735,4,15,4,Tỉnh Tiền Giang,tinh_tien_giang,province,4,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+736,735,6302,15,Huyện Cái Bè,huyen_cai_be,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+737,735,6303,15,Huyện Cai Lậy,huyen_cai_lay,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+738,735,6309,15,Huyện Châu Thành,huyen_chau_thanh,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+739,735,6304,15,Huyện Chợ Gạo,huyen_cho_gao,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+740,735,6305,15,Thị xã Gò Công,thi_xa_go_cong,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+741,735,6306,15,Huyện Gò Công Đông,huyen_go_cong_dong,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+742,735,6307,15,Huyện Gò Công Tây,huyen_go_cong_tay,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+743,735,6301,15,Thành phố Mỹ Tho,thanh_pho_my_tho,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+744,735,6308,15,Huyện Tân Phước,huyen_tan_phuoc,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+745,735,6300,15,Huyện Tân Phú Đông,huyen_tan_phu_dong,district,4,735,2023-09-16 08:17:38,2023-09-16 08:17:40
+746,4,14,4,Tỉnh Trà Vinh,tinh_tra_vinh,province,4,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+747,746,8402,14,Huyện Càng Long,huyen_cang_long,district,4,746,2023-09-16 08:17:38,2023-09-16 08:17:40
+748,746,8403,14,Huyện Cầu Kè,huyen_cau_ke,district,4,746,2023-09-16 08:17:38,2023-09-16 08:17:40
+749,746,8404,14,Huyện Cầu Ngang,huyen_cau_ngang,district,4,746,2023-09-16 08:17:38,2023-09-16 08:17:40
+750,746,8410,14,Huyện Châu Thành,huyen_chau_thanh,district,4,746,2023-09-16 08:17:38,2023-09-16 08:17:41
+751,746,8405,14,Thị xã Duyên Hải,thi_xa_huyen_duyen_hai,district,4,746,2023-09-16 08:17:38,2023-09-16 08:17:41
+752,746,8406,14,Huyện Tiểu Cần,huyen_tieu_can,district,4,746,2023-09-16 08:17:38,2023-09-16 08:17:41
+753,746,8407,14,Huyện Trà Cú,huyen_tra_cu,district,4,746,2023-09-16 08:17:38,2023-09-16 08:17:41
+754,746,8401,14,Thành phố Trà Vinh,thanh_pho_tra_vinh,district,4,746,2023-09-16 08:17:38,2023-09-16 08:17:41
+755,2,13,2,Tỉnh Tuyên Quang,tinh_tuyen_quang,province,2,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+756,755,2207,13,Huyện Lâm Bình,huyen_lam_binh,district,2,755,2023-09-16 08:17:38,2023-09-16 08:17:41
+757,755,2202,13,Huyện Chiêm Hóa,huyen_chiem_hoa,district,2,755,2023-09-16 08:17:38,2023-09-16 08:17:41
+758,755,2203,13,Huyện Hàm Yên,huyen_ham_yen,district,2,755,2023-09-16 08:17:38,2023-09-16 08:17:41
+759,755,2204,13,Huyện Na Hang,huyen_na_hang,district,2,755,2023-09-16 08:17:38,2023-09-16 08:17:41
+760,755,2205,13,Huyện Sơn Dương,huyen_son_duong,district,2,755,2023-09-16 08:17:38,2023-09-16 08:17:41
+761,755,2201,13,Thành phố Tuyên Quang,thanh_pho_tuyen_quang,district,2,755,2023-09-16 08:17:38,2023-09-16 08:17:41
+762,755,2206,13,Huyện Yên Sơn,huyen_yen_son,district,2,755,2023-09-16 08:17:38,2023-09-16 08:17:41
+763,4,12,4,Tỉnh Vĩnh Long,tinh_vinh_long,province,4,"0",2023-09-16 08:17:38,2023-09-16 08:17:39
+764,763,6407,12,Thị xã Bình Minh,thi_xa_binh_minh,district,4,763,2023-09-16 08:17:38,2023-09-16 08:17:41
+765,763,6406,12,Huyện Long Hồ,huyen_long_ho,district,4,763,2023-09-16 08:17:38,2023-09-16 08:17:41
+766,763,6405,12,Huyện Mang Thít,huyen_mang_thit,district,4,763,2023-09-16 08:17:38,2023-09-16 08:17:41
+767,763,6402,12,Huyện Tam Bình,huyen_tam_binh,district,4,763,2023-09-16 08:17:38,2023-09-16 08:17:41
+768,763,6403,12,Huyện Trà Ôn,huyen_tra_on,district,4,763,2023-09-16 08:17:38,2023-09-16 08:17:41
+769,763,6401,12,Thành phố Vĩnh Long,thanh_pho_vinh_long,district,4,763,2023-09-16 08:17:38,2023-09-16 08:17:41
+770,763,6404,12,Huyện  Vũng Liêm,huyen_vung_liem,district,4,763,2023-09-16 08:17:38,2023-09-16 08:17:41
+771,763,6408,12,Huyện Bình Tân,huyen_binh_tan,district,4,763,2023-09-16 08:17:38,2023-09-16 08:17:41
+772,2,11,2,"Tỉnh Vĩnh Phúc",tinh_vinh_phuc,province,2,"0",2023-09-16 08:17:39,2023-09-16 08:17:39
+773,772,8809,11,Huyện Sông Lô,huyen_song_lo,district,2,772,2023-09-16 08:17:39,2023-09-16 08:17:41
+774,772,8804,11,Thành phố Phúc Yên,thanh_pho_phuc_yen,district,2,772,2023-09-16 08:17:39,2023-09-16 08:17:41
+775,772,8805,11,Huyện Tam Đảo,huyen_tam_dao,district,2,772,2023-09-16 08:17:39,2023-09-16 08:17:41
+776,772,8806,11,Huyện Tam Dương,huyen_tam_duong,district,2,772,2023-09-16 08:17:39,2023-09-16 08:17:41
+777,772,8807,11,Huyện Vĩnh Tường,huyen_vinh_tuong,district,2,772,2023-09-16 08:17:39,2023-09-16 08:17:41
+778,772,8801,11,Thành phố Vĩnh Yên,thanh_pho_vinh_yen,district,2,772,2023-09-16 08:17:39,2023-09-16 08:17:41
+779,772,8808,11,Huyện Yên Lạc,huyen_yen_lac,district,2,772,2023-09-16 08:17:39,2023-09-16 08:17:41
+780,772,8802,11,Huyện Bình Xuyên,huyen_binh_xuyen,district,2,772,2023-09-16 08:17:39,2023-09-16 08:17:41
+781,772,8803,11,Huyện Lập Thạch,huyen_lap_thach,district,2,772,2023-09-16 08:17:39,2023-09-16 08:17:41
+782,2,10,2,Tỉnh Yên Bái,tinh_yen_bai,province,2,"0",2023-09-16 08:17:39,2023-09-16 08:17:39
+783,782,2102,10,Huyện Lục Yên,huyen_luc_yen,district,2,782,2023-09-16 08:17:39,2023-09-16 08:17:41
+784,782,2103,10,Huyện Mù Căng Chải,huyen_mu_cang_chai,district,2,782,2023-09-16 08:17:39,2023-09-16 08:17:41
+785,782,2104,10,Huyện Trạm Tấu,huyen_tram_tau,district,2,782,2023-09-16 08:17:39,2023-09-16 08:17:41
+786,782,2105,10,Huyện Trấn Yên,huyen_tran_yen,district,2,782,2023-09-16 08:17:39,2023-09-16 08:17:41
+787,782,2106,10,Huyện Văn Chấn,huyen_van_chan,district,2,782,2023-09-16 08:17:39,2023-09-16 08:17:41
+788,782,2107,10,Huyện Văn Yên,huyen_van_yen,district,2,782,2023-09-16 08:17:39,2023-09-16 08:17:41
+789,782,2101,10,Thành phố Yên Bái,thanh_pho_yen_bai,district,2,782,2023-09-16 08:17:39,2023-09-16 08:17:41
+790,782,2108,10,Huyện Yên Bình,huyen_yen_binh,district,2,782,2023-09-16 08:17:39,2023-09-16 08:17:41
+791,782,2109,10,Thị xã Nghĩa Lộ,thi_xa_nghia_lo,district,2,782,2023-09-16 08:17:39,2023-09-16 08:17:41

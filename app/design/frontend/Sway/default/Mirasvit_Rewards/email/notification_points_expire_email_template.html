@@ -1,0 +1,16 @@
+<!--@subject Điểm trên {{var store.getFrontendName()}} sắp hết hạn@-->
+
+{{template config_path="design/email/header_template"}}
+
+<p>Gửi {{var customer.name}},</p>
+<p>Chú ý rằng {{var transaction_amount}} của bạn
+    trên <a href="{{store url=""}}">{{var store.getFrontendName()}}</a>
+    sẽ hết hạn trong <b>{{var transaction_days_left}} ngày</b>. </p>
+<p>Để sử dụng số điểm đó <a href="{{store url="customer/account/login"}}">đăng nhập vào tài khoản</a> và sử dụng điểm cho những thanh toán tiếp theo.
+</p>
+Cảm ơn,<br>
+<strong>{{var store.getFrontendName()}}</strong>
+
+<br><br>
+
+{{template config_path="design/email/footer_template"}}

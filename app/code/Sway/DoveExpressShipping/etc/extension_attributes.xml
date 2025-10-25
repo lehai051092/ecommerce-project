@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Api/etc/extension_attributes.xsd">
+    <extension_attributes for="Magento\Quote\Api\Data\TotalsItemInterface">
+        <attribute code="sway_allow_shipping_methods" type="string" />
+        <attribute code="sway_dove_express_pickup_store" type="string" />
+    </extension_attributes>
+    <extension_attributes for="Magento\Quote\Api\Data\CartItemInterface">
+        <attribute code="sway_allow_shipping_methods" type="string" />
+        <attribute code="sway_dove_express_pickup_store" type="string" />
+    </extension_attributes>
+</config>

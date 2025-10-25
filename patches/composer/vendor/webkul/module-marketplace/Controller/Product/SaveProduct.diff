@@ -1,0 +1,42 @@
+diff --git a/vendor/webkul/module-marketplace/Controller/Product/SaveProduct.php b/vendor/webkul/module-marketplace/Controller/Product/SaveProduct.php
+index 2c89f7b8..52f8091c 100644
+--- a/vendor/webkul/module-marketplace/Controller/Product/SaveProduct.php
++++ b/vendor/webkul/module-marketplace/Controller/Product/SaveProduct.php
+@@ -449,13 +449,19 @@ class SaveProduct
+             [$wholedata]
+         );
+ 
++        $isApproveRequired = $catalogProduct->getFlagIsApproveRequired();
+         /* Update marketplace product*/
++        if ($isApproveRequired) {
++
++        }
++
+         $this->saveMaketplaceProductTable(
+             $mageProductId,
+             $sellerId,
+             $status1,
+             $editFlag,
+-            $associatedProductIds
++            $associatedProductIds,
++            $isApproveRequired
+         );
+ 
+         /*
+@@ -846,13 +852,14 @@ class SaveProduct
+         $sellerId,
+         $status,
+         $editFlag,
+-        $associatedProductIds
++        $associatedProductIds,
++        $isApproveRequired
+     ) {
+         $savedIsApproved = 0;
+         $sellerProductId = 0;
+         $isApproved = 1;
+         $helper = $this->_marketplaceHelperData;
+-        if ($mageProductId) {
++        if ($mageProductId && $isApproveRequired) {
+             $sellerProductColls = $this->_mpProductCollectionFactory->create()
+             ->addFieldToFilter(
+                 'mageproduct_id',

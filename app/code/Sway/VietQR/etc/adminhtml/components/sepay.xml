@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="sepay_generate_qr_code" translate="Viet QR generate code" showInDefault="1" showInWebsite="1" showInStore="1" sortOrder="15">
+        <label>Tạo mã QR bởi Sepay</label>
+        <depends>
+            <field id="active">1</field>
+            <field id="qr_code">sepay</field>
+        </depends>
+        <field id="bank_name" translate="label" type="select" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Bank Name</label>
+            <source_model>Sway\VietQR\Model\Config\Source\BankSepay</source_model>
+            <config_path>payment/sepay_generate_qr_code/bank_name</config_path>
+            <comment>Tên Ngân hàng</comment>
+        </field>
+        <field id="account_no" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="17" translate="label" type="text">
+            <label>Account No</label>
+            <config_path>payment/sepay_generate_qr_code/account_no</config_path>
+            <comment>Số tài khoản ngân hàng thụ hưởng. Chỉ nhập số, tối thiểu 6 ký tự, tối đa 19 kí tự</comment>
+        </field>
+        <field id="account_name" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="21" translate="label" type="text">
+            <label>Account Name</label>
+            <config_path>payment/sepay_generate_qr_code/account_name</config_path>
+            <comment>Tên tài khoản ngân hàng. Nhập tiếng Việt không dấu, viết hoa, tối thiểu 5 ký tự, tối đa 50 kí tự, không chứa các ký tự đặc biệt.</comment>
+        </field>
+        <field id="template" showInDefault="1" showInStore="1" showInWebsite="1" sortOrder="29" translate="label" type="text"  canRestore="1">
+            <label>Template</label>
+            <config_path>payment/sepay_generate_qr_code/template</config_path>
+            <comment>Mẫu VietQR trả về</comment>
+<!--            <default>compact</default>-->
+        </field>
+    </group>
+</include>

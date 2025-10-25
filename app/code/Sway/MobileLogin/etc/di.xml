@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Magento\Customer\Api\AccountManagementInterface" type="Sway\MobileLogin\Model\AccountManagement"/>
+    <preference for="Magento\Customer\Block\Form\Login" type="Sway\MobileLogin\Block\Form\Login"/>
+    <type name="Magento\Customer\Model\ResourceModel\Customer">
+        <plugin name="mobile_login_validate_unique_number"
+                type="Sway\MobileLogin\Plugin\Model\ResourceModel\Customer\ValidateUniqueNumber" sortOrder="10"
+                disabled="false"/>
+    </type>
+    <preference for="Sway\MobileLogin\Api\MobileLoginInterface" type="Sway\MobileLogin\Model\Api\MobileLogin"/>
+</config>

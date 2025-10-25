@@ -1,0 +1,15 @@
+<?php
+
+namespace Sway\TicketForm\Ui\DataProvider;
+
+class CustomColumnField implements \Magento\Ui\DataProvider\AddFieldToCollectionInterface
+{
+    public function addField(\Magento\Framework\Data\Collection $collection, $field, $alias = null)
+    {
+        $collection->getSelect()->join(
+            'ticket_order',
+            "main_table.ticket_form_id = ticket_order.ticket_id",
+            "order_id"
+        );
+    }
+}

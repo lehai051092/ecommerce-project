@@ -1,0 +1,15 @@
+<?php
+/**
+ * @var \Sway\VietQR\Block\Checkout\Onepage\Success $block
+ */
+// @codingStandardsIgnoreFile
+?>
+<?php if ($block->isVietQRPayment() && $block->getQrDataUrl()): ?>
+    <div class="img-vietqr-wrapper">
+        <p><?= __('Quẹt mã QR để thanh toán. Admin sẽ kiểm tra và xác nhận thông tin chuyển khoản của bạn. Vui lòng không thay đổi nội dung chuyển khoản.') ?></p>
+        <img
+            src="<?= $block->getQrDataUrl() ?>"
+            alt="QR code"
+        />
+    </div>
+<?php endif; ?>

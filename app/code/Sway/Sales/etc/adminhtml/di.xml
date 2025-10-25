@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Magento\Sales\Block\Adminhtml\Order\View" type="Sway\Sales\Preference\Block\Adminhtml\Order\View"/>
+    <preference for="Magento\Sales\Block\Adminhtml\Report\Filter\Form\Order"
+                type="Sway\Sales\Block\Adminhtml\Rewrite\Report\Filter\FormExtends"/>
+    <preference for="Magento\Sales\Model\ResourceModel\Report\Order\Createdat"
+                type="Sway\Sales\Model\Rewrite\ResourceModel\Report\Order\Createdat"/>
+    <preference for="Magento\Sales\Model\ResourceModel\Report\Order\Updatedat"
+                type="Sway\Sales\Model\Rewrite\ResourceModel\Report\Order\Updatedat"/>
+</config>

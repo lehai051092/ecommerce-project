@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="customer_entity" resource="default" engine="innodb" comment="Customer Entity">
+        <column xsi:type="int" name="agency_id" unsigned="true" nullable="true" identity="false" comment="Agency ID"/>
+    </table>
+    <table name="catalog_product_entity">
+        <column xsi:type="int" name="agency_id" unsigned="true" nullable="true" identity="false" comment="Agency ID"/>
+    </table>
+    <table name="catalog_category_entity" resource="default" engine="innodb" comment="Catalog Category Table">
+        <column xsi:type="int" name="agency_id" unsigned="true" nullable="true" identity="false" comment="Agency ID"/>
+    </table>
+    <table name="sales_order" resource="sales" engine="innodb" comment="Sales Flat Order">
+        <column xsi:type="int" name="agency_id" unsigned="true" nullable="true" identity="false" comment="Agency ID"/>
+        <column xsi:type="int" name="shop_seller_id" unsigned="true" nullable="true" identity="false" comment="Seller ID"/>
+    </table>
+    <table name="sales_order_grid" resource="sales" engine="innodb" comment="Sales Flat Order">
+        <column xsi:type="int" name="agency_id" unsigned="true" nullable="true" identity="false" comment="Agency ID"/>
+    </table>
+</schema>

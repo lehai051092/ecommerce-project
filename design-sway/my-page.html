@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>My page</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="My page" />
+    <meta name="keywords" content="My page" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script>
+      (function(d)
+      {
+        var config = {
+            kitId: 'nxp0vhb',
+            scriptTimeout: 3000,
+            async: true,
+          },
+          h = d.documentElement,
+          t = setTimeout(function()
+          {
+            h.className = h.className.replace(/\\bwf-loading\b/g, '') + ' wf-inactive';
+          }, config.scriptTimeout),
+          tk = d.createElement('script'),
+          f = false,
+          s = d.getElementsByTagName('script')[0],
+          a;
+        h.className += ' wf-loading';
+        tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+        tk.async = true;
+        tk.onload = tk.onreadystatechange = function()
+        {
+          a = this.readyState;
+          if (f || (a && a != 'complete' && a != 'loaded')) return;
+          f = true;
+          clearTimeout(t);
+          try
+          {
+            Typekit.load(config);
+          }
+          catch (e)
+          {}
+        };
+        s.parentNode.insertBefore(tk, s);
+      })(document);
+
+    </script>
+  </head>
+  <body>
+    <div class="header">
+      <div class="d-flex justify-content-between align-items-center"><img class="logo" src="images/logo-small.png" />
+        <div class="search">
+          <input class="form-control search__input" placeholder="Tìm kiếm sản phẩm" /><span class="search__icon"></span>
+        </div>
+        <div class="menu">
+          <div class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><img class="avatar" src="https://placehold.co/32" /><span class="name">Mikelodic</span></div>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+            <li>
+              <hr class="dropdown-divider" />
+            </li>
+            <li><a class="dropdown-item" href="#">Separated link</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="my-page d-flex">
+      <ul class="nav flex-column sidebar">
+        <li class="nav-link active" aria-current="page" href="#">Chỉnh sửa trang cá nhân</li>
+        <li class="nav-link" href="#">Địa chỉ giao hàng</li>
+        <li class="nav-link" href="#">Danh sách ưa thích</li>
+        <li class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Lịch sửa đơn hàng</li>
+      </ul>
+      <div class="content addresses d-none">
+        <div class="content__header d-flex justify-content-between"><span class="title">Địa chỉ giao hàng</span>
+          <button class="btn btn-active">Thêm mới địa chỉ</button>
+        </div>
+        <ul class="content__content">
+          <li class="d-flex item active">
+            <div class="info">
+              <div class="info__name">Lê Thị Bảo Ngân</div>
+              <div class="info_phone">09000000000</div>
+              <div class="info_address">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</div>
+            </div>
+            <button class="btn-icon js-edit-address"><img src="images/icons/edit.svg"></button>
+            <button class="btn-icon js-delete-address"><img src="images/icons/delete.svg"></button>
+          </li>
+          <li class="d-flex item">
+            <div class="info">
+              <div class="info__name">Lê Thị Bảo Ngân</div>
+              <div class="info_phone">09000000000</div>
+              <div class="info_address">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</div>
+            </div>
+            <button class="btn-icon js-edit-address"><img src="images/icons/edit.svg"></button>
+            <button class="btn-icon js-delete-address"><img src="images/icons/delete.svg"></button>
+          </li>
+          <li class="d-flex item">
+            <div class="info">
+              <div class="info__name">Lê Thị Bảo Ngân</div>
+              <div class="info_phone">09000000000</div>
+              <div class="info_address">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</div>
+            </div>
+            <button class="btn-icon js-edit-address"><img src="images/icons/edit.svg"></button>
+            <button class="btn-icon js-delete-address"><img src="images/icons/delete.svg"></button>
+          </li>
+          <li class="d-flex item">
+            <div class="info">
+              <div class="info__name">Lê Thị Bảo Ngân</div>
+              <div class="info_phone">09000000000</div>
+              <div class="info_address">Tòa B, CC Anland lakeview, KĐT Nam Cường, HN</div>
+            </div>
+            <button class="btn-icon js-edit-address"><img src="images/icons/edit.svg"></button>
+            <button class="btn-icon js-delete-address"><img src="images/icons/delete.svg"></button>
+          </li>
+        </ul>
+      </div>
+      <div class="content edit-info">
+        <div class="content__header"><span class="title">Chỉnh sửa trang cá nhân</span></div>
+        <div class="content__content">
+          <form>
+            <div class="form-floating mb-3">
+              <input class="input form-control" type="text" placeholder="Họ và tên">
+              <label>Họ và tên</label>
+            </div>
+            <div class="form-floating mb-3 js-password-input">
+              <input class="input form-control" placeholder="Mật khẩu" type="password" />
+              <div class="icon eye eye--open"></div>
+              <label>Mật khẩu</label>
+            </div>
+            <div class="form-floating mb-3 js-password-input">
+              <input class="input form-control" placeholder="Xác nhận lại mật khẩu" type="password" />
+              <div class="icon eye eye--open"></div>
+              <label>Xác nhận lại mật khẩu</label>
+            </div>
+            <div class="button-wrapper d-flex justify-content-end">
+              <button class="btn btn-active" type="submit">Đăng ký mới</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="js/main.js"></script>
+  </body>
+</html>
